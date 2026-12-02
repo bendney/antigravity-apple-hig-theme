@@ -1,0 +1,33 @@
+{
+  "enabled": true,
+  "channel": "auto",
+  "preset": "codex-pure-white",
+  "telemetryLayout": "detailed",
+  "telemetryCacheMode": "session",
+  "quotaStyle": "bar",
+  "quotaOtherStyle": "rows",
+  "fonts": {
+    "mode": "global",
+    "global": "",
+    "ui": "",
+    "chat": "",
+    "code": ""
+  },
+  "contextLimit": "auto",
+  "modules": {
+    "theme": false,
+    "i18n": false,
+    "metrics": true,
+    "quota": true,
+    "quotaSidebar": true,
+    "sshRemote": false,
+    "promptSuggestions": false,
+    "deadlockHealer": true,
+    "zoomShortcuts": true,
+    "cdpAutoRelaunch": true,
+    "customCss": true,
+    "customJs": true
+  },
+  "sshHosts": [],
+  "themeVars": {}
+}

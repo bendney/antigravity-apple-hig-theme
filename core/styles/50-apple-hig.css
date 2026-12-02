@@ -1,0 +1,3877 @@
+/*
+ * Apple HIG / macOS 27 (Golden Gate) Theme & Interaction Patch for Antigravity / Insiders
+ * Activated via html[data-apple-hig="1"] + data-apple-preset / glass / motion / syntax
+ */
+
+/* ==========================================================================
+   1. Apple HIG Golden Gate Color, Surface, Shell & Editor Tokens
+   ========================================================================== */
+
+html[data-apple-hig="1"][data-apple-preset="apple-light"],
+html[data-apple-hig="1"][data-apple-preset="apple-light"] body,
+html[data-apple-hig="1"][data-apple-preset="apple-light"] body[data-agy-theme] {
+  --background: #FFFFFF !important;
+  --content: #FFFFFF !important;
+  --foreground: #1D1D1F !important;
+  --secondary-foreground: #44474E !important;
+  --muted-foreground: #747882 !important;
+  --placeholder: #989CA6 !important;
+  --primary: #0D9488 !important;
+  --primary-foreground: #FFFFFF !important;
+  --cta: #0D9488 !important;
+  --cta-foreground: #FFFFFF !important;
+  --link: #0F766E !important;
+  --code-foreground: #6D4AFF !important;
+  --success: #16A34A !important;
+  --warning: #D97706 !important;
+  --error: #E11D48 !important;
+
+  --shell: #F4F7F9 !important;
+  --shell-canvas: #EEF3F6 !important;
+  --sidebar: #F4F7F9 !important;
+  --sidebar-secondary: rgba(13, 148, 136, 0.11) !important;
+  --sidebar-muted: rgba(255, 255, 255, 0.72) !important;
+  --secondary: rgba(29, 29, 31, 0.055) !important;
+  --muted: rgba(29, 29, 31, 0.032) !important;
+
+  --card: #FFFFFF !important;
+  --card-border: rgba(29, 29, 31, 0.085) !important;
+  --card-edge: rgba(29, 29, 31, 0.09) !important;
+  --border: rgba(29, 29, 31, 0.075) !important;
+  --glass: rgba(255, 255, 255, 0.88) !important;
+  --menu-surface: rgba(255, 255, 255, 0.98) !important;
+  --glass-border: rgba(29, 29, 31, 0.085) !important;
+  --glass-highlight: rgba(255, 255, 255, 0.98) !important;
+  --glass-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.03) !important;
+  --scrim: rgba(20, 24, 30, 0.22) !important;
+  --home-glow: rgba(13, 148, 136, 0.05) !important;
+
+  --onyx-frame: #F4F7F8 !important;
+  --onyx-well: rgba(29, 29, 31, 0.048) !important;
+  --onyx-raised: #FFFFFF !important;
+  --onyx-selected: rgba(13, 148, 136, 0.11) !important;
+  --onyx-key: #FFFFFF !important;
+
+  --sash-line: rgba(13, 148, 136, 0.24) !important;
+  --sash-glow: rgba(13, 148, 136, 0.06) !important;
+
+  --editor-code-block-background: #F8F7FC !important;
+  --editor-line-number-foreground: #9498A3 !important;
+  --editor-selection-background: rgba(13, 148, 136, 0.16) !important;
+  --editor-comment-selection-background: rgba(13, 148, 136, 0.10) !important;
+  --editor-diff-inserted-line-background: rgba(22, 163, 74, 0.10) !important;
+  --editor-diff-removed-line-background: rgba(225, 29, 72, 0.10) !important;
+  --editor-diff-inserted-text-background: rgba(22, 163, 74, 0.22) !important;
+  --editor-diff-removed-text-background: rgba(225, 29, 72, 0.20) !important;
+  --editor-find-match-background: rgba(250, 204, 21, 0.30) !important;
+  --editor-find-current-background: rgba(251, 146, 60, 0.36) !important;
+  --editor-find-current-border: rgba(249, 115, 22, 0.80) !important;
+
+  --focus-ring-color: rgba(13, 148, 136, 0.20) !important;
+  --nux-focus-ring: rgba(13, 148, 136, 0.34) !important;
+  accent-color: #0D9488;
+  color-scheme: light !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-sand"],
+html[data-apple-hig="1"][data-apple-preset="apple-sand"] body,
+html[data-apple-hig="1"][data-apple-preset="apple-sand"] body[data-agy-theme] {
+  --background: #FFFFFF !important;
+  --content: #FFFFFF !important;
+  --foreground: #231F20 !important;
+  --secondary-foreground: #544B4E !important;
+  --muted-foreground: #847A7D !important;
+  --placeholder: #A69D9F !important;
+  --primary: #E16B5A !important;
+  --primary-foreground: #FFFFFF !important;
+  --cta: #E16B5A !important;
+  --cta-foreground: #FFFFFF !important;
+  --link: #C85343 !important;
+  --code-foreground: #B84A62 !important;
+  --success: #16A34A !important;
+  --warning: #D97706 !important;
+  --error: #DC2626 !important;
+
+  --shell: #F9F4F2 !important;
+  --shell-canvas: #F5EEEB !important;
+  --sidebar: #F9F4F2 !important;
+  --sidebar-secondary: rgba(225, 107, 90, 0.12) !important;
+  --sidebar-muted: rgba(255, 255, 255, 0.72) !important;
+  --secondary: rgba(35, 31, 32, 0.055) !important;
+  --muted: rgba(35, 31, 32, 0.032) !important;
+
+  --card: #FFFFFF !important;
+  --card-border: rgba(84, 62, 58, 0.09) !important;
+  --card-edge: rgba(84, 62, 58, 0.095) !important;
+  --border: rgba(84, 62, 58, 0.08) !important;
+  --glass: rgba(255, 255, 255, 0.89) !important;
+  --menu-surface: rgba(255, 255, 255, 0.98) !important;
+  --glass-border: rgba(84, 62, 58, 0.09) !important;
+  --glass-highlight: rgba(255, 255, 255, 0.98) !important;
+  --glass-shadow: 0 12px 32px -10px rgba(72, 42, 36, 0.07), 0 2px 6px -2px rgba(72, 42, 36, 0.03) !important;
+  --scrim: rgba(35, 26, 26, 0.22) !important;
+  --home-glow: rgba(225, 107, 90, 0.05) !important;
+
+  --onyx-frame: #FAF5F3 !important;
+  --onyx-well: rgba(35, 31, 32, 0.048) !important;
+  --onyx-raised: #FFFFFF !important;
+  --onyx-selected: rgba(225, 107, 90, 0.12) !important;
+  --onyx-key: #FFFFFF !important;
+
+  --sash-line: rgba(225, 107, 90, 0.26) !important;
+  --sash-glow: rgba(225, 107, 90, 0.06) !important;
+
+  --editor-code-block-background: #FDF7F9 !important;
+  --editor-line-number-foreground: #9E9296 !important;
+  --editor-selection-background: rgba(225, 107, 90, 0.16) !important;
+  --editor-comment-selection-background: rgba(225, 107, 90, 0.10) !important;
+  --editor-diff-inserted-line-background: rgba(22, 163, 74, 0.10) !important;
+  --editor-diff-removed-line-background: rgba(225, 29, 72, 0.10) !important;
+  --editor-diff-inserted-text-background: rgba(22, 163, 74, 0.22) !important;
+  --editor-diff-removed-text-background: rgba(225, 29, 72, 0.20) !important;
+  --editor-find-match-background: rgba(250, 204, 21, 0.30) !important;
+  --editor-find-current-background: rgba(251, 146, 60, 0.36) !important;
+  --editor-find-current-border: rgba(249, 115, 22, 0.80) !important;
+
+  --focus-ring-color: rgba(225, 107, 90, 0.20) !important;
+  --nux-focus-ring: rgba(225, 107, 90, 0.36) !important;
+  accent-color: #E16B5A;
+  color-scheme: light !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"],
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body,
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] {
+  --background: #FFFFFF !important;
+  --content: #FFFFFF !important;
+  --foreground: #1E1D24 !important;
+  --secondary-foreground: #484654 !important;
+  --muted-foreground: #787686 !important;
+  --placeholder: #9A98A8 !important;
+  --primary: #6D5DFB !important;
+  --primary-foreground: #FFFFFF !important;
+  --cta: #6D5DFB !important;
+  --cta-foreground: #FFFFFF !important;
+  --link: #5B4CE0 !important;
+  --code-foreground: #0284C7 !important;
+  --success: #16A34A !important;
+  --warning: #D97706 !important;
+  --error: #E11D48 !important;
+
+  --shell: #F5F4FA !important;
+  --shell-canvas: #EFEDF7 !important;
+  --sidebar: #F5F4FA !important;
+  --sidebar-secondary: rgba(109, 93, 251, 0.11) !important;
+  --sidebar-muted: rgba(255, 255, 255, 0.72) !important;
+  --secondary: rgba(30, 29, 36, 0.055) !important;
+  --muted: rgba(30, 29, 36, 0.032) !important;
+
+  --card: #FFFFFF !important;
+  --card-border: rgba(58, 52, 92, 0.09) !important;
+  --card-edge: rgba(58, 52, 92, 0.095) !important;
+  --border: rgba(58, 52, 92, 0.08) !important;
+  --glass: rgba(255, 255, 255, 0.89) !important;
+  --menu-surface: rgba(255, 255, 255, 0.98) !important;
+  --glass-border: rgba(58, 52, 92, 0.09) !important;
+  --glass-highlight: rgba(255, 255, 255, 0.98) !important;
+  --glass-shadow: 0 12px 32px -10px rgba(42, 36, 78, 0.07), 0 2px 6px -2px rgba(42, 36, 78, 0.03) !important;
+  --scrim: rgba(24, 22, 34, 0.22) !important;
+  --home-glow: rgba(109, 93, 251, 0.05) !important;
+
+  --onyx-frame: #F6F5FA !important;
+  --onyx-well: rgba(30, 29, 36, 0.048) !important;
+  --onyx-raised: #FFFFFF !important;
+  --onyx-selected: rgba(109, 93, 251, 0.11) !important;
+  --onyx-key: #FFFFFF !important;
+
+  --sash-line: rgba(109, 93, 251, 0.24) !important;
+  --sash-glow: rgba(109, 93, 251, 0.06) !important;
+
+  --editor-code-block-background: #F5F9FC !important;
+  --editor-line-number-foreground: #9494A3 !important;
+  --editor-selection-background: rgba(109, 93, 251, 0.16) !important;
+  --editor-comment-selection-background: rgba(109, 93, 251, 0.10) !important;
+  --editor-diff-inserted-line-background: rgba(22, 163, 74, 0.10) !important;
+  --editor-diff-removed-line-background: rgba(225, 29, 72, 0.10) !important;
+  --editor-diff-inserted-text-background: rgba(22, 163, 74, 0.22) !important;
+  --editor-diff-removed-text-background: rgba(225, 29, 72, 0.20) !important;
+  --editor-find-match-background: rgba(250, 204, 21, 0.30) !important;
+  --editor-find-current-background: rgba(251, 146, 60, 0.36) !important;
+  --editor-find-current-border: rgba(249, 115, 22, 0.80) !important;
+
+  --focus-ring-color: rgba(109, 93, 251, 0.20) !important;
+  --nux-focus-ring: rgba(109, 93, 251, 0.36) !important;
+  accent-color: #6D5DFB;
+  color-scheme: light !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-dark"],
+html[data-apple-hig="1"][data-apple-preset="apple-dark"] body,
+html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme] {
+  --background: #16161B !important;
+  --content: #16161B !important;
+  --foreground: #F4F4F8 !important;
+  --secondary-foreground: #D0CFD9 !important;
+  --muted-foreground: #9695A4 !important;
+  --placeholder: #6B6A78 !important;
+  --primary: #34D399 !important;
+  --primary-foreground: #0D1915 !important;
+  --cta: #34D399 !important;
+  --cta-foreground: #0D1915 !important;
+  --link: #5EEAD4 !important;
+  --code-foreground: #C4B5FD !important;
+  --success: #34D399 !important;
+  --warning: #FBBF24 !important;
+  --error: #FB7185 !important;
+
+  --shell: #121217 !important;
+  --shell-canvas: #0E0E12 !important;
+  --sidebar: #121217 !important;
+  --sidebar-secondary: rgba(52, 211, 153, 0.16) !important;
+  --sidebar-muted: rgba(255, 255, 255, 0.06) !important;
+  --secondary: rgba(255, 255, 255, 0.075) !important;
+  --muted: rgba(255, 255, 255, 0.045) !important;
+
+  --card: #1E1E26 !important;
+  --card-border: rgba(255, 255, 255, 0.105) !important;
+  --card-edge: rgba(255, 255, 255, 0.105) !important;
+  --border: rgba(255, 255, 255, 0.085) !important;
+  --glass: rgba(30, 30, 38, 0.84) !important;
+  --menu-surface: rgba(32, 32, 41, 0.97) !important;
+  --glass-border: rgba(255, 255, 255, 0.115) !important;
+  --glass-highlight: rgba(255, 255, 255, 0.10) !important;
+  --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.58), 0 2px 10px -2px rgba(0, 0, 0, 0.36) !important;
+  --scrim: rgba(0, 0, 0, 0.62) !important;
+  --home-glow: rgba(52, 211, 153, 0.08) !important;
+
+  --onyx-frame: #1A1A22 !important;
+  --onyx-well: rgba(255, 255, 255, 0.06) !important;
+  --onyx-raised: #24242E !important;
+  --onyx-selected: rgba(52, 211, 153, 0.17) !important;
+  --onyx-key: #2F2E3B !important;
+
+  --sash-line: rgba(52, 211, 153, 0.34) !important;
+  --sash-glow: rgba(52, 211, 153, 0.10) !important;
+
+  --editor-code-block-background: #1A1A22 !important;
+  --editor-line-number-foreground: #6B6A78 !important;
+  --editor-selection-background: rgba(52, 211, 153, 0.22) !important;
+  --editor-comment-selection-background: rgba(167, 139, 250, 0.18) !important;
+  --editor-diff-inserted-line-background: rgba(52, 211, 153, 0.14) !important;
+  --editor-diff-removed-line-background: rgba(251, 113, 133, 0.15) !important;
+  --editor-diff-inserted-text-background: rgba(52, 211, 153, 0.28) !important;
+  --editor-diff-removed-text-background: rgba(251, 113, 133, 0.28) !important;
+  --editor-find-match-background: rgba(250, 204, 21, 0.26) !important;
+  --editor-find-current-background: rgba(251, 146, 60, 0.38) !important;
+  --editor-find-current-border: rgba(251, 146, 60, 0.85) !important;
+
+  --focus-ring-color: rgba(52, 211, 153, 0.24) !important;
+  --nux-focus-ring: rgba(52, 211, 153, 0.38) !important;
+  accent-color: #34D399;
+  color-scheme: dark !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-midnight"],
+html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body,
+html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme] {
+  --background: #0D0E12 !important;
+  --content: #0D0E12 !important;
+  --foreground: #F4F5F8 !important;
+  --secondary-foreground: #D1D3DC !important;
+  --muted-foreground: #9698A4 !important;
+  --placeholder: #636572 !important;
+  --primary: #38BDF8 !important;
+  --primary-foreground: #09151C !important;
+  --cta: #38BDF8 !important;
+  --cta-foreground: #09151C !important;
+  --link: #7DD3FC !important;
+  --code-foreground: #A5B4FC !important;
+  --success: #34D399 !important;
+  --warning: #FBBF24 !important;
+  --error: #FB7185 !important;
+
+  --shell: #101116 !important;
+  --shell-canvas: #0A0A0D !important;
+  --sidebar: #101116 !important;
+  --sidebar-secondary: rgba(56, 189, 248, 0.16) !important;
+  --sidebar-muted: rgba(255, 255, 255, 0.06) !important;
+  --secondary: rgba(255, 255, 255, 0.075) !important;
+  --muted: rgba(255, 255, 255, 0.045) !important;
+
+  --card: #171820 !important;
+  --card-border: rgba(255, 255, 255, 0.105) !important;
+  --card-edge: rgba(255, 255, 255, 0.105) !important;
+  --border: rgba(255, 255, 255, 0.085) !important;
+  --glass: rgba(24, 25, 33, 0.84) !important;
+  --menu-surface: rgba(25, 26, 34, 0.98) !important;
+  --glass-border: rgba(255, 255, 255, 0.115) !important;
+  --glass-highlight: rgba(255, 255, 255, 0.095) !important;
+  --glass-shadow: 0 20px 46px -12px rgba(0, 0, 0, 0.72), 0 3px 10px -2px rgba(0, 0, 0, 0.45) !important;
+  --scrim: rgba(0, 0, 0, 0.72) !important;
+  --home-glow: rgba(56, 189, 248, 0.08) !important;
+
+  --onyx-frame: #13141B !important;
+  --onyx-well: rgba(255, 255, 255, 0.06) !important;
+  --onyx-raised: #1C1D27 !important;
+  --onyx-selected: rgba(56, 189, 248, 0.18) !important;
+  --onyx-key: #272835 !important;
+
+  --sash-line: rgba(56, 189, 248, 0.36) !important;
+  --sash-glow: rgba(56, 189, 248, 0.10) !important;
+
+  --editor-code-block-background: #13141B !important;
+  --editor-line-number-foreground: #636572 !important;
+  --editor-selection-background: rgba(56, 189, 248, 0.24) !important;
+  --editor-comment-selection-background: rgba(165, 180, 252, 0.18) !important;
+  --editor-diff-inserted-line-background: rgba(52, 211, 153, 0.14) !important;
+  --editor-diff-removed-line-background: rgba(251, 113, 133, 0.16) !important;
+  --editor-diff-inserted-text-background: rgba(52, 211, 153, 0.28) !important;
+  --editor-diff-removed-text-background: rgba(251, 113, 133, 0.28) !important;
+  --editor-find-match-background: rgba(250, 204, 21, 0.26) !important;
+  --editor-find-current-background: rgba(251, 146, 60, 0.38) !important;
+  --editor-find-current-border: rgba(251, 146, 60, 0.85) !important;
+
+  --focus-ring-color: rgba(56, 189, 248, 0.24) !important;
+  --nux-focus-ring: rgba(56, 189, 248, 0.40) !important;
+  accent-color: #38BDF8;
+  color-scheme: dark !important;
+}
+
+/* Redeclare .agy-inset-shell tokens so compiled_tailwind.css (.agy-inset-shell / .dark .agy-inset-shell) does not shadow Apple tokens */
+html[data-apple-hig="1"][data-apple-preset="apple-light"] body[data-agy-theme] .agy-inset-shell {
+  --shell-canvas: #EEF3F6 !important;
+  --sidebar: #F4F7F9 !important;
+  --card-edge: rgba(29, 29, 31, 0.09) !important;
+  --sash-line: rgba(13, 148, 136, 0.24) !important;
+  --sash-glow: rgba(13, 148, 136, 0.06) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-sand"] body[data-agy-theme] .agy-inset-shell {
+  --shell-canvas: #F5EEEB !important;
+  --sidebar: #F9F4F2 !important;
+  --card-edge: rgba(84, 62, 58, 0.095) !important;
+  --sash-line: rgba(225, 107, 90, 0.26) !important;
+  --sash-glow: rgba(225, 107, 90, 0.06) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] .agy-inset-shell {
+  --shell-canvas: #EFEDF7 !important;
+  --sidebar: #F5F4FA !important;
+  --card-edge: rgba(58, 52, 92, 0.095) !important;
+  --sash-line: rgba(109, 93, 251, 0.24) !important;
+  --sash-glow: rgba(109, 93, 251, 0.06) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme] .agy-inset-shell,
+html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme].dark .agy-inset-shell {
+  --shell-canvas: #0E0E12 !important;
+  --sidebar: #121217 !important;
+  --card-edge: rgba(255, 255, 255, 0.105) !important;
+  --sash-line: rgba(52, 211, 153, 0.34) !important;
+  --sash-glow: rgba(52, 211, 153, 0.10) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme] .agy-inset-shell,
+html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme].dark .agy-inset-shell {
+  --shell-canvas: #0A0A0D !important;
+  --sidebar: #101116 !important;
+  --card-edge: rgba(255, 255, 255, 0.105) !important;
+  --sash-line: rgba(56, 189, 248, 0.36) !important;
+  --sash-glow: rgba(56, 189, 248, 0.10) !important;
+}
+
+/* Keep browser-hole body transparent when embedded WebContentsView is active */
+html[data-apple-hig="1"] body[data-agy-theme]:not([data-has-browser-hole="true"]):not(:has([data-has-browser-hole="true"])) {
+  --body-background: var(--shell) !important;
+}
+
+/* ==========================================================================
+   2. Concentric Geometry & Spring Motion Tokens (Preserve Native Font)
+   ========================================================================== */
+
+html[data-apple-hig="1"],
+html[data-apple-hig="1"] body,
+html[data-apple-hig="1"] body[data-agy-theme] {
+  --nux-radius-md: 10px !important;
+  --nux-radius-lg: 14px !important;
+  --nux-radius-xl: 20px !important;
+  --nux-radius-2xl: 22px !important;
+  --nux-composer-radius: 20px !important;
+  --nux-composer-frame-radius: 21px !important;
+  --gg-spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gg-spring-ease: linear(0, 0.008, 0.031 2.2%, 0.128 4.6%, 0.692 13.4%, 0.916 17.5%, 1.008 20.5%, 1.045 23.6%, 1.047 26.2%, 1.031 29.8%, 1.005 36.2%, 0.996 42.1%, 1);
+}
+
+/* ==========================================================================
+   3. Xcode 19-Token Semantic & Syntax Palette
+   ========================================================================== */
+
+html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-light"], [data-apple-preset="apple-graphite"]) body,
+html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-light"], [data-apple-preset="apple-graphite"]) body[data-agy-theme] {
+  --syntax-comment: #5D6C79 !important;
+  --syntax-punctuation: #636366 !important;
+  --syntax-property: #2E6F76 !important;
+  --syntax-deleted: #D70015 !important;
+  --syntax-inserted: #1F7E36 !important;
+  --syntax-tag: #9B2393 !important;
+  --syntax-constant: #1C00CF !important;
+  --syntax-number: #1C00CF !important;
+  --syntax-string: #C41A16 !important;
+  --syntax-attr-name: #643820 !important;
+  --syntax-builtin: #6C36A9 !important;
+  --syntax-operator: #1D1D1F !important;
+  --syntax-variable: #1D1D1F !important;
+  --syntax-attr-value: #C41A16 !important;
+  --syntax-keyword: #9B2393 !important;
+  --syntax-function: #2B646B !important;
+  --syntax-class-name: #0B4F79 !important;
+  --syntax-regex: #B25000 !important;
+  --syntax-default-fg: #1D1D1F !important;
+}
+
+html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body,
+html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] {
+  --syntax-comment: #8A97A4 !important;
+  --syntax-punctuation: #98989D !important;
+  --syntax-property: #9EF1DD !important;
+  --syntax-deleted: #FF6961 !important;
+  --syntax-inserted: #30D158 !important;
+  --syntax-tag: #FC5FA3 !important;
+  --syntax-constant: #D0BF69 !important;
+  --syntax-number: #D0BF69 !important;
+  --syntax-string: #FC6A5D !important;
+  --syntax-attr-name: #D0A8FF !important;
+  --syntax-builtin: #B689F4 !important;
+  --syntax-operator: #EBEBF5 !important;
+  --syntax-variable: #F5F5F7 !important;
+  --syntax-attr-value: #FC6A5D !important;
+  --syntax-keyword: #FC5FA3 !important;
+  --syntax-function: #67B7A4 !important;
+  --syntax-class-name: #5DD8FF !important;
+  --syntax-regex: #FFA14F !important;
+  --syntax-default-fg: #F5F5F7 !important;
+}
+
+/* ==========================================================================
+   4. Shared Interactive Primitives, Optical Icons & Focus Rings (R2)
+   ========================================================================== */
+
+html[data-apple-hig="1"] :is(input, textarea, [contenteditable="true"]) {
+  caret-color: var(--primary);
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(button, input, select, textarea, a, [tabindex]):focus-visible:not(.no-focus-ring) {
+  outline: 2px solid var(--nux-focus-ring) !important;
+  outline-offset: 1.5px;
+}
+
+/* Optical SVG icon presentation inside interactive controls */
+html[data-apple-hig="1"] body[data-agy-theme] :is(button, a, [role="tab"], [role="menuitem"], [role="option"]) svg[viewBox="0 -960 960 960"] {
+  flex-shrink: 0;
+  vertical-align: middle;
+  shape-rendering: geometricPrecision;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(button, [role="tab"]):not(:disabled):hover > svg[viewBox="0 -960 960 960"] {
+  opacity: 0.96;
+}
+
+/* Unified tactile transitions for all functional buttons (both .agy-button* and non-.agy-button) */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  button,
+  .agy-button,
+  .agy-button-xs,
+  .agy-button-sm,
+  .agy-button-md,
+  .agy-button-lg,
+  .agy-button-icon-sm,
+  .agy-button-icon,
+  .agy-button-icon-lg,
+  [data-testid="new-conversation-button"],
+  [data-testid="breadcrumb-segment"],
+  [role="tab"],
+  .agy-aux-tab
+) {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 180ms ease,
+    opacity 150ms ease;
+}
+
+html[data-apple-hig="1"][data-apple-motion="on"] body[data-agy-theme] :is(
+  .agy-button,
+  .agy-button-xs,
+  .agy-button-sm,
+  .agy-button-md,
+  .agy-button-lg,
+  .agy-button-icon-sm,
+  .agy-button-icon,
+  .agy-button-icon-lg,
+  .agy-composer-footer button,
+  [data-testid="input-box-bottom-toolbar"] button,
+  [data-testid="model-selector-trigger"],
+  [data-testid="permissions-selector-trigger"],
+  [data-testid="project-selector-trigger"],
+  [data-testid="voice-start-button"],
+  [data-testid="send-button"],
+  [data-testid="new-conversation-button"],
+  [data-testid="automations-button"],
+  [data-testid="settings-button"],
+  [data-testid="project-header"],
+  [data-testid="pane-titlebar-toolbar"] button,
+  [data-testid="user-message-actions"] button,
+  [data-testid="cascade-system-message-toolbar"] button,
+  [data-testid="worked-for-collapsible"],
+  [data-testid="diff-view-mode-trigger"],
+  button[aria-label="Add context"],
+  button[aria-label="Record voice memo"],
+  button[aria-label="Copy code"],
+  [data-testid="background-task-command-copy"],
+  [data-testid="background-task-command-expand-toggle"]
+):not(:disabled):active {
+  transform: scale(0.965);
+}
+
+/* Convert Material 9999px pill buttons to Golden Gate squircles (preserving split-edge & circular CTAs) */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  .agy-button-icon-sm,
+  .agy-button-icon,
+  .agy-button-icon-lg,
+  .agy-button-xs,
+  .agy-button-sm
+):not(:where([class*="rounded-none"], [class*="rounded-l-none"], [class*="rounded-r-none"], [class*="rounded-t-none"], [class*="rounded-b-none"], [data-testid="send-button"], [data-testid="voice-start-button"], .agy-send-button)) {
+  border-radius: 8px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(.agy-button-md, .agy-button-lg):not(:where([class*="rounded-none"], [class*="rounded-l-none"], [class*="rounded-r-none"], [class*="rounded-t-none"], [class*="rounded-b-none"], [data-testid="send-button"], .agy-send-button)) {
+  border-radius: 10px !important;
+}
+
+/* Primary CTA Buttons: strictly gated on :not(:disabled) so disabled buttons stay flat (exclude switches) */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  button[class*="bg-primary"],
+  [class*="bg-primary"].agy-button,
+  [data-testid="send-button"],
+  .agy-send-button
+):not([role="switch"]):not(:disabled) {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(0, 0, 0, 0.06) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 1px 4px color-mix(in srgb, var(--primary) 36%, transparent) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  button[class*="bg-primary"],
+  [class*="bg-primary"].agy-button,
+  [data-testid="send-button"],
+  .agy-send-button
+):not([role="switch"]):not(:disabled):hover {
+  filter: brightness(1.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 3px 12px color-mix(in srgb, var(--primary) 42%, transparent) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  button[class*="bg-primary"],
+  [class*="bg-primary"].agy-button,
+  [data-testid="send-button"],
+  .agy-send-button
+):not([role="switch"]):disabled {
+  background-image: none !important;
+  background-color: var(--secondary) !important;
+  color: var(--muted-foreground) !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   5. R1.1 Chat Composer, Controls, Selectors & Mode Toggles
+   ========================================================================== */
+
+html[data-apple-hig="1"] body[data-agy-theme] .surface-composer {
+  border-radius: var(--nux-composer-frame-radius) !important;
+  background-color: transparent !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .surface-composer > .surface-composer-card {
+  border-radius: var(--nux-composer-radius) !important;
+  background-color: var(--card) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 0 0 1px var(--card-border) !important;
+  transition: background-color 180ms ease, box-shadow 200ms ease !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .surface-composer > .surface-composer-card {
+  background-color: var(--glass) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.85) !important;
+  backdrop-filter: blur(28px) saturate(1.85) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .surface-composer:focus-within {
+  box-shadow: 0 0 0 1.5px var(--focus-ring-color), var(--glass-shadow) !important;
+}
+
+html[data-apple-hig="1"][data-apple-motion="on"] body[data-agy-theme] .surface-composer:focus-within {
+  transform: translateY(-1px);
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .surface-composer:focus-within > .surface-composer-card {
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 0 0 1px color-mix(in srgb, var(--primary) 42%, transparent) !important;
+}
+
+/* Floating composer host, pill & expanded card */
+html[data-apple-hig="1"] body[data-agy-theme] :is(.agy-floating-composer-pill, .agy-floating-composer-expanded) .surface-composer,
+html[data-apple-hig="1"] body[data-agy-theme] .agy-floating-composer-pill.surface-composer {
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.20), 0 4px 12px -2px rgba(0, 0, 0, 0.08) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme].dark :is(.agy-floating-composer-pill, .agy-floating-composer-expanded) .surface-composer,
+html[data-apple-hig="1"] body[data-agy-theme].dark .agy-floating-composer-pill.surface-composer {
+  box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.62), 0 4px 14px -2px rgba(0, 0, 0, 0.38) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-floating-composer-status {
+  border-radius: 10px !important;
+}
+
+/* Composer footer buttons, selectors & triggers: unified Golden Gate 9px squircles */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  .agy-composer-footer button:not([role="menuitem"]):not([role="option"]):not([data-testid="send-button"]):not([data-testid="voice-start-button"]):not([data-testid="input-cancel-button"]):not(.agy-send-button),
+  [data-testid="input-box-bottom-toolbar"] button:not([role="menuitem"]):not([role="option"]):not([data-testid="send-button"]):not([data-testid="voice-start-button"]):not([data-testid="input-cancel-button"]):not(.agy-send-button),
+  [data-testid="model-selector-trigger"],
+  [data-testid="permissions-selector-trigger"],
+  [data-testid="project-selector-trigger"],
+  [data-testid="autonomous-mode-inline"],
+  [data-testid="best-of-n-inline"],
+  [data-testid="best-of-n-forks"],
+  [data-testid="orchestrator-mode"],
+  button[aria-label="Add context"],
+  button[aria-label="Record voice memo"]
+) {
+  border-radius: 9px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="model-selector-trigger"],
+  [data-testid="permissions-selector-trigger"],
+  [data-testid="project-selector-trigger"]
+) {
+  background-color: rgba(29, 29, 31, 0.042) !important;
+  border: 0.5px solid rgba(29, 29, 31, 0.08) !important;
+  padding-inline: 8px !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(
+  [data-testid="model-selector-trigger"],
+  [data-testid="permissions-selector-trigger"],
+  [data-testid="project-selector-trigger"]
+) {
+  background-color: rgba(255, 255, 255, 0.065) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="permissions-selector-trigger"] svg {
+  color: #1F7E36 !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="permissions-selector-trigger"] svg {
+  color: #30D158 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="model-selector-trigger"],
+  [data-testid="permissions-selector-trigger"],
+  [data-testid="project-selector-trigger"],
+  [data-testid="autonomous-mode-inline"],
+  [data-testid="best-of-n-inline"],
+  [data-testid="orchestrator-mode"],
+  button[aria-label="Add context"],
+  button[aria-label="Record voice memo"]
+):not(:disabled):hover,
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="model-selector-trigger"],
+  [data-testid="permissions-selector-trigger"],
+  [data-testid="project-selector-trigger"]
+)[data-popup-open] {
+  background-color: rgba(0, 113, 227, 0.095) !important;
+  color: var(--foreground) !important;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 113, 227, 0.22) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(
+  [data-testid="model-selector-trigger"],
+  [data-testid="permissions-selector-trigger"],
+  [data-testid="project-selector-trigger"],
+  [data-testid="autonomous-mode-inline"],
+  [data-testid="best-of-n-inline"],
+  [data-testid="orchestrator-mode"],
+  button[aria-label="Add context"],
+  button[aria-label="Record voice memo"]
+):not(:disabled):hover {
+  background-color: rgba(10, 132, 255, 0.18) !important;
+  box-shadow: inset 0 0 0 0.5px rgba(64, 156, 255, 0.30) !important;
+}
+
+/* Send button, voice controls & cancel button: cohesive macOS circular pills (no harsh black circle) */
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid="send-button"], .agy-send-button, [data-testid="voice-start-button"], [data-testid="input-cancel-button"]) {
+  border-radius: 9999px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="voice-live-pill"] {
+  border-radius: 9999px !important;
+  background-color: rgba(0, 113, 227, 0.12) !important;
+  color: #0071E3 !important;
+  border: 0.5px solid rgba(0, 113, 227, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 1px 3px rgba(0, 113, 227, 0.08) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="voice-live-pill"]:hover {
+  background-color: rgba(0, 113, 227, 0.18) !important;
+  border-color: rgba(0, 113, 227, 0.36) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="voice-live-pill"] {
+  background-color: rgba(84, 91, 102, 0.13) !important;
+  color: #484F59 !important;
+  border-color: rgba(84, 91, 102, 0.24) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="voice-live-pill"] {
+  background-color: rgba(10, 132, 255, 0.21) !important;
+  color: #409CFF !important;
+  border: 0.5px solid rgba(64, 156, 255, 0.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="voice-start-button"] {
+  background-color: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="input-cancel-button"] {
+  background-color: rgba(255, 59, 48, 0.11) !important;
+  color: #D70015 !important;
+  border: 0.5px solid rgba(255, 59, 48, 0.24) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="input-cancel-button"]:not(:disabled):hover {
+  background-color: rgba(255, 59, 48, 0.19) !important;
+  border-color: rgba(255, 59, 48, 0.38) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="input-cancel-button"] {
+  background-color: rgba(255, 69, 58, 0.20) !important;
+  color: #FF6961 !important;
+  border-color: rgba(255, 105, 97, 0.30) !important;
+}
+
+/* Attached context & input attachment pills */
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid="attached-context-pill"], [data-testid="input-attachment"]) {
+  border-radius: 8px !important;
+  background-color: var(--onyx-well) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 0 0 0.5px var(--card-border) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid="attached-context-pill"], [data-testid="input-attachment"]):hover {
+  background-color: var(--secondary) !important;
+}
+
+/* macOS NSSegmentedControl feel for toggle groups */
+html[data-apple-hig="1"] body[data-agy-theme] [data-slot="toggle-group"] {
+  border-radius: 10px !important;
+  padding: 2.5px !important;
+  background-color: var(--onyx-well) !important;
+  border: 0.5px solid var(--border) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-slot="toggle-group"] > button {
+  border-radius: 7.5px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-slot="toggle-group"] > button[data-pressed] {
+  background-color: var(--onyx-key) !important;
+  color: var(--foreground) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px var(--border) !important;
+}
+
+/* ==========================================================================
+   6. R1.2 Sidebar, Navigation, Session Lists & Overview Panel
+   ========================================================================== */
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(.agy-shell, [data-testid="sidebar-split"]):not([data-has-browser-hole="true"]) {
+  background-color: var(--sidebar) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="sidebar-toggle"],
+  [data-testid="sidebar-search-button"],
+  [data-testid="sidebar-add-project-button"],
+  [data-testid="project-header-actions"] button
+) {
+  border-radius: 8px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="sidebar-toggle"],
+  [data-testid="sidebar-search-button"],
+  [data-testid="sidebar-add-project-button"],
+  [data-testid="project-header-actions"] button
+):not(:disabled):hover {
+  background-color: var(--sidebar-secondary) !important;
+}
+
+/* Primary New Conversation action in sidebar */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="new-conversation-button"] {
+  border-radius: 10px !important;
+  background-color: var(--onyx-raised) !important;
+  border: 0.5px solid var(--card-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="new-conversation-button"]:hover {
+  background-color: var(--onyx-key) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 6px rgba(0, 0, 0, 0.09) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="automations-button"],
+  [data-testid="settings-button"],
+  [data-testid="section-header"],
+  [data-testid="project-header"]
+) {
+  border-radius: 9px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="automations-button"],
+  [data-testid="settings-button"],
+  [data-testid="section-header"],
+  [data-testid="project-header"]
+):not(:disabled):hover {
+  background-color: var(--sidebar-muted) !important;
+}
+
+/* Sidebar rows & selection: macOS Finder/Mail Blue tint with --row-bg synced for .agy-row-actions */
+html[data-apple-hig="1"] body[data-agy-theme] :is(.agy-hover-row, .agy-sidebar-row, [data-testid="conversation-row-history"], [data-testid="conversation-row-sidebar"]) {
+  border-radius: 9px !important;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(.agy-sidebar-row, [data-testid="conversation-row-sidebar"]):not([data-selected="true"]):hover {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  --row-bg: #F5F6FA !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(.agy-sidebar-row, [data-testid="conversation-row-sidebar"]):not([data-selected="true"]):hover {
+  background-color: rgba(255, 255, 255, 0.075) !important;
+  --row-bg: #23242B !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(.agy-sidebar-row, [data-testid="conversation-row-sidebar"])[data-selected="true"] {
+  background-color: color-mix(in srgb, var(--primary) 13%, transparent) !important;
+  --row-bg: color-mix(in srgb, var(--primary) 13%, var(--sidebar)) !important;
+  color: var(--link) !important;
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--primary) 24%, transparent), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] :is(.agy-sidebar-row, [data-testid="conversation-row-sidebar"])[data-selected="true"] {
+  background-color: rgba(84, 91, 102, 0.14) !important;
+  --row-bg: #DCDEE3 !important;
+  color: #1D1D1F !important;
+  box-shadow: inset 0 0 0 0.5px rgba(84, 91, 102, 0.22), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(.agy-sidebar-row, [data-testid="conversation-row-sidebar"])[data-selected="true"] {
+  background-color: color-mix(in srgb, var(--primary) 20%, transparent) !important;
+  --row-bg: color-mix(in srgb, var(--primary) 20%, var(--sidebar)) !important;
+  color: var(--link) !important;
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--primary) 30%, transparent), 0 2px 6px -2px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-shortcut-keycap {
+  border-radius: 6px !important;
+  background-color: var(--onyx-well) !important;
+  box-shadow: inset 0 -1px 0 var(--border), 0 0 0 0.5px var(--border) !important;
+}
+
+/* Floating Overview Panel, Numeric Counters & Subagent Nodes */
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid="overview-panel-host-sibling"], [data-testid="overview-panel-host-overlay"]) {
+  border-radius: 16px !important;
+  background-color: rgba(252, 252, 255, 0.90) !important;
+  border: 0.5px solid rgba(29, 29, 31, 0.10) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is([data-testid="overview-panel-host-sibling"], [data-testid="overview-panel-host-overlay"]) {
+  background-color: rgba(34, 35, 42, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is([data-testid="overview-panel-host-sibling"], [data-testid="overview-panel-host-overlay"]) {
+  background-color: rgba(252, 252, 255, 0.86) !important;
+  border-color: var(--glass-border) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(1.85) !important;
+  backdrop-filter: blur(36px) saturate(1.85) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is([data-testid="overview-panel-host-sibling"], [data-testid="overview-panel-host-overlay"]) {
+  background-color: rgba(34, 35, 42, 0.84) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid^="overview-panel-row-"], [data-testid="subagent-node"]) {
+  border-radius: 9px !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid^="overview-panel-row-"], [data-testid="subagent-node"]):hover {
+  background-color: rgba(0, 113, 227, 0.08) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is([data-testid^="overview-panel-row-"], [data-testid="subagent-node"]):hover {
+  background-color: rgba(10, 132, 255, 0.14) !important;
+}
+
+/* Overview Panel numeric count badges */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="overview-panel"] span[class*="rounded-full"][class*="bg-border"] {
+  background-color: rgba(0, 113, 227, 0.12) !important;
+  color: #0066CC !important;
+  opacity: 1 !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="overview-panel"] span[class*="rounded-full"][class*="bg-border"] {
+  background-color: rgba(84, 91, 102, 0.13) !important;
+  color: #3A3F47 !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="overview-panel"] span[class*="rounded-full"][class*="bg-border"] {
+  background-color: rgba(10, 132, 255, 0.22) !important;
+  color: #64B5FF !important;
+}
+
+/* ==========================================================================
+   7. R1.3 Message Action Bars, Code Blocks, Diffs, Alerts & Artifact Cards
+   ========================================================================== */
+
+/* Preset-aware Airy Macaron User Prompt Bubbles (100% aligned with Assistant Reply bubble geometry) */
+html[data-apple-hig="1"] body[data-agy-theme] .agy-user-bubble-frame {
+  padding: 0 !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="user-message-content"] {
+  padding: 0 !important;
+  line-height: 1.625 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="user-message-content"] > div {
+  line-height: 1.625 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-user-bubble {
+  border-radius: 16px !important;
+  padding: 12px 16px !important;
+  margin: 4px 0 6px 0 !important;
+  gap: 6px !important;
+  background: linear-gradient(180deg, rgba(242, 253, 248, 0.96) 0%, rgba(230, 250, 241, 0.94) 55%, rgba(217, 246, 234, 0.92) 100%) !important;
+  border: 0.5px solid rgba(13, 148, 136, 0.19) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 2px 10px -4px rgba(13, 148, 136, 0.08) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-sand"] body[data-agy-theme] .agy-user-bubble {
+  background: linear-gradient(180deg, rgba(255, 247, 244, 0.96) 0%, rgba(255, 239, 232, 0.94) 55%, rgba(253, 229, 219, 0.92) 100%) !important;
+  border: 0.5px solid rgba(225, 107, 90, 0.20) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 2px 10px -4px rgba(225, 107, 90, 0.08) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] .agy-user-bubble {
+  background: linear-gradient(180deg, rgba(248, 246, 255, 0.96) 0%, rgba(241, 236, 255, 0.94) 55%, rgba(232, 225, 255, 0.92) 100%) !important;
+  border: 0.5px solid rgba(109, 93, 251, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 2px 10px -4px rgba(109, 93, 251, 0.08) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme] .agy-user-bubble {
+  background: linear-gradient(180deg, rgba(44, 72, 62, 0.62) 0%, rgba(30, 52, 45, 0.58) 55%, rgba(21, 38, 33, 0.64) 100%) !important;
+  border: 0.5px solid rgba(52, 211, 153, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 16px -6px rgba(0, 0, 0, 0.38) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme] .agy-user-bubble {
+  background: linear-gradient(180deg, rgba(36, 54, 74, 0.70) 0%, rgba(24, 36, 52, 0.68) 55%, rgba(17, 25, 38, 0.74) 100%) !important;
+  border: 0.5px solid rgba(56, 189, 248, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 5px 18px -6px rgba(0, 0, 0, 0.46) !important;
+}
+
+/* Fix 0px user-message-actions and 9999px cascade-system-message-toolbar */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="user-message-actions"] button,
+  [data-testid="cascade-system-message-toolbar"] button,
+  [data-testid="reaction-picker-trigger"]
+) {
+  border-radius: 7px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="user-message-actions"] button,
+  [data-testid="cascade-system-message-toolbar"] button,
+  [data-testid="reaction-picker-trigger"]
+):not(:disabled):hover {
+  background-color: var(--secondary) !important;
+  color: var(--foreground) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="cascade-system-message-toolbar"] button[aria-label="Copy"],
+  [data-testid="user-message-actions"] button[aria-label="Copy"],
+  [data-testid="revert-button"]
+):not(:disabled):hover {
+  background-color: rgba(0, 113, 227, 0.10) !important;
+  color: #0071E3 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] button[aria-label="Good response"]:not(:disabled):hover {
+  background-color: rgba(52, 199, 89, 0.12) !important;
+  color: #1F7E36 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] button[aria-label="Bad response"]:not(:disabled):hover {
+  background-color: rgba(255, 59, 48, 0.11) !important;
+  color: #D70015 !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(
+  [data-testid="cascade-system-message-toolbar"] button[aria-label="Copy"],
+  [data-testid="user-message-actions"] button[aria-label="Copy"],
+  [data-testid="revert-button"]
+):not(:disabled):hover {
+  background-color: rgba(10, 132, 255, 0.18) !important;
+  color: #409CFF !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] button[aria-label="Good response"]:not(:disabled):hover {
+  background-color: rgba(48, 209, 88, 0.18) !important;
+  color: #30D158 !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] button[aria-label="Bad response"]:not(:disabled):hover {
+  background-color: rgba(255, 69, 58, 0.18) !important;
+  color: #FF6961 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="worked-for-collapsible"] {
+  border-radius: 8px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="worked-for-collapsible"]:hover {
+  background-color: var(--muted) !important;
+}
+
+/* Override jetbox.css hardcoded Prism #f5f2f0 / #272822 & text-shadow */
+html[data-apple-hig="1"] body[data-agy-theme] :is(code[class*="language-"], pre[class*="language-"]) {
+  text-shadow: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] pre[class*="language-"],
+html[data-apple-hig="1"] body[data-agy-theme] .code-block {
+  background: var(--editor-code-block-background) !important;
+  background-color: var(--editor-code-block-background) !important;
+  border-radius: 12px !important;
+  border: 0.5px solid var(--card-border) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :not(pre) > code[class*="language-"] {
+  background: var(--secondary) !important;
+  background-color: var(--secondary) !important;
+  border-radius: 6px !important;
+  padding: 0.14em 0.36em !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(button[aria-label="Copy code"], button[aria-label="Copied"]) {
+  border-radius: 7px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(button[aria-label="Copy code"], button[aria-label="Copied"]):hover {
+  background-color: var(--secondary) !important;
+  color: var(--foreground) !important;
+}
+
+/* Sync .markdown-alert with Apple preset instead of OS prefers-color-scheme */
+html[data-apple-hig="1"]:is([data-apple-preset="apple-light"], [data-apple-preset="apple-graphite"]) body[data-agy-theme] .markdown-alert {
+  --color-border-border: rgba(29, 29, 31, 0.18) !important;
+  --color-accent-fg: #0066CC !important;
+  --color-accent-emphasis: #0071E3 !important;
+  --color-danger-fg: #D70015 !important;
+  --color-danger-emphasis: #D70015 !important;
+  --color-attention-fg: #B25000 !important;
+  --color-attention-emphasis: #C96400 !important;
+  --color-done-fg: #7B3FA0 !important;
+  --color-done-emphasis: #8944AB !important;
+  --color-success-fg: #1F7E36 !important;
+  --color-success-emphasis: #248A3D !important;
+  background-color: var(--muted);
+  border-radius: 0 10px 10px 0;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .markdown-alert {
+  --color-border-border: rgba(255, 255, 255, 0.18) !important;
+  --color-accent-fg: #409CFF !important;
+  --color-accent-emphasis: #0A84FF !important;
+  --color-danger-fg: #FF6961 !important;
+  --color-danger-emphasis: #FF453A !important;
+  --color-attention-fg: #FFB340 !important;
+  --color-attention-emphasis: #FF9F0A !important;
+  --color-done-fg: #DA8FFF !important;
+  --color-done-emphasis: #BF5AF2 !important;
+  --color-success-fg: #30D158 !important;
+  --color-success-emphasis: #30D158 !important;
+  background-color: var(--muted);
+  border-radius: 0 10px 10px 0;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-md-table {
+  border-radius: 12px !important;
+  border: 0.5px solid var(--card-border) !important;
+  overflow: hidden;
+}
+
+/* Diff controls, Step Plan, Background Task Command, Tool-Call / Artifact Cards */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="diff-view-mode-trigger"] {
+  border-radius: 8px !important;
+  background-color: var(--secondary) !important;
+  border: 0.5px solid var(--border) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="diff-view-mode-trigger"]:hover {
+  background-color: var(--onyx-selected) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="step-plan"],
+  .artifact-card,
+  [data-testid="artifact-card"],
+  .agy-callout,
+  .agy-card,
+  [data-testid="inline-permission-card"]
+) {
+  border-radius: 14px !important;
+  background-color: var(--card) !important;
+  border: 0.5px solid var(--card-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 10px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-takeover-card {
+  border-radius: 20px !important;
+  background-color: var(--card) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 0 0 0.5px var(--card-border), var(--glass-shadow) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .agy-takeover-card {
+  background-color: var(--glass) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.85) !important;
+  backdrop-filter: blur(28px) saturate(1.85) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] pre[data-testid="background-task-command"] {
+  background-color: var(--editor-code-block-background) !important;
+  border-radius: 10px !important;
+  border: 0.5px solid var(--card-border) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="background-task-command-copy"],
+  [data-testid="background-task-command-expand-toggle"]
+) {
+  border-radius: 7px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-scroll-bottom {
+  border-radius: 9999px !important;
+  background-color: var(--card) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .agy-scroll-bottom {
+  background-color: var(--glass) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6) !important;
+  backdrop-filter: blur(20px) saturate(1.6) !important;
+}
+
+/* ==========================================================================
+   8. R1.4 Terminal, Editor & Workspace Panels (Browser-Hole Safe)
+   ========================================================================== */
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-inset-shell {
+  --card-radius: 12px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-titlebar {
+  color: var(--foreground);
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="pane-titlebar-toolbar"] button,
+  [data-testid="breadcrumb-segment"]
+) {
+  border-radius: 9999px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="pane-titlebar-toolbar"] button,
+  [data-testid="breadcrumb-segment"]
+):not(:disabled):hover {
+  background-color: var(--secondary) !important;
+}
+
+/* Side-panel auxiliary tabs: Safari 28px unified rounded-full capsule ([ Review | + ]) */
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"] {
+  border-bottom: none !important;
+  gap: 2px !important;
+  align-items: center !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"]:has(.agy-aux-tab) {
+  align-self: flex-start !important;
+  width: fit-content !important;
+  max-width: calc(100% - 88px) !important;
+  margin: 6px 0 6px 8px !important;
+  padding: 3px !important;
+  padding-inline: 3px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"]:has(.agy-aux-tab) > div:first-child {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  gap: 2px !important;
+  overflow: visible !important;
+  border-radius: 9999px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"]:has(.agy-aux-tab) > div.flex-1 {
+  display: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"] .agy-aux-tab {
+  height: 22px !important;
+  min-height: 22px !important;
+  border-radius: 9999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"] .agy-aux-tab > button {
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+  padding-left: 8px !important;
+  padding-right: 9px !important;
+  font-size: 12.5px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"] .agy-aux-tab:is(:hover, :focus-within) > button {
+  padding-right: 26px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"] .agy-aux-tab .agy-hover-actions {
+  border-radius: 0 9999px 9999px 0 !important;
+  padding-left: 10px !important;
+  background: linear-gradient(to right, transparent 0%, var(--card, var(--secondary)) 42%) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"] .agy-aux-tab:not(:hover):not(:focus-within) .agy-hover-actions {
+  opacity: 0 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"] .agy-aux-tab:is([aria-selected="true"], [data-active="true"], [class*="bg-muted"], [class*="bg-secondary"]) {
+  background-color: color-mix(in srgb, var(--foreground) 6.5%, transparent) !important;
+  color: var(--foreground) !important;
+  box-shadow: none !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-side-panel-strip="true"] .agy-aux-tab:is([aria-selected="true"], [data-active="true"], [class*="bg-muted"], [class*="bg-secondary"]) {
+  background-color: rgba(255, 255, 255, 0.11) !important;
+}
+
+/* Keep resting split-sash invisible unless actively hovered */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="aux-pane-split"] > div:nth-child(2) .bg-border {
+  background-color: transparent !important;
+}
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="aux-pane-split"] > div:nth-child(2):hover .bg-border {
+  background-color: var(--sash-line, var(--border)) !important;
+}
+
+/* Integrated Terminal & Monaco Editor */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="bottom-terminal-panel"]:not([data-has-browser-hole="true"]) {
+  background-color: var(--background) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid^="bottom-terminal-panel-row-"] {
+  border-radius: 8px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="bottom-terminal-panel-new"],
+  [data-testid="bottom-terminal-panel-menu-split"],
+  [data-testid="bottom-terminal-panel-menu-kill"]
+) {
+  border-radius: 7px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .xterm {
+  background-color: var(--background) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .monaco-editor {
+  --vscode-editor-background: var(--background);
+  --vscode-editorGutter-background: var(--background);
+}
+
+/* Built-in Browser Omnibox (Safari-like unified capsule) & Status Bar */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="browser-url-bar"] {
+  border-bottom: 0.5px solid var(--border);
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="browser-omnibox-pill"] {
+  border-radius: 10px !important;
+  background-color: var(--onyx-well) !important;
+  box-shadow: inset 0 0 0 0.5px var(--border) !important;
+  transition: background-color 150ms ease, box-shadow 180ms ease;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="browser-omnibox-pill"]:focus-within {
+  background-color: var(--card) !important;
+  box-shadow: 0 0 0 1.5px var(--focus-ring-color), inset 0 0 0 0.75px color-mix(in srgb, var(--primary) 55%, transparent) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="layout-status-bar"] {
+  background-color: var(--shell) !important;
+  border-top: 0.5px solid var(--border) !important;
+  color: var(--muted-foreground);
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="layout-status-bar"] button {
+  border-radius: 6px !important;
+}
+
+/* ==========================================================================
+   9. R1.5 Settings, Modals/Dialogs, Base UI Overlays, Switches & Tabs
+   ========================================================================== */
+
+/* Text inputs, fields, textareas & select triggers (defeats input.agy-field pill !important) */
+html[data-apple-hig="1"] body[data-agy-theme] .agy-select-trigger,
+html[data-apple-hig="1"] body[data-agy-theme] .agy-field,
+html[data-apple-hig="1"] body[data-agy-theme] input.agy-field,
+html[data-apple-hig="1"] body[data-agy-theme] textarea.agy-textarea,
+html[data-apple-hig="1"] body[data-agy-theme] input:is(:not([type]), [type="text"], [type="search"], [type="email"], [type="url"], [type="password"], [type="number"], [type="tel"]):is([class~="border"], [class*="border-"], [class*="bg-"]:not([class*="bg-transparent"])):not([class*="rounded-none"], [class*="rounded-l-"], [class*="rounded-r-"]) {
+  border-radius: 10px !important;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(input, textarea, .agy-select-trigger, .agy-field):focus-visible:not(.no-focus-ring) {
+  outline: none !important;
+  box-shadow: 0 0 0 1.5px var(--focus-ring-color) !important;
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent) !important;
+}
+
+/* Settings Modal & Dialogs */
+html[data-apple-hig="1"] body[data-agy-theme] :is(.agy-dialog:not([class*="rounded-none"]), .settings-modal-container):not([data-has-browser-hole="true"]) {
+  border-radius: 20px !important;
+  background-color: var(--background) !important;
+  border: 0.5px solid var(--card-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 24px 64px -14px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] {
+  background: linear-gradient(180deg, #F0F2F7 0%, #E7EAF1 100%) !important;
+  border-inline-end: 0.5px solid rgba(29, 29, 31, 0.09) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="settings-sidebar"] {
+  background: linear-gradient(180deg, #F1F2F5 0%, #E8E9EE 100%) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="settings-sidebar"] {
+  background: linear-gradient(180deg, #1B1C22 0%, #14151B 100%) !important;
+  border-inline-end: 0.5px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid="settings-sidebar"] button, [data-testid^="settings-nav-item-"]) {
+  border-radius: 9px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] [data-testid^="settings-nav-item-"] {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  gap: 8px !important;
+  margin-bottom: 2px !important;
+}
+
+/* Remove Account completely from Settings modal sidebar; Account now lives in standalone main-UI avatar modal */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] > div:has(> [data-testid="settings-nav-item-Account"]) {
+  display: none !important;
+}
+
+/* When opened via the main-UI Account avatar, render the exact Settings modal frame dedicated to Account (hide Settings sidebar) */
+html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container[data-apple-account-modal="1"] [data-testid="settings-sidebar"] {
+  display: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container[data-apple-account-modal="1"] .apple-account-traffic-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  display: flex !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container[data-apple-account-modal="1"] h2,
+html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container[data-apple-account-modal="1"] > div > div > div > div:first-child {
+  padding-left: 4px;
+}
+
+/* macOS Preferences top-left traffic lights for Settings modal */
+html[data-apple-hig="1"] .settings-modal-container > button[aria-label="Close"] {
+  display: none !important;
+}
+
+.apple-settings-traffic-lights {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 4px 16px;
+  flex-shrink: 0;
+}
+
+html[data-apple-hig="1"] .apple-settings-traffic-lights {
+  display: flex;
+}
+
+html[data-apple-hig="1"] [data-testid="settings-sidebar"] > .apple-settings-traffic-lights + div {
+  padding-top: 2px !important;
+}
+
+/* Native Settings Search Box (macOS System Settings sidebar search field) */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] .sticky.bg-sidebar:has([data-testid="settings-search-input"]) {
+  background: transparent !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] .agy-field:has([data-testid="settings-search-input"]) {
+  height: 30px !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 0.5px solid rgba(29, 29, 31, 0.11) !important;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.03), 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="settings-sidebar"] .agy-field:has([data-testid="settings-search-input"]) {
+  background: rgba(255, 255, 255, 0.075) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] .agy-field:has([data-testid="settings-search-input"]):focus-within {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent) !important;
+  box-shadow: 0 0 0 2px var(--focus-ring-color) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="settings-sidebar"] .agy-field:has([data-testid="settings-search-input"]):focus-within {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] .agy-field:has([data-testid="settings-search-input"]) > svg[data-apple-sf-icon="1"] {
+  position: absolute !important;
+  left: 9px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 13.5px !important;
+  height: 13.5px !important;
+  color: var(--muted-foreground) !important;
+  opacity: 0.78 !important;
+  pointer-events: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-search-input"] {
+  padding-left: 28px !important;
+  padding-right: 26px !important;
+  font-size: 12.5px !important;
+  letter-spacing: -0.005em !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-search-input"]::placeholder {
+  color: var(--muted-foreground) !important;
+  opacity: 0.72 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] .agy-field:has([data-testid="settings-search-input"]) > button[aria-label="Clear search"] {
+  right: 5px !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-search-results"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  padding: 2px 0 !important;
+}
+
+/* Conversation Image Lightbox ([data-testid="media-modal"]) — macOS Quick Look styling */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="media-modal"] {
+  background: rgba(18, 20, 26, 0.46) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="media-modal"] {
+  -webkit-backdrop-filter: blur(20px) saturate(1.35) !important;
+  backdrop-filter: blur(20px) saturate(1.35) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="media-modal"] {
+  background: rgba(8, 9, 13, 0.68) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="media-modal-header"] {
+  padding: 14px 18px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="media-modal-header"] > div {
+  gap: 8px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="media-modal-header"] button {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: #1D1D1F !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, box-shadow 140ms ease !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="media-modal-header"] button {
+  -webkit-backdrop-filter: blur(24px) saturate(1.7) !important;
+  backdrop-filter: blur(24px) saturate(1.7) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="media-modal-header"] button {
+  background: rgba(34, 36, 44, 0.78) !important;
+  color: #F5F5F7 !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="media-modal-header"] button:not(:disabled):hover {
+  transform: scale(1.06);
+  background: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="media-modal-header"] button:not(:disabled):hover {
+  background: rgba(52, 55, 66, 0.9) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="media-modal"] img {
+  border-radius: 12px !important;
+  box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.48), 0 0 0 0.5px rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="media-modal-zoom-controls"] {
+  padding: 3px 4px !important;
+  gap: 2px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: #1D1D1F !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="media-modal-zoom-controls"] {
+  -webkit-backdrop-filter: blur(26px) saturate(1.8) !important;
+  backdrop-filter: blur(26px) saturate(1.8) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="media-modal-zoom-controls"] {
+  background: rgba(34, 36, 44, 0.82) !important;
+  color: #F5F5F7 !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 12px 34px -6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="media-modal-zoom-controls"] button {
+  color: inherit !important;
+  border-radius: 9999px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="media-modal-zoom-controls"] button:not(:disabled):hover {
+  background: rgba(0, 0, 0, 0.07) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="media-modal-zoom-controls"] button:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.apple-tl-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.apple-tl-close {
+  appearance: none;
+  background: #FF5F57 !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.14) !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: filter 120ms ease, transform 110ms ease !important;
+}
+
+.apple-tl-close:hover {
+  filter: brightness(0.97);
+}
+
+.apple-tl-close:active {
+  background: #E0443E !important;
+  transform: scale(0.94);
+}
+
+.apple-tl-glyph {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 110ms ease;
+}
+
+.apple-settings-traffic-lights:hover .apple-tl-glyph,
+.apple-tl-close:focus-visible .apple-tl-glyph {
+  opacity: 1;
+}
+
+.apple-tl-disabled {
+  background: rgba(29, 29, 31, 0.12);
+  border: 0.5px solid rgba(29, 29, 31, 0.08);
+  cursor: default;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-tl-disabled {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] [data-testid^="settings-nav-item-"]:not([class*="bg-secondary"]):not([class*="bg-border"]):not([class*="bg-sidebar-secondary"]):hover {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="settings-sidebar"] [data-testid^="settings-nav-item-"]:not([class*="bg-secondary"]):not([class*="bg-border"]):not([class*="bg-sidebar-secondary"]):hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] [data-testid^="settings-nav-item-"]:is([class*="bg-secondary"], [class*="bg-border"], [class*="bg-muted"], [class*="bg-sidebar-secondary"]) {
+  background-color: rgba(0, 113, 227, 0.13) !important;
+  color: #0055B8 !important;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 113, 227, 0.22) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="settings-sidebar"] [data-testid^="settings-nav-item-"]:is([class*="bg-secondary"], [class*="bg-border"], [class*="bg-muted"], [class*="bg-sidebar-secondary"]) {
+  background-color: rgba(84, 91, 102, 0.14) !important;
+  color: #1D1D1F !important;
+  box-shadow: inset 0 0 0 0.5px rgba(84, 91, 102, 0.20) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="settings-sidebar"] [data-testid^="settings-nav-item-"]:is([class*="bg-secondary"], [class*="bg-border"], [class*="bg-muted"], [class*="bg-sidebar-secondary"]) {
+  background-color: rgba(10, 132, 255, 0.22) !important;
+  color: #64B5FF !important;
+  box-shadow: inset 0 0 0 0.5px rgba(64, 156, 255, 0.30) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-search-input"] {
+  border-radius: 10px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="bottom-sheet"]:not([data-has-browser-hole="true"]) {
+  border-radius: 20px 20px 0 0 !important;
+  background-color: var(--card) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow) !important;
+}
+
+/* Spotlight Command Palette & Quick Input (keep [data-modal-shell] wrapper transparent so no double-radius frame occurs) */
+html[data-apple-hig="1"] body[data-agy-theme] [role="dialog"]:is([data-modal-shell], :has([data-testid="fastpick"])) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid="fastpick"].agy-fastpick, .quick-input-widget) {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  background-color: var(--card) !important;
+  border: 0.5px solid var(--card-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="fastpick"] [role="listbox"] {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="fastpick-prefix-trigger"] {
+  border-radius: 11px !important;
+}
+
+/* Base UI Popovers, Menus, Context Menus, Side-Panel Popovers & Tooltips */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  .agy-overlay,
+  [data-testid="context-menu-popup"],
+  [data-testid="context-menu-submenu-popup"],
+  [data-testid="permissions-menu"],
+  [data-testid="side-panel-popover"],
+  [role="menu"],
+  [role="listbox"]:not([data-testid="fastpick"] [role="listbox"]),
+  [role="dialog"]:not(.settings-modal-container):not(.agy-dialog):not([data-modal-shell]):not(:has([data-testid="fastpick"])),
+  [role="alertdialog"],
+  .agy-toast,
+  .agy-tip-card,
+  .compact-tooltip
+):not(:where([data-has-browser-hole="true"])) {
+  border-radius: 14px !important;
+  background-color: var(--card) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 0 0 0.5px var(--card-border), var(--glass-shadow) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
+  .surface-glass,
+  .agy-fastpick.surface-glass,
+  .quick-input-widget.surface-glass,
+  .agy-overlay,
+  [data-testid="context-menu-popup"],
+  [data-testid="context-menu-submenu-popup"],
+  [data-testid="permissions-menu"],
+  [data-testid="side-panel-popover"],
+  [role="menu"],
+  [role="listbox"]:not([data-testid="fastpick"] [role="listbox"]),
+  [role="dialog"]:not(.settings-modal-container):not(.agy-dialog):not([data-modal-shell]):not(:has([data-testid="fastpick"])),
+  [role="alertdialog"],
+  .agy-toast,
+  .agy-tip-card,
+  .compact-tooltip
+):not(:where([data-has-browser-hole="true"])) {
+  background-color: var(--menu-surface, var(--card)) !important;
+  border-color: var(--glass-border) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(1.8) !important;
+  backdrop-filter: blur(42px) saturate(1.8) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 0 0 0.5px var(--glass-border), 0 18px 46px -10px rgba(0, 0, 0, 0.18), 0 4px 12px -2px rgba(0, 0, 0, 0.08) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme].dark :is(
+  .surface-glass,
+  .agy-fastpick.surface-glass,
+  .quick-input-widget.surface-glass,
+  .agy-overlay,
+  [data-testid="context-menu-popup"],
+  [data-testid="context-menu-submenu-popup"],
+  [data-testid="permissions-menu"],
+  [data-testid="side-panel-popover"],
+  [role="menu"],
+  [role="listbox"]:not([data-testid="fastpick"] [role="listbox"]),
+  [role="dialog"]:not(.settings-modal-container):not(.agy-dialog):not([data-modal-shell]):not(:has([data-testid="fastpick"])),
+  [role="alertdialog"],
+  .agy-toast,
+  .agy-tip-card,
+  .compact-tooltip
+):not(:where([data-has-browser-hole="true"])) {
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 0 0 0.5px var(--glass-border), 0 22px 54px -10px rgba(0, 0, 0, 0.68), 0 4px 14px -2px rgba(0, 0, 0, 0.42) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  .agy-overlay-item,
+  [role="menuitem"],
+  [role="option"]
+) {
+  border-radius: 8px !important;
+}
+
+/* macOS NSSwitch for [role="switch"] */
+html[data-apple-hig="1"] body[data-agy-theme] [role="switch"] {
+  border-radius: 9999px !important;
+  background-image: none !important;
+  filter: none !important;
+  transition: background-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [role="switch"][aria-checked="false"] {
+  background-color: color-mix(in srgb, var(--foreground) 20%, var(--card)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 46%, var(--card)), inset 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [role="switch"][aria-checked="true"] {
+  background-color: var(--primary) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [role="switch"] > span {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.06) !important;
+  transition: transform 180ms var(--gg-spring-ease) !important;
+}
+
+/* macOS Segmented / Pill Tabs for [role="tablist"] & [role="tab"] */
+html[data-apple-hig="1"] body[data-agy-theme] [role="tablist"] {
+  border-radius: 10px !important;
+  padding: 2.5px !important;
+  background-color: var(--onyx-well) !important;
+  border: 0.5px solid var(--border) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [role="tab"] {
+  border-radius: 7.5px !important;
+  color: var(--secondary-foreground);
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [role="tab"][aria-selected="true"] {
+  background-color: var(--onyx-key) !important;
+  color: var(--foreground) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px var(--border) !important;
+}
+
+@keyframes applePopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.975) translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+html[data-apple-hig="1"][data-apple-motion="on"] body[data-agy-theme] :is(
+  .agy-fastpick,
+  .quick-input-widget,
+  .agy-overlay,
+  [data-testid="context-menu-popup"],
+  [data-testid="context-menu-submenu-popup"],
+  [data-testid="permissions-menu"],
+  [data-testid="side-panel-popover"],
+  [role="menu"],
+  [role="listbox"]
+) {
+  animation: applePopIn 160ms var(--gg-spring-ease);
+}
+
+/* Prevent backdrop-filter/transform from trapping position:fixed submenus (e.g. Model -> View Usage) */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  .agy-overlay,
+  .surface-glass,
+  [role="menu"],
+  [role="listbox"]
+):has([data-testid="model-selector-panel"], [role="presentation"], [role="menu"]),
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="model-selector-panel"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Hide right-side scrollbars in Conversations, Settings, Sidebar & Overlays while keeping wheel/trackpad scrolling */
+html[data-apple-hig="1"] :is(
+  [data-overlay-scrollbar-track],
+  [data-testid="overlay-scrollbar"]
+):not([data-orientation="horizontal"]):not(.monaco-editor *):not(.xterm *),
+html[data-apple-hig="1"] :is(
+  [data-overlay-scrollbar-track],
+  [data-testid="overlay-scrollbar"]
+):not([data-orientation="horizontal"]):not(.monaco-editor *):not(.xterm *) [data-testid="overlay-scrollbar-thumb"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  .agy-sheet,
+  .agy-sheet *,
+  .settings-modal-container,
+  .settings-modal-container *,
+  .agy-dialog,
+  .agy-dialog *,
+  [data-testid="bottom-sheet"],
+  [data-testid="bottom-sheet"] *,
+  [data-testid="settings-sidebar"],
+  [data-testid="settings-sidebar"] *,
+  [data-testid="conversation-view"],
+  [data-testid="conversation-view"] *,
+  [data-testid="subagent-tab-conversation"],
+  [data-testid="subagent-tab-conversation"] *,
+  [data-testid="autoscroll-viewport"],
+  div[aria-label="Sidebar"],
+  div[aria-label="Sidebar"] *,
+  [data-main-content-body],
+  [data-main-content-body] *
+):not(.monaco-editor):not(.monaco-editor *):not(.xterm):not(.xterm *) {
+  scrollbar-width: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  .agy-sheet,
+  .agy-sheet *,
+  .settings-modal-container,
+  .settings-modal-container *,
+  .agy-dialog,
+  .agy-dialog *,
+  [data-testid="bottom-sheet"],
+  [data-testid="bottom-sheet"] *,
+  [data-testid="settings-sidebar"],
+  [data-testid="settings-sidebar"] *,
+  [data-testid="conversation-view"],
+  [data-testid="conversation-view"] *,
+  [data-testid="subagent-tab-conversation"],
+  [data-testid="subagent-tab-conversation"] *,
+  [data-testid="autoscroll-viewport"],
+  div[aria-label="Sidebar"],
+  div[aria-label="Sidebar"] *,
+  [data-main-content-body],
+  [data-main-content-body] *
+):not(.monaco-editor):not(.monaco-editor *):not(.xterm):not(.xterm *)::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+html[data-apple-hig="1"] ::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* ==========================================================================
+   10. Explicit Config Toggle Overrides: liquidGlass=off & springMotion=off (R2)
+   ========================================================================== */
+
+html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] :is(
+  .surface-glass,
+  .surface-composer > .surface-composer-card,
+  .agy-overlay,
+  .agy-fastpick,
+  .agy-fastpick.surface-glass,
+  .quick-input-widget,
+  .quick-input-widget.surface-glass,
+  [data-testid="overview-panel-host-sibling"],
+  [data-testid="overview-panel-host-overlay"],
+  [data-testid="context-menu-popup"],
+  [data-testid="context-menu-submenu-popup"],
+  [data-testid="permissions-menu"],
+  [data-testid="side-panel-popover"],
+  [role="menu"],
+  [role="listbox"],
+  [role="dialog"],
+  [role="alertdialog"],
+  .agy-dialog,
+  .settings-modal-container,
+  .agy-toast,
+  .agy-tip-card,
+  .compact-tooltip,
+  .agy-takeover-card,
+  .agy-scroll-bottom
+):not(:where([data-has-browser-hole="true"])) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: var(--card) !important;
+}
+
+html[data-apple-hig="1"][data-apple-motion="off"] body[data-agy-theme] :is(
+  button,
+  .agy-button,
+  .agy-button-xs,
+  .agy-button-sm,
+  .agy-button-md,
+  .agy-button-lg,
+  .agy-button-icon-sm,
+  .agy-button-icon,
+  .agy-button-icon-lg,
+  .surface-composer,
+  .surface-composer > .surface-composer-card,
+  .agy-floating-composer-presence,
+  .agy-floating-composer-shelf-wrap,
+  .agy-floating-composer-shelf-inner,
+  .agy-select-trigger,
+  .agy-field,
+  input,
+  textarea,
+  .agy-hover-row,
+  .agy-sidebar-row,
+  .agy-aux-tab,
+  .agy-fastpick,
+  .quick-input-widget,
+  .agy-overlay,
+  [data-testid="overview-panel-host-sibling"],
+  [data-testid="overview-panel-host-overlay"],
+  [data-testid="context-menu-popup"],
+  [data-testid="context-menu-submenu-popup"],
+  [data-testid="permissions-menu"],
+  [data-testid="side-panel-popover"],
+  [role="menu"],
+  [role="listbox"],
+  [role="switch"],
+  [role="switch"] > span,
+  [role="tab"],
+  .animate-slideIn,
+  .animate-overview-panel,
+  svg[viewBox="0 -960 960 960"],
+  #apple-hig-settings-panel,
+  #apple-hig-settings-panel *
+) {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+
+html[data-apple-hig="1"][data-apple-motion="off"] body[data-agy-theme] :is(
+  button,
+  .agy-button,
+  .surface-composer,
+  [role="tab"],
+  .apple-thumb-btn
+):is(:active, :focus-within, :hover) {
+  transform: none !important;
+}
+
+/* ==========================================================================
+   11. Injected Settings -> Appearance Apple HIG Switcher Card
+   ========================================================================== */
+
+html[data-apple-hig="1"] [data-apple-mutex="1"] {
+  display: none !important;
+}
+
+html[data-apple-hig="1"] #theme .agy-card > [data-apple-mutex="1"] + * {
+  border-top-width: 0 !important;
+}
+
+/* macOS Appearance Thumbnail Picker & Unified Settings Switch Container */
+#apple-hig-settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-family: inherit;
+}
+
+.apple-hig-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+
+@media (max-width: 680px) {
+  .apple-hig-thumb-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.apple-thumb-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ag-s-fg-2, var(--secondary-foreground));
+  font-family: inherit;
+  transition: transform 140ms var(--gg-spring-ease, ease), color 140ms ease;
+}
+
+.apple-thumb-btn:hover {
+  color: var(--ag-s-fg, var(--foreground));
+}
+
+.apple-thumb-btn:active {
+  transform: scale(0.97);
+}
+
+.apple-thumb-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  padding: 5px;
+  background: var(--tw-wall, linear-gradient(135deg, #E8F4FA 0%, #D9EDE6 100%));
+  border: 1.5px solid var(--ag-s-border, rgba(128, 128, 128, 0.22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 4px rgba(0, 0, 0, 0.06);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.apple-thumb-btn[data-active="true"] .apple-thumb-frame {
+  border-color: var(--primary, #0D9488) !important;
+  box-shadow:
+    0 0 0 2.5px color-mix(in srgb, var(--primary, #0D9488) 26%, transparent),
+    0 4px 12px -2px color-mix(in srgb, var(--primary, #0D9488) 22%, transparent);
+}
+
+.apple-thumb-btn[data-active="true"] .apple-thumb-label {
+  color: var(--ag-s-fg, var(--foreground)) !important;
+  font-weight: 600 !important;
+}
+
+.apple-thumb-win {
+  flex: 1 1 auto;
+  border-radius: 6px;
+  background: var(--tw-canvas, #FFFFFF);
+  border: 0.5px solid rgba(128, 128, 128, 0.24);
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.apple-thumb-side {
+  background: var(--tw-side, #EFF4F3);
+  border-right: 0.5px solid rgba(128, 128, 128, 0.16);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.apple-thumb-dots {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.apple-thumb-dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  display: block;
+}
+
+.apple-thumb-dots i:nth-child(1) { background: #FF5F57; }
+.apple-thumb-dots i:nth-child(2) { background: #FEBC2E; }
+.apple-thumb-dots i:nth-child(3) { background: #28C840; }
+
+.apple-thumb-nav {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--tw-pill, rgba(13, 148, 136, 0.28));
+  width: 90%;
+}
+
+.apple-thumb-nav.dim {
+  background: var(--tw-muted, rgba(128, 128, 128, 0.24));
+  width: 72%;
+}
+
+.apple-thumb-main {
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.apple-thumb-b-ai {
+  align-self: flex-start;
+  width: 68%;
+  height: 8px;
+  border-radius: 3.5px;
+  background: var(--tw-ai, #EFECEB);
+  border: 0.5px solid rgba(128, 128, 128, 0.18);
+}
+
+.apple-thumb-b-user {
+  align-self: flex-end;
+  width: 56%;
+  height: 7px;
+  border-radius: 3.5px;
+  background: var(--tw-user, #CCFBF1);
+  border: 0.5px solid var(--tw-pill, rgba(13, 148, 136, 0.35));
+}
+
+.apple-thumb-bar {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--tw-muted, rgba(128, 128, 128, 0.18));
+  width: 100%;
+}
+
+/* Preset Palette Preview Definitions */
+.apple-thumb-btn[data-apple-preset-btn="native"] {
+  --tw-wall: linear-gradient(135deg, #E5E7EB 0%, #D1D5DB 100%);
+  --tw-canvas: #FFFFFF;
+  --tw-side: #F5F6F8;
+  --tw-ai: #F3F4F6;
+  --tw-user: #DBEAFE;
+  --tw-pill: rgba(59, 130, 246, 0.35);
+}
+
+.apple-thumb-btn[data-apple-preset-btn="auto"] {
+  --tw-wall: linear-gradient(135deg, #DDF6EE 0%, #DDF6EE 49%, #1E2428 51%, #14171D 100%);
+  --tw-canvas: linear-gradient(90deg, #FAFFFD 0%, #FAFFFD 49%, #16181F 51%, #16181F 100%);
+  --tw-side: #EFF6F4;
+  --tw-ai: #EAE6FF;
+  --tw-user: #34D399;
+  --tw-pill: rgba(13, 148, 136, 0.45);
+}
+
+.apple-thumb-btn[data-apple-preset-btn="apple-light"] {
+  --tw-wall: linear-gradient(135deg, #D2F4EA 0%, #E7E6FF 100%);
+  --tw-canvas: #F9FCFC;
+  --tw-side: #EDF4F2;
+  --tw-ai: linear-gradient(180deg, #FFFFFF 0%, #ECE6FF 100%);
+  --tw-user: linear-gradient(180deg, #EDFCF5 0%, #CFF5E3 100%);
+  --tw-pill: rgba(13, 148, 136, 0.48);
+}
+
+.apple-thumb-btn[data-apple-preset-btn="apple-sand"] {
+  --tw-wall: linear-gradient(135deg, #FFE0D4 0%, #FCE5F0 100%);
+  --tw-canvas: #FFF9F7;
+  --tw-side: #F9EEEC;
+  --tw-ai: linear-gradient(180deg, #FFFFFF 0%, #FBEAF2 100%);
+  --tw-user: linear-gradient(180deg, #FFF3EE 0%, #FFDCD0 100%);
+  --tw-pill: rgba(225, 107, 90, 0.48);
+}
+
+.apple-thumb-btn[data-apple-preset-btn="apple-graphite"] {
+  --tw-wall: linear-gradient(135deg, #E6DFFF 0%, #D8EEFD 100%);
+  --tw-canvas: #FAF9FE;
+  --tw-side: #EFEAF8;
+  --tw-ai: linear-gradient(180deg, #FFFFFF 0%, #E5F3FC 100%);
+  --tw-user: linear-gradient(180deg, #F5F2FF 0%, #E5DCFF 100%);
+  --tw-pill: rgba(109, 93, 251, 0.48);
+}
+
+.apple-thumb-btn[data-apple-preset-btn="apple-dark"] {
+  --tw-wall: linear-gradient(135deg, #1A2F2C 0%, #242138 100%);
+  --tw-canvas: #14151B;
+  --tw-side: #1C1E26;
+  --tw-ai: rgba(68, 64, 94, 0.85);
+  --tw-user: rgba(45, 160, 120, 0.48);
+  --tw-pill: rgba(52, 211, 153, 0.58);
+  --tw-muted: rgba(255, 255, 255, 0.16);
+}
+
+.apple-thumb-btn[data-apple-preset-btn="apple-midnight"] {
+  --tw-wall: linear-gradient(135deg, #0D1728 0%, #16182B 100%);
+  --tw-canvas: #0D0E14;
+  --tw-side: #151722;
+  --tw-ai: rgba(46, 49, 72, 0.90);
+  --tw-user: rgba(56, 189, 248, 0.44);
+  --tw-pill: rgba(56, 189, 248, 0.58);
+  --tw-muted: rgba(255, 255, 255, 0.16);
+}
+
+.apple-thumb-label {
+  font-size: 11.5px;
+  line-height: 15px;
+  color: var(--ag-s-fg-2, var(--secondary-foreground));
+  text-align: center;
+  white-space: nowrap;
+}
+
+.apple-hig-mutex-note {
+  font-size: 12px;
+  color: var(--ag-s-fg-3, var(--muted-foreground));
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-apple-hig="1"] body[data-agy-theme] :is(
+    button,
+    .agy-button,
+    .surface-composer,
+    .surface-composer > .surface-composer-card,
+    .agy-fastpick,
+    .quick-input-widget,
+    .agy-overlay,
+    [data-testid="overview-panel-host-sibling"],
+    [data-testid="overview-panel-host-overlay"],
+    [role="menu"],
+    [role="listbox"],
+    [role="switch"] > span
+  ) {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   12. macOS 27 (Golden Gate) Titlebar Liquid Glass Capsules, Sidebar Chrome & SF Icons
+   ========================================================================== */
+
+/* Reversible SF Symbols swap: hidden in native mode, shown when data-apple-hig="1" */
+svg[data-apple-sf-icon="1"] {
+  display: none;
+  flex-shrink: 0;
+  pointer-events: none;
+  shape-rendering: geometricPrecision;
+}
+
+html[data-apple-hig="1"] :is(
+  svg[data-apple-orig-icon="1"],
+  [data-testid="sidebar-toggle"] svg:not([data-apple-sf-icon="1"]),
+  button[aria-label="Go Back"] svg:not([data-apple-sf-icon="1"]),
+  button[aria-label="Go Forward"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="sidebar-search-button"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="new-conversation-button"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="automations-button"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="sidebar-navigation-items"] a[href="/customizations"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="settings-button"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="titlebar-more-actions"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="toggle-overview-panel"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="toggle-aux-sidebar"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="project-header-icon"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="sidebar-add-project-button"] svg:not([data-apple-sf-icon="1"]),
+  button[aria-label="Display Options"] svg:not([data-apple-sf-icon="1"]),
+  button[aria-label="New Conversation in Project"] svg:not([data-apple-sf-icon="1"]),
+  button[aria-label="Project options"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="conversation-archive-button"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="conversation-pin-button"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="conversation-kebab"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="input-cancel-button"] svg:not([data-apple-sf-icon="1"]),
+  button[aria-label="Add context"] svg:not([data-apple-sf-icon="1"]),
+  button[aria-label="Record voice memo"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="overview-panel-row-review"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="overview-panel-row-files"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="overview-panel-row-terminal"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="cascade-system-message-toolbar"] button[aria-label="Copy"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="user-message-actions"] button[aria-label="Copy"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="user-message-actions"] [data-testid="revert-button"] svg:not([data-apple-sf-icon="1"]),
+  button[aria-label="Good response"] svg:not([data-apple-sf-icon="1"]),
+  button[aria-label="Bad response"] svg:not([data-apple-sf-icon="1"])
+) {
+  display: none !important;
+}
+
+html[data-apple-hig="1"] svg[data-apple-sf-icon="1"] {
+  display: inline-block !important;
+}
+
+/* Inset shell window curvature & subtle top ambient depth */
+html[data-apple-hig="1"] body[data-agy-theme] .agy-inset-shell {
+  --card-radius: 16px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-sheet[data-sheet-inset] [data-main-content-body] {
+  background-image: radial-gradient(ellipse 80% 210px at 50% -90px, rgba(0, 113, 227, 0.032), transparent 72%) !important;
+  box-shadow: 0 2px 14px -4px rgba(0, 20, 50, 0.06), inset 0 0 0 0.5px rgba(29, 29, 31, 0.07) !important;
+}
+
+/* When right auxiliary panel is docked/expanded, keep both cards 16px rounded with an 8px canvas gap */
+html[data-apple-hig="1"] body[data-agy-theme] .agy-sheet[data-sheet-inset][data-side-panel-docked="true"] [data-main-content-body] {
+  border-radius: 16px !important;
+  margin-right: 4px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-sheet[data-sheet-inset][data-side-panel-docked="true"] [data-side-panel-strip="true"] + div {
+  border-radius: 16px !important;
+  margin-left: 4px !important;
+  box-shadow: 0 2px 14px -4px rgba(0, 20, 50, 0.06), inset 0 0 0 0.5px rgba(29, 29, 31, 0.07) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] .agy-sheet[data-sheet-inset] [data-main-content-body] {
+  background-image: none !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .agy-sheet[data-sheet-inset] [data-main-content-body],
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .agy-sheet[data-sheet-inset][data-side-panel-docked="true"] [data-side-panel-strip="true"] + div {
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.48), inset 0 0 0 0.5px rgba(255, 255, 255, 0.07) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .agy-sheet[data-sheet-inset] [data-main-content-body] {
+  background-image: radial-gradient(ellipse 80% 210px at 50% -90px, rgba(10, 132, 255, 0.055), transparent 72%) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] div[aria-label="Sidebar"] {
+  background: var(--sidebar) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="conversation-list-sidebar"] .bg-sidebar {
+  background-color: var(--sidebar) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="conversation-list-sidebar"] [data-testid="project-header"] {
+  background-color: transparent !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="conversation-list-sidebar"] [data-testid="project-header"]:not(:disabled):hover {
+  background-color: var(--apple-sidebar-hover) !important;
+}
+
+/* Remove right-end vertical grey gradient fade seam next to right-cluster capsule */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="right-cluster-fade"] {
+  display: none !important;
+}
+
+/* Top-Left, Middle-Right & Top-Right Unified 28px Safari Liquid Glass Capsules */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]),
+  div:has(> [data-testid="open-editor-single"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab),
+  div:has(> [data-testid="toggle-aux-sidebar"])
+) {
+  height: 28px !important;
+  min-height: 28px !important;
+  border-radius: 9999px !important;
+  padding: 2px 4px !important;
+  gap: 2px !important;
+  align-items: center !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 249, 252, 0.80) 100%) !important;
+  border: 0.5px solid rgba(29, 29, 31, 0.10) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.04),
+    0 2px 7px -2px rgba(0, 0, 0, 0.075),
+    0 1px 2px rgba(0, 0, 0, 0.025) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(
+  div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]),
+  div:has(> [data-testid="open-editor-single"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab),
+  div:has(> [data-testid="toggle-aux-sidebar"])
+) {
+  background: linear-gradient(180deg, rgba(54, 55, 62, 0.78) 0%, rgba(34, 35, 40, 0.72) 100%) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.32),
+    0 3px 10px -2px rgba(0, 0, 0, 0.42) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
+  div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]),
+  div:has(> [data-testid="open-editor-single"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab),
+  div:has(> [data-testid="toggle-aux-sidebar"])
+) {
+  -webkit-backdrop-filter: blur(22px) saturate(1.9) !important;
+  backdrop-filter: blur(22px) saturate(1.9) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"]::before,
+html[data-apple-hig="1"] body[data-agy-theme] [data-side-panel-strip="true"]::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Keep [Review | +] capsule padding symmetric (3px all around for concentric 22px inner pills) */
+html[data-apple-hig="1"] body[data-agy-theme] div[data-side-panel-strip="true"]:has(.agy-aux-tab):has(button) {
+  padding: 3px !important;
+  padding-inline: 3px !important;
+}
+
+/* Remove extra right padding/bg on toggle-aux-sidebar capsule wrapper & give right edge breathing room */
+html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="toggle-aux-sidebar"]) {
+  padding-right: 4px !important;
+  margin-right: 10px !important;
+}
+
+/* Clean borderless macOS Window Titlebar Breadcrumb (no chunky pill border) */
+html[data-apple-hig="1"] body[data-agy-theme] nav[aria-label="Breadcrumb"] {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 4px !important;
+  gap: 3px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="open-editor-single"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Circular Glass Controls inside Titlebar Capsules (all uniform 24px inside 28px capsules) */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="sidebar-toggle"],
+  button[aria-label="Go Back"],
+  button[aria-label="Go Forward"],
+  [data-testid="sidebar-search-button"],
+  [data-testid="titlebar-more-actions"],
+  [data-testid="toggle-overview-panel"],
+  [data-testid="toggle-maximize-pane"],
+  [data-testid="toggle-aux-sidebar"]
+) {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 9999px !important;
+  color: var(--foreground) !important;
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, opacity 140ms ease !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="side-panel-new-tab-button"] {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  border-radius: 9999px !important;
+  color: var(--foreground) !important;
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, opacity 140ms ease !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="sidebar-toggle"],
+  button[aria-label="Go Back"],
+  button[aria-label="Go Forward"],
+  [data-testid="sidebar-search-button"],
+  [data-testid="titlebar-more-actions"],
+  [data-testid="toggle-overview-panel"],
+  [data-testid="side-panel-new-tab-button"],
+  [data-testid="toggle-maximize-pane"],
+  [data-testid="toggle-aux-sidebar"]
+):not(:disabled):hover {
+  background-color: rgba(29, 29, 31, 0.075) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(
+  [data-testid="sidebar-toggle"],
+  button[aria-label="Go Back"],
+  button[aria-label="Go Forward"],
+  [data-testid="sidebar-search-button"],
+  [data-testid="titlebar-more-actions"],
+  [data-testid="toggle-overview-panel"],
+  [data-testid="side-panel-new-tab-button"],
+  [data-testid="toggle-maximize-pane"],
+  [data-testid="toggle-aux-sidebar"]
+):not(:disabled):hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-apple-hig="1"][data-apple-motion="on"] body[data-agy-theme] :is(
+  [data-testid="sidebar-toggle"],
+  button[aria-label="Go Back"],
+  button[aria-label="Go Forward"],
+  [data-testid="sidebar-search-button"],
+  [data-testid="titlebar-more-actions"],
+  [data-testid="toggle-overview-panel"],
+  [data-testid="toggle-maximize-pane"],
+  [data-testid="toggle-aux-sidebar"],
+  [data-testid="side-panel-new-tab-button"]
+):not(:disabled):active {
+  transform: scale(0.91) !important;
+}
+
+/* Top-left capsule keeps ONLY [ sidebar | search ], hiding Back/Forward (< >) */
+html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-search-button"]) :is(
+  button[aria-label="Go Back"],
+  button[aria-label="Go Forward"],
+  div:has(> button[aria-label="Go Back"]):has(> button[aria-label="Go Forward"])
+) {
+  display: none !important;
+}
+
+/* Subtle Apple hairline grouping divider between [ sidebar | search ] */
+html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-search-button"]) > [data-testid="sidebar-toggle"] {
+  position: relative;
+  margin-right: 4px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-search-button"]) > [data-testid="sidebar-toggle"]::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 5px;
+  bottom: 5px;
+  width: 0.5px;
+  background-color: rgba(29, 29, 31, 0.14);
+  pointer-events: none;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] div:has(> [data-testid="sidebar-search-button"]) > [data-testid="sidebar-toggle"]::after {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Breadcrumb segments & Open IDE button inside Glass Capsules */
+html[data-apple-hig="1"] body[data-agy-theme] nav[aria-label="Breadcrumb"] {
+  padding: 2px 6px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="breadcrumb-segment"],
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="open-editor-single"] {
+  height: 24px !important;
+  border-radius: 9999px !important;
+  padding-inline: 9px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="breadcrumb-segment"]:hover,
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="open-editor-single"]:hover {
+  background-color: rgba(29, 29, 31, 0.065) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is([data-testid="breadcrumb-segment"], [data-testid="open-editor-single"]):hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Sidebar Navigation Block: Flat resting rows + Capsule hover pill across all 3 items */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] {
+  gap: 3px !important;
+  margin-top: 4px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button) {
+  height: 32px !important;
+  border-radius: 9999px !important;
+  padding: 0 11px !important;
+  gap: 9px !important;
+  color: var(--secondary-foreground) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0.5px solid transparent !important;
+  box-shadow: none !important;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover {
+  color: #1D1D1F !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEFBF6 100%) !important;
+  border-color: rgba(13, 148, 136, 0.26) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 8px -3px rgba(13, 148, 136, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-sand"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover {
+  color: #231F20 !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF0EA 100%) !important;
+  border-color: rgba(225, 107, 90, 0.26) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 8px -3px rgba(225, 107, 90, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover {
+  color: #1E1D24 !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1EEFF 100%) !important;
+  border-color: rgba(109, 93, 251, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 8px -3px rgba(109, 93, 251, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover {
+  color: #F4F4F8 !important;
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.22) 0%, rgba(52, 211, 153, 0.11) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 14px -4px rgba(0, 0, 0, 0.44) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover {
+  color: #F4F5F8 !important;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.11) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 14px -4px rgba(0, 0, 0, 0.46) !important;
+}
+
+/* Sidebar Footer Settings Row + Standalone Circular Account Avatar Button */
+html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > #ag-quota {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-button"] {
+  height: 31px !important;
+  border-radius: 9999px !important;
+  padding: 0 11px !important;
+  gap: 9px !important;
+  color: var(--secondary-foreground) !important;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 130ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [data-testid="settings-button"] {
+  flex: 1 1 0% !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+.apple-main-acc-btn {
+  display: none;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-btn {
+  flex: 0 0 auto !important;
+  width: 31px !important;
+  height: 31px !important;
+  padding: 1.5px !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  border: 0.5px solid var(--card-border) !important;
+  background: color-mix(in srgb, var(--primary) 14%, transparent) !important;
+  color: var(--primary) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.45)), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, border-color 150ms ease !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-btn:hover {
+  transform: scale(1.06);
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--card-border)) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent), 0 2px 6px rgba(0, 0, 0, 0.14) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-btn:active {
+  transform: scale(0.95);
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  display: block;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-initial {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-button"]:not(:disabled):hover {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  color: var(--foreground) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="settings-button"]:not(:disabled):hover {
+  background-color: rgba(255, 255, 255, 0.11) !important;
+  color: var(--foreground) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 1px 4px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="sidebar-navigation-items"] > :is(a, button):not([data-testid="new-conversation-button"]),
+  [data-testid="settings-button"]
+):is([aria-current="page"], [data-selected="true"]) {
+  background-color: rgba(0, 113, 227, 0.12) !important;
+  color: var(--primary) !important;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 113, 227, 0.20) !important;
+}
+
+/* Apple macOS System Semantic Icon Tints in Sidebar & Titlebar */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="new-conversation-button"] svg[data-apple-sf-icon="1"] {
+  color: #0071E3 !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="new-conversation-button"] svg[data-apple-sf-icon="1"] {
+  color: #545B66 !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="new-conversation-button"] svg[data-apple-sf-icon="1"] {
+  color: #409CFF !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="automations-button"] svg[data-apple-sf-icon="1"] {
+  color: #D97000 !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="automations-button"] svg[data-apple-sf-icon="1"] {
+  color: #FF9F0A !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] a[href="/customizations"] svg[data-apple-sf-icon="1"] {
+  color: #5856D6 !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="sidebar-navigation-items"] a[href="/customizations"] svg[data-apple-sf-icon="1"] {
+  color: #BF5AF2 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-button"] svg[data-apple-sf-icon="1"] {
+  color: #555962 !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="settings-button"] svg[data-apple-sf-icon="1"] {
+  color: #AEAEB2 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-add-project-button"]:not(:disabled):hover svg[data-apple-sf-icon="1"] {
+  color: var(--primary) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="overview-panel-row-review"],
+  [data-testid="overview-panel-row-files"],
+  [data-testid="overview-panel-row-terminal"],
+  [data-testid="overview-panel-row-plugins"]
+) {
+  gap: 8px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="overview-panel-row-review"] svg[data-apple-sf-icon="1"] {
+  color: #0066CC !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="overview-panel-row-files"] svg[data-apple-sf-icon="1"] {
+  color: #0284C7 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="overview-panel-row-terminal"] svg[data-apple-sf-icon="1"] {
+  color: #0F766E !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="overview-panel-row-plugins"] svg[data-apple-sf-icon="1"] {
+  color: #8944AB !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="overview-panel-row-review"] svg[data-apple-sf-icon="1"] {
+  color: #409CFF !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="overview-panel-row-files"] svg[data-apple-sf-icon="1"] {
+  color: #5AC8FA !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="overview-panel-row-terminal"] svg[data-apple-sf-icon="1"] {
+  color: #64D2FF !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="overview-panel-row-plugins"] svg[data-apple-sf-icon="1"] {
+  color: #BF5AF2 !important;
+}
+
+/* ==========================================================================
+   13. Context Info Capsule & Floating Detail Card (Apple HIG / macOS 27)
+   ========================================================================== */
+
+.apple-ctx-pill,
+.apple-ctx-card {
+  display: none;
+}
+
+html[data-apple-hig="1"][data-apple-ctx-pill="on"] .apple-ctx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 9px;
+  margin-left: 6px;
+  border-radius: 9999px;
+  border: 0.5px solid rgba(29, 29, 31, 0.09);
+  background: rgba(29, 29, 31, 0.036);
+  color: var(--secondary-foreground);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+html[data-apple-hig="1"][data-apple-ctx-pill="on"] .apple-ctx-pill:hover,
+html[data-apple-hig="1"][data-apple-ctx-pill="on"] .apple-ctx-pill:focus-visible {
+  background: rgba(0, 113, 227, 0.09);
+  border-color: rgba(0, 113, 227, 0.24);
+  color: var(--foreground);
+  outline: none;
+}
+
+html[data-apple-hig="1"][data-apple-ctx-pill="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-pill {
+  border-color: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+html[data-apple-hig="1"][data-apple-ctx-pill="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-pill:hover {
+  background: rgba(10, 132, 255, 0.18);
+  border-color: rgba(64, 156, 255, 0.34);
+}
+
+.apple-ctx-ring {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.apple-ctx-ring-track {
+  stroke: rgba(29, 29, 31, 0.14);
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-ring-track {
+  stroke: rgba(255, 255, 255, 0.16);
+}
+
+.apple-ctx-ring.apple-ctx-tier-ok .apple-ctx-ring-fill {
+  stroke: #0071E3;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] .apple-ctx-ring.apple-ctx-tier-ok .apple-ctx-ring-fill {
+  stroke: #545B66;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-ring.apple-ctx-tier-ok .apple-ctx-ring-fill {
+  stroke: #409CFF;
+}
+
+.apple-ctx-ring.apple-ctx-tier-warn .apple-ctx-ring-fill {
+  stroke: #D97706;
+}
+
+.apple-ctx-ring.apple-ctx-tier-crit .apple-ctx-ring-fill {
+  stroke: #DC2626;
+}
+
+.apple-ctx-muted {
+  color: var(--muted-foreground);
+}
+
+html[data-apple-hig="1"][data-apple-ctx-pill="on"] .apple-ctx-card {
+  position: fixed;
+  z-index: 2147483000;
+  width: 368px;
+  max-width: calc(100vw - 24px);
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--menu-surface, var(--card));
+  border: 0.5px solid var(--glass-border, var(--card-border));
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 18px 46px -10px rgba(0, 0, 0, 0.22), 0 4px 12px -2px rgba(0, 0, 0, 0.08);
+  color: var(--foreground);
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px) scale(0.985);
+  transition: opacity 140ms ease, transform 160ms var(--gg-spring-ease, cubic-bezier(0.22, 1, 0.36, 1)), visibility 140ms;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"][data-apple-ctx-pill="on"] .apple-ctx-card {
+  -webkit-backdrop-filter: blur(32px) saturate(1.85);
+  backdrop-filter: blur(32px) saturate(1.85);
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-card {
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 22px 54px -10px rgba(0, 0, 0, 0.68), 0 4px 14px -2px rgba(0, 0, 0, 0.42);
+}
+
+html[data-apple-hig="1"][data-apple-ctx-pill="on"] .apple-ctx-card[data-visible="1"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.apple-ctx-card-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.apple-ctx-card-sec {
+  margin-top: 4px;
+  padding-top: 6px;
+}
+
+.apple-ctx-card-title {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.apple-ctx-card-meta {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.apple-ctx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.apple-ctx-lbl {
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.apple-ctx-val {
+  color: var(--foreground);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.apple-ctx-strong {
+  font-weight: 600;
+}
+
+.apple-ctx-val-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.apple-ctx-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  border: 0.5px solid transparent;
+}
+
+.apple-ctx-badge.apple-ctx-tier-good {
+  background: rgba(52, 199, 89, 0.13);
+  color: #1F7E36;
+  border-color: rgba(52, 199, 89, 0.25);
+}
+
+.apple-ctx-badge.apple-ctx-tier-fair {
+  background: rgba(0, 113, 227, 0.12);
+  color: #0066CC;
+  border-color: rgba(0, 113, 227, 0.22);
+}
+
+.apple-ctx-badge.apple-ctx-tier-low {
+  background: rgba(255, 159, 10, 0.14);
+  color: #B25000;
+  border-color: rgba(255, 159, 10, 0.26);
+}
+
+.apple-ctx-badge.apple-ctx-tier-bad {
+  background: rgba(255, 59, 48, 0.13);
+  color: #D70015;
+  border-color: rgba(255, 59, 48, 0.24);
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-badge.apple-ctx-tier-good {
+  background: rgba(48, 209, 88, 0.18);
+  color: #30D158;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-badge.apple-ctx-tier-fair {
+  background: rgba(10, 132, 255, 0.20);
+  color: #64B5FF;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-badge.apple-ctx-tier-low {
+  background: rgba(255, 159, 10, 0.20);
+  color: #FFB340;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-badge.apple-ctx-tier-bad {
+  background: rgba(255, 69, 58, 0.20);
+  color: #FF6961;
+}
+
+.apple-ctx-split-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.apple-ctx-think-lbl {
+  color: #C95B1C;
+  font-size: 11px;
+}
+
+.apple-ctx-resp-lbl {
+  color: #0066CC;
+  font-size: 11px;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-think-lbl {
+  color: #FF9F43;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-resp-lbl {
+  color: #64B5FF;
+}
+
+.apple-ctx-split-track {
+  display: inline-flex;
+  width: 68px;
+  height: 5px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: var(--onyx-well);
+}
+
+.apple-ctx-split-think {
+  background: #E07030;
+  height: 100%;
+}
+
+.apple-ctx-split-resp {
+  background: #0071E3;
+  height: 100%;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-split-resp {
+  background: #0A84FF;
+}
+
+.apple-ctx-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.apple-ctx-bar-track {
+  flex: 1 1 auto;
+  min-width: 64px;
+  height: 5px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: var(--onyx-well);
+}
+
+.apple-ctx-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 220ms ease;
+}
+
+.apple-ctx-bar-fill.apple-ctx-tier-ok {
+  background: #0071E3;
+}
+
+.apple-ctx-bar-fill.apple-ctx-tier-warn {
+  background: #D97706;
+}
+
+.apple-ctx-bar-fill.apple-ctx-tier-crit {
+  background: #DC2626;
+}
+
+.apple-ctx-bar-txt {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.apple-ctx-avg-wrap {
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.apple-ctx-num-good {
+  color: #1F7E36;
+}
+
+.apple-ctx-num-fair {
+  color: #B25000;
+}
+
+.apple-ctx-num-low {
+  color: #D97706;
+}
+
+.apple-ctx-num-bad {
+  color: #D70015;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-num-good {
+  color: #30D158;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-num-fair {
+  color: #FFB340;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-num-low {
+  color: #FF9F0A;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) .apple-ctx-num-bad {
+  color: #FF6961;
+}
+
+.apple-ctx-empty {
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================================================
+   99. Unified Tonal Gradients (main canvas, composer, cards, menus, settings)
+   Same vertical top-light → bottom-shade language as sidebar buttons/capsules
+   ========================================================================== */
+html[data-apple-hig="1"][data-apple-preset="apple-light"]     { --ag-g-top: #FFFFFF; --ag-g-bot: #F8FBFD; --ag-gc-top: #FFFFFF; --ag-gc-bot: #F4F9FC; --ag-gm-top: rgba(255,255,255,.97); --ag-gm-bot: rgba(247,250,253,.93); }
+html[data-apple-hig="1"][data-apple-preset="apple-sand"]      { --ag-g-top: #FFFFFF; --ag-g-bot: #FDF8F6; --ag-gc-top: #FFFFFF; --ag-gc-bot: #FAF3F0; --ag-gm-top: rgba(255,255,255,.97); --ag-gm-bot: rgba(252,246,244,.93); }
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"]  { --ag-g-top: #FFFFFF; --ag-g-bot: #F9F8FD; --ag-gc-top: #FFFFFF; --ag-gc-bot: #F4F3FA; --ag-gm-top: rgba(255,255,255,.97); --ag-gm-bot: rgba(247,246,252,.93); }
+html[data-apple-hig="1"][data-apple-preset="apple-dark"]      { --ag-g-top: #18181E; --ag-g-bot: #131318; --ag-gc-top: #23232C; --ag-gc-bot: #1B1B22; --ag-gm-top: rgba(38,38,48,.94); --ag-gm-bot: rgba(26,26,34,.90); }
+html[data-apple-hig="1"][data-apple-preset="apple-midnight"]  { --ag-g-top: #101116; --ag-g-bot: #0B0C10; --ag-gc-top: #191A22; --ag-gc-bot: #13141B; --ag-gm-top: rgba(32,34,44,.92); --ag-gm-bot: rgba(20,21,28,.88); }
+
+/* Main conversation canvas (neutral ambient glow matching current preset accent, never all-blue) */
+html[data-apple-hig="1"] body[data-agy-theme] .agy-sheet[data-sheet-inset] [data-main-content-body] {
+  background-color: var(--ag-g-bot) !important;
+  background-image:
+    radial-gradient(ellipse 80% 180px at 50% -90px, color-mix(in srgb, var(--primary) 4%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--ag-g-top) 0%, var(--ag-g-bot) 100%) !important;
+}
+
+/* Composer, changed-files / turn cards, overview panel */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  .surface-composer,
+  [data-testid="changed-files-card"]
+) {
+  background-image: linear-gradient(180deg, var(--ag-gc-top) 0%, var(--ag-gc-bot) 100%) !important;
+}
+
+/* Menus, popovers, dialogs, command palette */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [role="menu"],
+  [role="listbox"]:not([data-testid="fastpick"] [role="listbox"]),
+  [role="dialog"]:not([data-modal-shell]):not(:has([data-testid="fastpick"])),
+  [data-radix-popper-content-wrapper] > *,
+  [data-testid="model-selector-panel"],
+  [data-testid="fastpick"].agy-fastpick
+) {
+  background-image: linear-gradient(180deg, var(--ag-gm-top) 0%, var(--ag-gm-bot) 100%) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [role="dialog"]:is([data-modal-shell], :has([data-testid="fastpick"])) {
+  background-image: none !important;
+}
+
+/* Settings: content pane + sidebar */
+html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container {
+  background-image: linear-gradient(180deg, var(--ag-g-top) 0%, var(--ag-g-bot) 100%) !important;
+}
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] {
+  background-image: linear-gradient(180deg, var(--ag-gc-top) 0%, var(--ag-gc-bot) 100%) !important;
+}
+
+/* Secondary / ghost buttons inside composer: soft top-lit fill (Open IDE stays clean inside its capsule) */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="permissions-selector-trigger"], [data-testid="model-selector-trigger"]
+):not(:disabled) {
+  background-image: linear-gradient(180deg, var(--ag-gc-top) 0%, var(--ag-gc-bot) 100%) !important;
+}
+
+/* Native bottom fade above the composer: smooth multi-stop melt into canvas bottom */
+html[data-apple-hig="1"] body[data-agy-theme] [data-main-content-body] div.absolute.bottom-0.z-10.pointer-events-none {
+  height: 58px !important;
+  background-image: linear-gradient(
+    to top,
+    var(--ag-g-bot) 34%,
+    color-mix(in srgb, var(--ag-g-bot) 72%, transparent) 70%,
+    transparent 100%
+  ) !important;
+}
+
+/* Dedicated Apple HIG Settings tab (#ag-settings-nav-btn & #ag-settings-pane) */
+html[data-apple-hig="1"] #ag-settings-nav-divider {
+  display: none !important;
+}
+
+html[data-apple-hig="1"] #ag-settings-nav-wrap {
+  margin: 0 8px !important;
+}
+
+html[data-apple-hig="1"] #ag-settings-nav-btn {
+  padding: 6px 8px !important;
+  border-radius: 8px !important;
+  color: var(--sidebar-foreground) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+html[data-apple-hig="1"] #ag-settings-nav-btn:hover {
+  background-color: var(--apple-sidebar-hover) !important;
+}
+
+html[data-apple-hig="1"] [data-ag-codex-settings-open="1"] #ag-settings-nav-btn {
+  background-color: var(--sidebar-secondary) !important;
+  color: var(--sidebar-accent-foreground, var(--foreground)) !important;
+  box-shadow: inset 0 0 0 0.5px var(--apple-hairline) !important;
+}
+
+html[data-apple-hig="1"] #ag-apple-hig-pane-slot {
+  margin-bottom: 0 !important;
+}
+
+html[data-apple-hig="1"] #ag-settings-pane {
+  --ag-s-bg: transparent;
+  --ag-s-fg: var(--foreground);
+  --ag-s-fg-2: var(--secondary-foreground);
+  --ag-s-fg-3: var(--muted-foreground);
+  --ag-s-card: var(--card);
+  --ag-s-surface: var(--muted);
+  --ag-s-border: var(--card-border);
+  --ag-s-hairline: var(--border);
+  --ag-s-selected: var(--background);
+  --ag-s-primary: var(--primary);
+  --ag-s-focus: var(--primary);
+}
+
+html[data-apple-hig="1"] [data-ag-codex-settings-open="1"] [data-testid="settings-sidebar"] button:not(#ag-settings-nav-btn):not(.apple-tl-dot):not(:hover) {
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+html[data-apple-hig="1"] [data-ag-codex-settings-open="1"] [data-testid="settings-sidebar"] .apple-tl-close {
+  background: #FF5F57 !important;
+}
+
+/* ==========================================================================
+   100. Codex Telemetry & Quota Apple HIG Harmony + Midnight Focus Polish
+   ========================================================================== */
+
+/* Keep Apple HIG settings slot borderless so .ag-s-sec cards sit flush */
+html[data-apple-hig="1"] #ag-apple-hig-pane-slot .ag-s-card {
+  border-radius: 12px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--card-border) !important;
+}
+
+/* Telemetry inline status pill in Composer */
+html[data-apple-hig="1"] body[data-agy-theme] :is(#ag-live-metrics-pill, .ag-live-metrics-pill) {
+  color: var(--muted-foreground) !important;
+  border-radius: 9999px !important;
+  padding: 0 8px !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(#ag-live-metrics-pill, .ag-live-metrics-pill):hover,
+html[data-apple-hig="1"] body[data-agy-theme] :is(#ag-live-metrics-pill, .ag-live-metrics-pill):hover :is(#ag-live-metrics-text, .ag-live-metrics-text) {
+  color: var(--foreground) !important;
+  background-color: var(--apple-hover-fill, rgba(128, 128, 128, 0.1)) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(#ag-live-metrics-pill, .ag-live-metrics-pill)[data-ag-row-mode="bottom"] {
+  border-top: 0.5px solid var(--apple-hairline, var(--border)) !important;
+}
+
+/* Liquid Glass styling for Codex Telemetry popover (#ag-live-metrics-tooltip is the single glass card; .ag-quota-tt is its flat footer strip inside) */
+html[data-apple-hig="1"] body[data-agy-theme] #ag-live-metrics-tooltip {
+  --ag-tt-bg: var(--glass, var(--popover));
+  --ag-tt-border: var(--card-border);
+  --ag-tt-surface: var(--muted);
+  --ag-tt-hairline: var(--apple-hairline, var(--border));
+  --ag-tt-ink: var(--foreground);
+  --ag-tt-ink-2: var(--secondary-foreground);
+  --ag-tt-ink-3: var(--muted-foreground);
+  --ag-tt-brand: var(--primary);
+  --ag-tt-lvl-color: var(--primary);
+  --ag-tt-lvl-new: var(--primary);
+  --ag-tt-lvl-bg: color-mix(in srgb, var(--primary) 13%, transparent);
+  --ag-tt-emerald: #30D158;
+  --ag-tt-shadow: var(--glass-shadow, 0 18px 42px -8px rgba(0, 0, 0, 0.28));
+  background-color: var(--glass, var(--popover)) !important;
+  border-radius: 14px !important;
+  border: 0.5px solid var(--card-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.14)), var(--ag-tt-shadow) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] #ag-live-metrics-tooltip {
+  -webkit-backdrop-filter: blur(28px) saturate(1.85) !important;
+  backdrop-filter: blur(28px) saturate(1.85) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] #ag-live-metrics-tooltip .ag-quota-tt {
+  background: transparent !important;
+  border: none !important;
+  border-top: 0.5px dashed var(--apple-hairline, var(--border)) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  margin-top: 10px !important;
+  padding: 9px 0 0 !important;
+}
+
+/* Sidebar Model Quota widget mapped to Apple HIG semantics */
+html[data-apple-hig="1"] body[data-agy-theme] :is(#ag-quota, .ag-quota-tt) {
+  --ag-q-mut: var(--muted-foreground);
+  --ag-q-fg: var(--foreground);
+  --ag-q-fg-2: var(--secondary-foreground);
+  --ag-q-card: var(--card);
+  --ag-q-line: var(--apple-hairline, var(--border));
+  --ag-q-fill: var(--primary);
+  --ag-q-low: #FF9F0A;
+  --ag-q-low-text: #FF9F0A;
+  --ag-q-crit: #FF453A;
+  --ag-q-badge-bg: color-mix(in srgb, var(--primary) 18%, transparent);
+  --ag-q-badge-fg: var(--primary);
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(#ag-quota, .ag-quota-tt) .ag-quota-badge {
+  border-radius: 6px !important;
+  padding: 0 6px !important;
+  line-height: 16px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] #ag-quota {
+  border-top: 0.5px solid var(--apple-hairline, var(--border)) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(#ag-quota, .ag-quota-tt) .ag-quota-active-tag {
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+}
+
+/* Dark / Midnight Composer Focus Rim Softening & Code/Tool Card Polish */
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .surface-composer:focus-within {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 38%, transparent), 0 0 16px -2px color-mix(in srgb, var(--primary) 16%, transparent), var(--glass-shadow) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .surface-composer:focus-within > .surface-composer-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 0.75px color-mix(in srgb, var(--primary) 46%, transparent) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-main-content-body] pre,
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="tool-group-collapsible"] > div {
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.06)) !important;
+}
+
+/* ==========================================================================
+   101. Chat Card Refinement & Interactive Confirmation Popup HUD
+   ========================================================================== */
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  [data-testid="artifact-card"],
+  [data-testid="inline-permission-card"]
+) {
+  border-radius: 13px !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.08)), 0 2px 10px -4px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* Calm hover-reveal on message action toolbars */
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid="cascade-system-message-toolbar"], [data-testid="user-message-actions"]) {
+  opacity: 0.52;
+  transition: opacity 160ms ease !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid="agent-response"], [data-testid="user-message"]):hover :is([data-testid="cascade-system-message-toolbar"], [data-testid="user-message-actions"]),
+html[data-apple-hig="1"] body[data-agy-theme] :is([data-testid="cascade-system-message-toolbar"], [data-testid="user-message-actions"]):hover {
+  opacity: 1;
+}
+
+/* Blocking pulse highlight when locating a pending approval */
+.ag-apple-locate-pulse {
+  outline: 2px solid var(--primary, #0A84FF) !important;
+  outline-offset: 2px !important;
+  transition: outline-color 240ms ease !important;
+}
+
+/* Center-of-Dialog Scrim + Elevated Live Modal & Liquid Glass Confirmation HUD */
+#ag-apple-modal-backdrop {
+  position: fixed;
+  z-index: 2147482998;
+  display: none;
+  border-radius: 14px;
+  background: rgba(15, 18, 28, 0.16);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  transition: opacity 180ms ease;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) #ag-apple-modal-backdrop {
+  background: rgba(4, 6, 12, 0.44);
+}
+
+#ag-apple-modal-backdrop[data-visible="1"] {
+  display: block;
+}
+
+#ag-apple-modal-topbar {
+  position: fixed;
+  z-index: 2147483003;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transform: translateX(-50%);
+  padding: 5px 10px 5px 12px;
+  border-radius: 9999px;
+  background: var(--glass, var(--popover));
+  color: var(--foreground);
+  border: 0.5px solid var(--card-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.22)), 0 10px 26px -6px rgba(0, 0, 0, 0.26);
+  font-size: 12px;
+}
+
+html[data-apple-glass="on"] #ag-apple-modal-topbar {
+  -webkit-backdrop-filter: blur(28px) saturate(1.88);
+  backdrop-filter: blur(28px) saturate(1.88);
+}
+
+#ag-apple-modal-topbar[data-visible="1"] {
+  display: inline-flex;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  .agy-sheet,
+  .hidden-if-empty,
+  [data-testid="agent-input-box"],
+  [class*="z-10"]
+):has([data-apple-popup-modal="1"]) {
+  z-index: auto !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-apple-popup-modal="1"] {
+  position: fixed !important;
+  left: var(--ag-modal-x, 50%) !important;
+  top: var(--ag-modal-y, 46%) !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 2147483001 !important;
+  width: min(580px, calc(100vw - 84px)) !important;
+  max-width: min(580px, calc(100vw - 84px)) !important;
+  max-height: min(70vh, 520px) !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  border-radius: 18px !important;
+  background: var(--glass, var(--card)) !important;
+  border: 0.5px solid var(--card-border) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.22)),
+    0 28px 68px -12px rgba(0, 0, 0, 0.34),
+    0 6px 18px -4px rgba(0, 0, 0, 0.14) !important;
+  animation: applePopIn 180ms var(--gg-spring-ease, cubic-bezier(0.22, 1, 0.36, 1)) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-apple-popup-modal="1"] {
+  -webkit-backdrop-filter: blur(36px) saturate(1.88) !important;
+  backdrop-filter: blur(36px) saturate(1.88) !important;
+}
+
+/* Floating macOS Liquid Glass Confirmation Modal / Alert HUD */
+#ag-apple-confirm-hud {
+  position: fixed;
+  z-index: 2147483001;
+  left: var(--ag-modal-x, 50%);
+  top: var(--ag-modal-y, 46%);
+  transform: translate(-50%, -50%) scale(0.97);
+  width: min(520px, calc(100vw - 64px));
+  border-radius: 18px;
+  padding: 15px 17px 14px;
+  background: var(--glass, var(--popover));
+  color: var(--foreground);
+  border: 0.5px solid var(--card-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.16)),
+    0 28px 64px -12px rgba(0, 0, 0, 0.36),
+    0 6px 18px -4px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-apple-glass="on"] #ag-apple-confirm-hud {
+  -webkit-backdrop-filter: blur(28px) saturate(1.88);
+  backdrop-filter: blur(28px) saturate(1.88);
+}
+
+#ag-apple-confirm-hud[data-visible="1"] {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+.ag-confirm-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ag-confirm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.ag-confirm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--primary, #0A84FF);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary, #0A84FF) 24%, transparent);
+}
+
+.ag-confirm-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ag-confirm-tool-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ag-confirm-tool-btn:hover {
+  background: var(--apple-hover-fill, rgba(128, 128, 128, 0.12));
+  color: var(--foreground);
+}
+
+.ag-confirm-body {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--secondary-foreground);
+  background: color-mix(in srgb, var(--muted) 65%, transparent);
+  border: 0.5px solid var(--apple-hairline, var(--border));
+  border-radius: 10px;
+  padding: 8px 10px;
+  max-height: 84px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  margin-bottom: 10px;
+}
+
+.ag-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.ag-confirm-act-btn {
+  appearance: none;
+  border-radius: 9999px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 0.5px solid var(--card-border);
+  background: var(--secondary);
+  color: var(--foreground);
+  transition: filter 120ms ease, transform 110ms ease;
+}
+
+.ag-confirm-act-btn:hover {
+  filter: brightness(1.06);
+}
+
+.ag-confirm-act-btn:active {
+  transform: scale(0.96);
+}
+
+.ag-confirm-act-btn[data-tone="primary"] {
+  background: var(--primary, #0A84FF);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.ag-confirm-act-btn[data-tone="danger"] {
+  color: #FF453A;
+}
+
+#ag-apple-confirm-pill {
+  position: fixed;
+  z-index: 2147483000;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--glass, var(--popover));
+  color: var(--foreground);
+  border: 0.5px solid var(--card-border);
+  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+#ag-apple-confirm-pill[data-visible="1"] {
+  display: inline-flex;
+}
+
+/* Assistant Reply Speech Bubbles (airy translucent macaron gradients — zero dull beige) */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) {
+  width: fit-content !important;
+  max-width: 100% !important;
+  border-radius: 16px !important;
+  padding: 12px 16px !important;
+  margin: 4px 0 6px 0 !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 246, 255, 0.94) 55%, rgba(240, 236, 255, 0.92) 100%) !important;
+  border: 0.5px solid rgba(139, 92, 246, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 2px 10px -4px rgba(109, 93, 251, 0.08) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-sand"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 247, 250, 0.94) 55%, rgba(249, 236, 243, 0.92) 100%) !important;
+  border-color: rgba(219, 112, 147, 0.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 2px 10px -4px rgba(219, 112, 147, 0.08) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(243, 249, 253, 0.94) 55%, rgba(232, 244, 252, 0.92) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.20) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 2px 10px -4px rgba(14, 165, 233, 0.08) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) {
+  background: linear-gradient(180deg, rgba(54, 52, 74, 0.62) 0%, rgba(36, 35, 50, 0.58) 55%, rgba(24, 24, 34, 0.64) 100%) !important;
+  border: 0.5px solid rgba(167, 139, 250, 0.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 4px 16px -6px rgba(0, 0, 0, 0.38) !important;
+}
+
+html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) {
+  background: linear-gradient(180deg, rgba(40, 42, 60, 0.70) 0%, rgba(25, 26, 36, 0.68) 55%, rgba(17, 18, 26, 0.74) 100%) !important;
+  border: 0.5px solid rgba(165, 180, 252, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 5px 18px -6px rgba(0, 0, 0, 0.46) !important;
+}
+
+/* Keep wide markdown tables & code blocks strictly inside the AI speech bubble (prevents .md-table-host negative/centered breakout bleeding outside bubble borders) */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)):has(.md-table-host, table, pre) {
+  width: 100% !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) > div {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1 .md-table-host {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  transform: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1 .md-table-scroll {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1 .agy-md-table {
+  width: fit-content !important;
+  min-width: 100% !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1 .md-table-el :is(th, td) code {
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+/* Unified single-border rounded file-change cards across ALL presets (eliminates 0px dark corners & double borders) */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="changed-files-card"] {
+  border-radius: 13px !important;
+  overflow: hidden !important;
+  border: 0.5px solid var(--card-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.08)) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="changed-files-card-header"] {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="changed-files-card"]:has(> div + div) [data-testid="changed-files-card-header"] {
+  border-bottom: 0.5px solid var(--border) !important;
+}
+
+/* Lighter translucent file-change cards in Light presets so they sit airily under macaron bubbles */
+html[data-apple-hig="1"]:is([data-apple-preset="apple-light"], [data-apple-preset="apple-sand"], [data-apple-preset="apple-graphite"]) body[data-agy-theme] [data-testid="changed-files-card"] {
+  background: rgba(255, 255, 255, 0.72) !important;
+  background-image: none !important;
+}
+
+/* Remove extra outer margins inside the AI bubble top/bottom children */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) > div > :first-child:not(style),
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) > div > style + * {
+  margin-top: 0 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) > div > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Hide empty <details></details> stubs emitted by markdown/tool transitions (prevents blank "詳細資料" toggles) */
+html[data-apple-hig="1"] body[data-agy-theme] [data-markdown-root] details:empty {
+  display: none !important;
+}
