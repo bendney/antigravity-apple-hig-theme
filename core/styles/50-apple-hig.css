@@ -1081,11 +1081,20 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(code[class*="language-"], pre[
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] pre[class*="language-"],
-html[data-apple-hig="1"] body[data-agy-theme] .code-block {
+html[data-apple-hig="1"] body[data-agy-theme] .md-code-surface,
+html[data-apple-hig="1"] body[data-agy-theme] .code-block:not(.md-code-surface .code-block) {
   background: var(--editor-code-block-background) !important;
   background-color: var(--editor-code-block-background) !important;
   border-radius: 12px !important;
   border: 0.5px solid var(--card-border) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .md-code-surface .code-block {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] :not(pre) > code[class*="language-"] {
@@ -2712,16 +2721,18 @@ html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme
     0 4px 14px -4px rgba(0, 0, 0, 0.46) !important;
 }
 
-/* Sidebar Footer Settings Row + Standalone Circular Account Avatar Button */
+/* Sidebar Footer Row: Standalone Circular Account Avatar (Left) + Settings (Right) */
 html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: wrap !important;
   align-items: center !important;
+  justify-content: space-between !important;
   gap: 6px !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > #ag-quota {
+  order: 1 !important;
   flex: 0 0 100% !important;
   width: 100% !important;
 }
@@ -2736,9 +2747,11 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-button"] {
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [data-testid="settings-button"] {
-  flex: 1 1 0% !important;
+  order: 3 !important;
+  flex: 0 0 auto !important;
   width: auto !important;
   min-width: 0 !important;
+  padding: 0 10px 0 8px !important;
 }
 
 .apple-main-acc-btn {
@@ -2746,6 +2759,7 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [da
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-btn {
+  order: 2 !important;
   flex: 0 0 auto !important;
   width: 31px !important;
   height: 31px !important;
@@ -3482,7 +3496,8 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 0.75px color-mix(in srgb, var(--primary) 46%, transparent) !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-main-content-body] pre,
+html[data-apple-hig="1"] body[data-agy-theme] [data-main-content-body] pre:not(:has(> .md-code-surface)),
+html[data-apple-hig="1"] body[data-agy-theme] [data-main-content-body] .md-code-surface,
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="tool-group-collapsible"] > div {
   border-radius: 12px !important;
   box-shadow: inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.06)) !important;
