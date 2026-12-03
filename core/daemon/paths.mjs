@@ -191,6 +191,33 @@ export function normalizeFontsConfig(raw) {
   };
 }
 
+const VALID_APPLE_HIG_PRESETS = new Set([
+  'native',
+  'auto',
+  'apple-light',
+  'apple-sand',
+  'apple-graphite',
+  'apple-dark',
+  'apple-midnight'
+]);
+const VALID_APPLE_HIG_DARK_PRESETS = new Set(['apple-dark', 'apple-midnight']);
+
+export function normalizeAppleHigConfig(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const out = {};
+  if (typeof raw.enabled === 'boolean') out.enabled = raw.enabled;
+  if (typeof raw.preset === 'string' && VALID_APPLE_HIG_PRESETS.has(raw.preset.trim())) {
+    out.preset = raw.preset.trim();
+  }
+  if (typeof raw.darkPreset === 'string' && VALID_APPLE_HIG_DARK_PRESETS.has(raw.darkPreset.trim())) {
+    out.darkPreset = raw.darkPreset.trim();
+  }
+  for (const key of ['followSystem', 'liquidGlass', 'springMotion', 'xcodeSyntax', 'confirmHud', 'contextPill']) {
+    if (typeof raw[key] === 'boolean') out[key] = raw[key];
+  }
+  return Object.keys(out).length > 0 ? out : null;
+}
+
 export function sanitizeConfigPatch(currentCfg, patch) {
   const base = currentCfg && typeof currentCfg === 'object' ? JSON.parse(JSON.stringify(currentCfg)) : {};
   if (!patch || typeof patch !== 'object') return base;
@@ -247,6 +274,15 @@ export function sanitizeConfigPatch(currentCfg, patch) {
       if (out.length >= 32) break;
     }
     base.sshHosts = out;
+  }
+  if (patch.appleHig && typeof patch.appleHig === 'object') {
+    const merged = normalizeAppleHigConfig({
+      ...(base.appleHig && typeof base.appleHig === 'object' ? base.appleHig : {}),
+      ...patch.appleHig
+    });
+    if (merged) {
+      base.appleHig = merged;
+    }
   }
 
   return base;
@@ -323,6 +359,7 @@ export function createBundleController({ safeMode = false, cliChannel = null, ha
     const quotaStyle = VALID_QUOTA_STYLES.has(userCfg.quotaStyle) ? userCfg.quotaStyle : 'segments';
     const quotaOtherStyle = VALID_QUOTA_OTHER_STYLES.has(userCfg.quotaOtherStyle) ? userCfg.quotaOtherStyle : 'lines';
     const fonts = normalizeFontsConfig(safeMode ? {} : userCfg.fonts);
+    const appleHig = normalizeAppleHigConfig(safeMode ? null : userCfg.appleHig);
 
     const rawContextLimit = userCfg.contextLimit;
     const isAutoLimit =
@@ -428,6 +465,7 @@ export function createBundleController({ safeMode = false, cliChannel = null, ha
       fallbackContextLimit,
       promptSuggestionModel,
       modules,
+      appleHig,
       sshHosts: Array.isArray(userCfg.sshHosts) ? userCfg.sshHosts : [],
       themeVars,
       selectors: normalizedSelectors,
@@ -469,6 +507,7 @@ export function createBundleController({ safeMode = false, cliChannel = null, ha
           quotaStyle,
           quotaOtherStyle,
           fonts,
+          appleHig,
           promptSuggestionModel,
           sshHosts: activeConfig.sshHosts,
           modules,
@@ -492,6 +531,7 @@ export function createBundleController({ safeMode = false, cliChannel = null, ha
       quotaStyle,
       quotaOtherStyle,
       fonts,
+      appleHig,
       cssText: baseCss,
       customCss,
       themeVars,
@@ -507,6 +547,7 @@ export function createBundleController({ safeMode = false, cliChannel = null, ha
         quotaStyle,
         quotaOtherStyle,
         fonts,
+        appleHig,
         contextLimit,
         promptSuggestionModel,
         sshHosts: activeConfig.sshHosts,

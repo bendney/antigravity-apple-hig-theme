@@ -9,6 +9,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import {
+  normalizeAppleHigConfig,
   normalizeFontsConfig,
   readSfntFontMeta,
   sanitizeConfigPatch,
@@ -258,4 +259,21 @@ test('readSfntFontMeta and scanUserInstalledFonts classify sans and mono fonts c
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('normalizeAppleHigConfig and sanitizeConfigPatch persist valid Apple HIG theme selections', () => {
+  const next = sanitizeConfigPatch(
+    { enabled: true, appleHig: { enabled: true, preset: 'apple-light', liquidGlass: true } },
+    { appleHig: { preset: 'apple-midnight', darkPreset: 'apple-midnight', followSystem: false, bogus: 'x' } }
+  );
+  assert.deepEqual(next.appleHig, {
+    enabled: true,
+    preset: 'apple-midnight',
+    darkPreset: 'apple-midnight',
+    followSystem: false,
+    liquidGlass: true
+  });
+
+  const invalid = normalizeAppleHigConfig({ preset: 'unknown-theme', darkPreset: 'bad' });
+  assert.equal(invalid, null);
 });

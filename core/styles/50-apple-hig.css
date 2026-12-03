@@ -1543,6 +1543,46 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-search-resu
   padding: 2px 0 !important;
 }
 
+/* Shortcuts & other in-pane Settings search inputs (e.g. "Search shortcuts...") */
+html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container .relative.flex.items-center:has(> input[placeholder*="Search"]):not(:has([data-testid="settings-search-input"])) {
+  height: 32px !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border: 0.5px solid rgba(29, 29, 31, 0.12) !important;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.03) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 160ms ease !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .settings-modal-container .relative.flex.items-center:has(> input[placeholder*="Search"]):not(:has([data-testid="settings-search-input"])) {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container .relative.flex.items-center:has(> input[placeholder*="Search"]):not(:has([data-testid="settings-search-input"])):focus-within {
+  background: var(--background) !important;
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent) !important;
+  box-shadow: 0 0 0 2px var(--focus-ring-color) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container .relative.flex.items-center:has(> input[placeholder*="Search"]):not(:has([data-testid="settings-search-input"])) > svg[data-apple-sf-icon="1"] {
+  position: absolute !important;
+  left: 9px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 14px !important;
+  height: 14px !important;
+  color: var(--muted-foreground) !important;
+  opacity: 0.78 !important;
+  pointer-events: none !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container .relative.flex.items-center:has(> input[placeholder*="Search"]):not(:has([data-testid="settings-search-input"])) > input {
+  padding-left: 30px !important;
+  padding-right: 28px !important;
+  font-size: 13px !important;
+}
+
 /* Conversation Image Lightbox ([data-testid="media-modal"]) — macOS Quick Look styling */
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="media-modal"] {
   background: rgba(18, 20, 26, 0.46) !important;

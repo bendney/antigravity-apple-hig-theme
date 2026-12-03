@@ -40,7 +40,7 @@
   const DARK_PRESETS = new Set(['apple-dark', 'apple-midnight']);
 
   const SF_SVG_NS = 'http://www.w3.org/2000/svg';
-  const SF_ICON_REV = '4';
+  const SF_ICON_REV = '5';
 
   const FINDER_FOLDER_NODES = [
     { tag: 'path', attrs: { d: 'M3.4 7.2A2.2 2.2 0 0 1 5.6 5h3.25c.64 0 1.25.27 1.68.74l.95 1.06h6.92a2.2 2.2 0 0 1 2.2 2.2v1.6H3.4V7.2Z', fill: '#6CC2FF' } },
@@ -470,6 +470,15 @@
       ],
     },
     {
+      selector: '[data-testid="settings-nav-item-Environment"]',
+      size: 18,
+      prependIfMissing: true,
+      nodes: [
+        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#00C7BE' } },
+        { tag: 'path', attrs: { d: 'M7 9.2l2.8 2.8L7 14.8M11.6 15.2h5.2', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.85', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      ],
+    },
+    {
       selector: '[data-testid="settings-nav-item-Conversations"]',
       size: 18,
       prependIfMissing: true,
@@ -617,14 +626,18 @@
     if (!raw) return '';
     return raw
       .split(/\s+/)
-      .filter((c) => /^(?:rotate-|[-]rotate-|origin-|transition-|duration-|ease-|opacity-|group-hover:|shrink-0$|text-|ml-|mr-)/.test(c))
+      .filter((c) => /^(?:absolute$|relative$|left-|right-|top-|bottom-|inset-|pointer-events-|translate-|[-]translate-|rotate-|[-]rotate-|origin-|transition-|duration-|ease-|opacity-|group-hover:|shrink-0$|text-|ml-|mr-|mx-|my-)/.test(c))
       .join(' ');
   }
 
   function replacePairedSvg(origSvg, size, nodes, key, mirrorClasses = false) {
     if (!origSvg || !origSvg.parentNode) return;
     origSvg.setAttribute('data-apple-orig-icon', '1');
-    const mirroredCls = mirrorClasses ? extractMirroredIconClasses(origSvg) : '';
+    const rawOrigCls = String(origSvg.getAttribute('class') || '');
+    const shouldMirror =
+      mirrorClasses ||
+      /\b(?:absolute|left-|right-|top-|bottom-|pointer-events-|text-muted-foreground|text-placeholder)\b/.test(rawOrigCls);
+    const mirroredCls = shouldMirror ? extractMirroredIconClasses(origSvg) : '';
     const next = origSvg.nextElementSibling;
     if (
       next &&
@@ -636,7 +649,7 @@
         next.getAttribute('data-apple-sf-rev') === SF_ICON_REV &&
         (!key || next.getAttribute('data-apple-sf-key') === key)
       ) {
-        if (mirrorClasses && next.getAttribute('data-apple-mirrored') !== mirroredCls) {
+        if (shouldMirror && next.getAttribute('data-apple-mirrored') !== mirroredCls) {
           next.setAttribute('class', mirroredCls);
           next.setAttribute('data-apple-mirrored', mirroredCls);
         }
@@ -701,9 +714,16 @@
     syncSettingsTrafficLights();
     syncMainSettingsAccountButton();
 
-    // Garbage-collect any paired SF icon whose original React <svg> was unmounted or replaced
+    // Garbage-collect any paired SF icon whose original React <svg> was unmounted, replaced, or from an older rev
     document.querySelectorAll('svg[data-apple-sf-icon="1"][data-apple-sf-paired="1"]').forEach((sfSvg) => {
       const prev = sfSvg.previousElementSibling;
+      if (sfSvg.getAttribute('data-apple-sf-rev') !== SF_ICON_REV) {
+        if (prev && prev.tagName && prev.tagName.toLowerCase() === 'svg') {
+          prev.removeAttribute('data-apple-orig-icon');
+        }
+        sfSvg.remove();
+        return;
+      }
       if (!prev || !prev.tagName || prev.tagName.toLowerCase() !== 'svg' || prev.getAttribute('data-apple-orig-icon') !== '1') {
         sfSvg.remove();
       }
@@ -2519,14 +2539,67 @@
     contextPill: false,
   };
   let cfg = defaultCfg;
+  let diskCfg = null;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) cfg = { ...defaultCfg, ...JSON.parse(raw) };
+    const bootApple = typeof boot === 'object' && boot && (boot.appleHig || (boot.userConfig && boot.userConfig.appleHig));
+    if (bootApple && typeof bootApple === 'object') {
+      diskCfg = bootApple;
+    }
   } catch (_) {}
 
+  let localCfg = null;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) localCfg = JSON.parse(raw);
+  } catch (_) {}
+
+  if (diskCfg) {
+    cfg = { ...defaultCfg, ...diskCfg };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (_) {}
+  } else if (localCfg && typeof localCfg === 'object') {
+    cfg = { ...defaultCfg, ...localCfg };
+  }
+
+  let saveTimer = 0;
+  let migrationTimer = 0;
+  function pushAppleHigToDisk(obj) {
+    try {
+      if (typeof window.__agUpdateSettings !== 'function' || !obj || typeof obj !== 'object') return;
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveTimer = 0;
+        try {
+          if (typeof window.__agUpdateSettings === 'function') {
+            window.__agUpdateSettings(
+              JSON.stringify({ reqId: 'apple-hig-' + Date.now(), patch: { appleHig: obj } })
+            );
+          }
+        } catch (_) {}
+      }, 120);
+    } catch (_) {}
+  }
+
   window.__agAppleThemeSave = function (jsonStr) {
+    if (migrationTimer) {
+      clearTimeout(migrationTimer);
+      migrationTimer = 0;
+    }
     try { localStorage.setItem(STORAGE_KEY, jsonStr); } catch (_) {}
+    try {
+      const parsed = JSON.parse(jsonStr);
+      if (parsed && typeof parsed === 'object') {
+        pushAppleHigToDisk(parsed);
+      }
+    } catch (_) {}
   };
+
+  // One-time migration: if localStorage had user selection but user/config.json did not yet, persist it to disk
+  if (!diskCfg && localCfg && typeof localCfg === 'object') {
+    migrationTimer = setTimeout(() => {
+      migrationTimer = 0;
+      pushAppleHigToDisk(cfg);
+    }, 600);
+  }
 
   if (typeof window.__agAppleHigApply === 'function') {
     window.__agAppleHigApply({ config: cfg, css: '', customCss: '' });
