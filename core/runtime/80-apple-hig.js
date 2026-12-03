@@ -1003,6 +1003,8 @@
     }
 
     wrap.setAttribute('data-apple-footer-wrap', '1');
+    if (!settingsBtn.getAttribute('aria-label')) settingsBtn.setAttribute('aria-label', 'Settings');
+    if (!settingsBtn.getAttribute('title')) settingsBtn.setAttribute('title', 'Settings');
     let accBtn = existingBtn;
     if (!accBtn) {
       accBtn = document.createElement('button');
