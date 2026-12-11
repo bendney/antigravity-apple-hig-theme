@@ -1010,10 +1010,12 @@ export function createCdpManager({
                     ? bundleCtrl.updateUserConfig(patch)
                     : { ok: false, error: 'updateUserConfig unavailable' };
                 if (writeRes.ok) {
+                  const patchKeys = Object.keys(patch);
+                  const isAppleHigOnlyPatch = patchKeys.length === 1 && patchKeys[0] === 'appleHig';
                   if (promptSuggester && typeof promptSuggester.syncState === 'function') {
                     promptSuggester.syncState();
                   }
-                  const { activeConfig } = bundleCtrl.getState();
+                  const { activeConfig, cachedPatchVersion: nextVer } = bundleCtrl.getState();
                   if (sshRemoteCtrl && typeof sshRemoteCtrl.syncState === 'function') {
                     sshRemoteCtrl.syncState({
                       enabled: Boolean(activeConfig.enabled && activeConfig.modules?.sshRemote),
@@ -1027,8 +1029,22 @@ export function createCdpManager({
                     if (!entry.hostConfirmed) continue;
                     try {
                       if (entry.updateNewDocScript) await entry.updateNewDocScript();
-                      if (entry.inject) await entry.inject();
-                      if (entry.syncMetricsForSession) await entry.syncMetricsForSession(true);
+                      if (isAppleHigOnlyPatch) {
+                        const verExpr = `window.__ag_patch_version = ${JSON.stringify(nextVer)};`;
+                        const syncExpr =
+                          entry.ws !== ws && activeConfig.appleHig
+                            ? ` if (typeof window.__agAppleHigSyncConfig === 'function') { window.__agAppleHigSyncConfig(${JSON.stringify(activeConfig.appleHig)}); }`
+                            : '';
+                        if (entry.ws && entry.ws.readyState === WebSocket.OPEN && entry.send) {
+                          await entry.send('Runtime.evaluate', {
+                            expression: verExpr + syncExpr,
+                            returnByValue: false
+                          });
+                        }
+                      } else {
+                        if (entry.inject) await entry.inject();
+                        if (entry.syncMetricsForSession) await entry.syncMetricsForSession(true);
+                      }
                     } catch {}
                   }
                 }

@@ -28,24 +28,180 @@
   const THEME_CLASSES = ['dark', 'dark-theme', 'theme-dark', 'theme-light'];
 
   const PRESET_OPTIONS = [
-    { id: 'native', label: '原版' },
-    { id: 'auto', label: '跟随系统' },
-    { id: 'apple-light', label: 'Mint 薄荷' },
-    { id: 'apple-sand', label: 'Peach 蜜桃' },
-    { id: 'apple-graphite', label: 'Lavender 冰紫' },
-    { id: 'apple-dark', label: 'Aurora 极光' },
-    { id: 'apple-midnight', label: 'Midnight 星空' },
+    { id: 'native', labelZh: '原版', labelEn: 'Native' },
+    { id: 'auto', labelZh: '跟随系统', labelEn: 'Auto' },
+    { id: 'apple-light', labelZh: 'Mint 薄荷', labelEn: 'Mint' },
+    { id: 'apple-sand', labelZh: 'Peach 蜜桃', labelEn: 'Peach' },
+    { id: 'apple-graphite', labelZh: 'Lavender 冰紫', labelEn: 'Lavender' },
+    { id: 'apple-dark', labelZh: 'Aurora 极光', labelEn: 'Aurora' },
+    { id: 'apple-midnight', labelZh: 'Midnight 星空', labelEn: 'Midnight' },
   ];
 
+  const LIGHT_PRESETS = new Set(['apple-light', 'apple-sand', 'apple-graphite']);
   const DARK_PRESETS = new Set(['apple-dark', 'apple-midnight']);
 
+  function isAppleZh() {
+    if (typeof window.__ag_is_zh_ui === 'function') {
+      try { return Boolean(window.__ag_is_zh_ui()); } catch (_) {}
+    }
+    if (STATE.boot && typeof STATE.boot.i18n === 'boolean') {
+      return STATE.boot.i18n;
+    }
+    return false;
+  }
+
+  function getPresetLabel(optOrId) {
+    const opt = typeof optOrId === 'string' ? PRESET_OPTIONS.find((o) => o.id === optOrId) : optOrId;
+    if (!opt) return String(optOrId || '');
+    return isAppleZh() ? opt.labelZh : opt.labelEn;
+  }
+
+  function getAppleStrings() {
+    if (isAppleZh()) {
+      return {
+        lang: 'zh',
+        secAppearance: 'Apple 主题外观',
+        subNative: '官方原版',
+        subAutoPrefix: '跟随系统 · ',
+        subFixedPrefix: '固定 · ',
+        mutexTitle: '原生外观接管说明',
+        mutexBody: '当前由 Apple HIG 主题接管界面外观，原生「Appearance」页中的 Theme / Light Theme / Dark Theme 选项已自动隐藏；切回「原版」即可恢复编辑。',
+        appearanceBannerText: (name) => `主题与配色当前由 Apple HIG（${name}）接管。如需编辑原生主题，请在 Apple HIG 设置中切回「原版」。`,
+        appearanceBannerBtn: '前往 Apple HIG 设置',
+        secEffects: 'Apple 视觉增强',
+        secEffectsHint: '2 项开关',
+        swLiquidGlass: '液态玻璃',
+        swLiquidGlassDesc: '设置窗、弹出菜单、输入框与顶栏启用通透毛玻璃材质；关闭切回纯色极简',
+        swXcodeSyntax: 'Xcode 语法配色',
+        swXcodeSyntaxDesc: '全 5 套浅/深色预设的代码块、行内代码与 Diff 应用 Xcode 语法高亮',
+        fxSubTitle: '更多状态指示选项',
+        swContextPill: 'Apple 上下文轻量胶囊',
+        swContextPillDesc: '关闭下方 Codex Token 统计后可启用轻量化上下文胶囊',
+        ctxReplacedNote: '当前已启用下方「实时会话状态与用量统计」，轻量胶囊已自动退让。',
+        ctxReady: '上下文就绪',
+        ctxCardTitleEmpty: '当前会话指标',
+        ctxCardWaiting: '等待首轮响应',
+        ctxCardEmptyDesc: '发送一条消息并收到响应后，这里将展示速度、耗时、净增输入、输出比例与上下文水位线。',
+        ctxTurnTitle: '当前轮次',
+        ctxTurnMeta: (turn, steps, dur) => `第${turn}轮  总${steps}步  共耗时${dur}`,
+        ctxSpeedLbl: '生成速度',
+        ctxSpeedStream: (s, e) => `流式 ${s} tok/s  |  端到端 ${e} tok/s`,
+        ctxSpeedE2e: (e) => `端到端 ${e} tok/s`,
+        ctxLatLbl: '响应耗时',
+        ctxLatStream: (t, s, tot) => `TTFT ${t}s  |  流式 ${s}s  |  总计 ${tot}s`,
+        ctxLatHold: (t, s, tot) => `等待 ${t}s  |  刷出 ${s}s  |  总计 ${tot}s`,
+        ctxNetLbl: '本轮净增',
+        ctxCacheRate: (r) => `缓存率 ${r}%`,
+        ctxSplitLbl: '输出比例',
+        ctxSplitUnreported: (tok) => `${tok} (含思考链)`,
+        ctxThinkRatio: (p) => `思考链 ${p}%`,
+        ctxRespRatio: (p) => `正文/工具 ${p}%`,
+        ctxSessionTitle: '会话总计',
+        ctxSessionMeta: (turns, calls) => `${turns} 轮提问 / ${calls} 次调用`,
+        ctxAvgCache: '全轮次平均缓存 ',
+        confirmQuestion: '待你选择 · 请在弹窗作答',
+        confirmCommand: '等待确认 · 命令 / 权限审批',
+        confirmApproval: '等待确认 · 权限 / 命令审批',
+        confirmSubagent: '等待确认 · 子智能体审批',
+        confirmPlan: '等待确认 · 执行计划',
+        confirmPillSuffix: ' · 点击居中弹窗',
+        confirmMinimizeBottom: '收起到底部',
+        confirmLocate: '定位原文',
+        confirmCollapse: '收起',
+        confirmFallbackBody: '请确认是否继续当前操作',
+      };
+    }
+    return {
+      lang: 'en',
+      secAppearance: 'Apple Theme Appearance',
+      subNative: 'Official Native',
+      subAutoPrefix: 'Auto · ',
+      subFixedPrefix: 'Fixed · ',
+      mutexTitle: 'Native Appearance Takeover',
+      mutexBody: 'Apple HIG currently manages app appearance, so native Theme / Light Theme / Dark Theme controls in the Appearance tab are hidden. Switch back to Native to edit them.',
+      appearanceBannerText: (name) => `Theme and color palettes are managed by Apple HIG (${name}). Switch to Native in Apple HIG settings to edit native themes.`,
+      appearanceBannerBtn: 'Open Apple HIG Settings',
+      secEffects: 'Apple Visual Effects',
+      secEffectsHint: '2 toggles',
+      swLiquidGlass: 'Liquid Glass',
+      swLiquidGlassDesc: 'Enable frosted translucent glass on settings modal, popovers, composer, and titlebar; disable for solid surfaces',
+      swXcodeSyntax: 'Xcode Syntax Highlighting',
+      swXcodeSyntaxDesc: 'Apply Xcode Light & Dark syntax palettes to code blocks, inline code, and diffs across all 5 presets',
+      fxSubTitle: 'More Status Options',
+      swContextPill: 'Apple Compact Context Pill',
+      swContextPillDesc: 'Lightweight context capsule available when Live Session Status & Telemetry below is disabled',
+      ctxReplacedNote: 'Live Session Status & Telemetry below is active, so the compact context pill yields automatically.',
+      ctxReady: 'Context ready',
+      ctxCardTitleEmpty: 'Session Metrics',
+      ctxCardWaiting: 'Waiting for first turn',
+      ctxCardEmptyDesc: 'After your first response arrives, speed, latency, net input, output split, and context usage appear here.',
+      ctxTurnTitle: 'Current Turn',
+      ctxTurnMeta: (turn, steps, dur) => `Turn ${turn}  ·  ${steps} steps  ·  ${dur}`,
+      ctxSpeedLbl: 'Speed',
+      ctxSpeedStream: (s, e) => `Stream ${s} tok/s  |  E2E ${e} tok/s`,
+      ctxSpeedE2e: (e) => `E2E ${e} tok/s`,
+      ctxLatLbl: 'Latency',
+      ctxLatStream: (t, s, tot) => `TTFT ${t}s  |  Stream ${s}s  |  Total ${tot}s`,
+      ctxLatHold: (t, s, tot) => `Wait ${t}s  |  Flush ${s}s  |  Total ${tot}s`,
+      ctxNetLbl: 'Net Input',
+      ctxCacheRate: (r) => `Cache ${r}%`,
+      ctxSplitLbl: 'Output Split',
+      ctxSplitUnreported: (tok) => `${tok} (incl. thinking)`,
+      ctxThinkRatio: (p) => `Thinking ${p}%`,
+      ctxRespRatio: (p) => `Reply/Tools ${p}%`,
+      ctxSessionTitle: 'Session Total',
+      ctxSessionMeta: (turns, calls) => `${turns} turns / ${calls} calls`,
+      ctxAvgCache: 'Avg cache ',
+      confirmQuestion: 'Input needed · Respond in dialog',
+      confirmCommand: 'Approval needed · Command / Permission',
+      confirmApproval: 'Approval needed · Permission / Command',
+      confirmSubagent: 'Approval needed · Subagent',
+      confirmPlan: 'Confirmation needed · Plan',
+      confirmPillSuffix: ' · Click to center',
+      confirmMinimizeBottom: 'Minimize',
+      confirmLocate: 'Locate',
+      confirmCollapse: 'Collapse',
+      confirmFallbackBody: 'Confirm whether to proceed with this action',
+    };
+  }
+
   const SF_SVG_NS = 'http://www.w3.org/2000/svg';
-  const SF_ICON_REV = '5';
+  const SF_ICON_REV = '7';
 
   const FINDER_FOLDER_NODES = [
-    { tag: 'path', attrs: { d: 'M3.4 7.2A2.2 2.2 0 0 1 5.6 5h3.25c.64 0 1.25.27 1.68.74l.95 1.06h6.92a2.2 2.2 0 0 1 2.2 2.2v1.6H3.4V7.2Z', fill: '#6CC2FF' } },
-    { tag: 'rect', attrs: { x: '2.6', y: '8.3', width: '18.8', height: '10.9', rx: '2.4', fill: '#2B9BF0' } },
-    { tag: 'path', attrs: { d: 'M4.8 9.2h14.4', fill: 'none', stroke: 'rgba(255,255,255,0.45)', 'stroke-width': '0.9', 'stroke-linecap': 'round' } },
+    {
+      tag: 'path',
+      attrs: {
+        d: 'M3.2 7.2A2.2 2.2 0 0 1 5.4 5h3.15c.62 0 1.21.26 1.63.72l.92 1.03h7.5a2.2 2.2 0 0 1 2.2 2.2v2.1H3.2V7.2Z',
+        fill: 'var(--apple-folder-tab, color-mix(in srgb, var(--primary, #0D9488) 36%, transparent))',
+        stroke: 'var(--apple-folder-stroke, color-mix(in srgb, var(--primary, #0D9488) 54%, transparent))',
+        'stroke-width': '0.9',
+        'stroke-linejoin': 'round',
+      },
+    },
+    {
+      tag: 'rect',
+      attrs: {
+        x: '2.6',
+        y: '8.5',
+        width: '18.8',
+        height: '10.6',
+        rx: '2.5',
+        fill: 'var(--apple-folder-body, color-mix(in srgb, var(--primary, #0D9488) 18%, var(--card, #FFFFFF)))',
+        stroke: 'var(--apple-folder-stroke, color-mix(in srgb, var(--primary, #0D9488) 58%, transparent))',
+        'stroke-width': '1.05',
+      },
+    },
+    {
+      tag: 'path',
+      attrs: {
+        d: 'M4.9 9.7h14.2',
+        fill: 'none',
+        stroke: 'var(--apple-folder-specular, rgba(255, 255, 255, 0.78))',
+        'stroke-width': '0.95',
+        'stroke-linecap': 'round',
+      },
+    },
   ];
 
   const SF_GLYPHS = {
@@ -198,14 +354,14 @@
       ],
     },
     {
-      selector: 'button[aria-label="Go Back"]',
+      selector: 'button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"])',
       size: 15,
       nodes: [
         { tag: 'path', attrs: { d: 'M14.8 5.2L8.2 12l6.6 6.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
       ],
     },
     {
-      selector: 'button[aria-label="Go Forward"]',
+      selector: 'button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"])',
       size: 15,
       nodes: [
         { tag: 'path', attrs: { d: 'M9.2 5.2L15.8 12l-6.6 6.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
@@ -256,7 +412,7 @@
       ],
     },
     {
-      selector: 'button[aria-label="Display Options"]',
+      selector: 'button:is([aria-label="Display Options"], [data-ag-orig-aria-label="Display Options"])',
       size: 15,
       nodes: [
         { tag: 'path', attrs: { d: 'M4 7h16M4 12h16M4 17h16', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
@@ -311,14 +467,14 @@
       ],
     },
     {
-      selector: 'button[aria-label="Add context"]',
+      selector: 'button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"])',
       size: 16,
       nodes: [
         { tag: 'path', attrs: { d: 'M12 5.5v13M5.5 12h13', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round' } },
       ],
     },
     {
-      selector: 'button[aria-label="Record voice memo"]',
+      selector: 'button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"])',
       size: 16,
       nodes: [
         { tag: 'rect', attrs: { x: '9', y: '3.8', width: '6', height: '10.2', rx: '3', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75' } },
@@ -371,7 +527,7 @@
       ],
     },
     {
-      selector: '[data-testid="cascade-system-message-toolbar"] button[aria-label="Copy"], [data-testid="user-message-actions"] button[aria-label="Copy"]',
+      selector: '[data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]), [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"])',
       size: 15,
       nodes: [
         { tag: 'rect', attrs: { x: '8.5', y: '8.5', width: '10.5', height: '11.5', rx: '2.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7' } },
@@ -387,14 +543,14 @@
       ],
     },
     {
-      selector: 'button[aria-label="Good response"]',
+      selector: 'button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"])',
       size: 15,
       nodes: [
         { tag: 'path', attrs: { d: 'M7 10.6v8.2M4.5 10.6h2.5v8.2H4.5a1 1 0 0 1-1-1v-6.2a1 1 0 0 1 1-1Zm2.5 0l3.2-6a1.7 1.7 0 0 1 3 .9v3.6h4.2a1.7 1.7 0 0 1 1.67 2l-1 5.6a2 2 0 0 1-1.97 1.65H7', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
       ],
     },
     {
-      selector: 'button[aria-label="Bad response"]',
+      selector: 'button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"])',
       size: 15,
       nodes: [
         { tag: 'path', attrs: { d: 'M7 13.4V5.2M4.5 13.4h2.5V5.2H4.5a1 1 0 0 0-1 1v6.2a1 1 0 0 0 1 1Zm2.5 0l3.2 6a1.7 1.7 0 0 0 3-.9v-3.6h4.2a1.7 1.7 0 0 0 1.67-2l-1-5.6A2 2 0 0 0 16.1 6.5H7', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
@@ -470,7 +626,7 @@
       ],
     },
     {
-      selector: '[data-testid="settings-nav-item-Environment"]',
+      selector: '[data-testid="settings-nav-item-Environment"], [data-testid="settings-nav-item-Credentials"]',
       size: 18,
       prependIfMissing: true,
       nodes: [
@@ -505,7 +661,7 @@
       ],
     },
     {
-      selector: 'button[aria-label="Display Options"]',
+      selector: 'button:is([aria-label="Display Options"], [data-ag-orig-aria-label="Display Options"])',
       size: 15,
       nodes: [
         { tag: 'path', attrs: { d: 'M4.5 7.5h15M4.5 12h15M4.5 16.5h15', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
@@ -515,14 +671,14 @@
       ],
     },
     {
-      selector: 'button[aria-label="New Conversation in Project"]',
+      selector: 'button:is([aria-label="New Conversation in Project"], [data-ag-orig-aria-label="New Conversation in Project"])',
       size: 14,
       nodes: [
         { tag: 'path', attrs: { d: 'M12 5.5v13M5.5 12h13', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.85', 'stroke-linecap': 'round' } },
       ],
     },
     {
-      selector: 'button[aria-label="Project options"], [data-testid="conversation-kebab"]',
+      selector: 'button:is([aria-label="Project options"], [data-ag-orig-aria-label="Project options"]), [data-testid="conversation-kebab"]',
       size: 14,
       nodes: [
         { tag: 'circle', attrs: { cx: '6.2', cy: '12', r: '1.45', fill: 'currentColor' } },
@@ -1102,7 +1258,7 @@
     closeBtn.addEventListener('click', (ev) => {
       ev.preventDefault();
       ev.stopPropagation();
-      const origClose = document.querySelector('.settings-modal-container > button[aria-label="Close"]');
+      const origClose = document.querySelector('.settings-modal-container > button:is([aria-label="Close"], [data-ag-orig-aria-label="Close"], [aria-label="关闭"])');
       if (origClose) {
         origClose.click();
       } else {
@@ -1191,7 +1347,7 @@
     closeBtn.addEventListener('click', (ev) => {
       ev.preventDefault();
       ev.stopPropagation();
-      const origClose = document.querySelector('.settings-modal-container > button[aria-label="Close"]');
+      const origClose = document.querySelector('.settings-modal-container > button:is([aria-label="Close"], [data-ag-orig-aria-label="Close"], [aria-label="关闭"])');
       if (origClose) {
         origClose.click();
       } else {
@@ -1257,14 +1413,18 @@
 
   function resolveActivePreset(cfg) {
     if (!cfg || cfg.enabled === false || cfg.preset === 'native') return 'native';
-    if (cfg.followSystem) {
+    if (cfg.followSystem || cfg.preset === 'auto') {
       const osDark = STATE.mediaQuery ? STATE.mediaQuery.matches : false;
       if (osDark) {
-        return DARK_PRESETS.has(cfg.darkPreset) ? cfg.darkPreset : 'apple-dark';
+        return DARK_PRESETS.has(cfg.darkPreset) ? cfg.darkPreset : 'apple-midnight';
       }
-      return (cfg.preset === 'apple-graphite' || cfg.preset === 'apple-sand') ? cfg.preset : 'apple-light';
+      if (LIGHT_PRESETS.has(cfg.lightPreset)) return cfg.lightPreset;
+      return LIGHT_PRESETS.has(cfg.preset) ? cfg.preset : 'apple-light';
     }
-    return cfg.preset || 'apple-light';
+    if (LIGHT_PRESETS.has(cfg.preset) || DARK_PRESETS.has(cfg.preset)) {
+      return cfg.preset;
+    }
+    return 'apple-light';
   }
 
   function ensureStyleEl(id, cssText) {
@@ -1302,18 +1462,26 @@
       html.removeAttribute('data-apple-syntax');
       html.removeAttribute('data-apple-ctx-pill');
       const nativeScheme = html.style ? html.style.colorScheme : '';
-      if (nativeScheme === 'dark' || nativeScheme === 'light') {
-        const isNativeDark = nativeScheme === 'dark';
-        syncThemeClasses(html, isNativeDark);
-        if (document.body) syncThemeClasses(document.body, isNativeDark);
-        STATE.origHtmlClasses = null;
-        STATE.origBodyClasses = null;
-      } else {
-        if (STATE.origHtmlClasses) {
-          restoreThemeClasses(html, STATE.origHtmlClasses);
-          STATE.origHtmlClasses = null;
+      if (STATE.origHtmlClasses) {
+        restoreThemeClasses(html, STATE.origHtmlClasses);
+        if (nativeScheme === 'dark' || nativeScheme === 'light') {
+          html.classList.toggle('dark', nativeScheme === 'dark');
         }
-        if (document.body && STATE.origBodyClasses) {
+        STATE.origHtmlClasses = null;
+      } else if (nativeScheme === 'dark' || nativeScheme === 'light') {
+        const isNativeDark = nativeScheme === 'dark';
+        html.classList.toggle('dark', isNativeDark);
+        html.classList.remove('dark-theme', 'theme-dark', 'theme-light');
+      }
+      if (document.body) {
+        if (nativeScheme === 'dark' || nativeScheme === 'light') {
+          const isNativeDark = nativeScheme === 'dark';
+          document.body.classList.toggle('dark', isNativeDark);
+          document.body.classList.toggle('theme-dark', isNativeDark);
+          document.body.classList.toggle('theme-light', !isNativeDark);
+          document.body.classList.remove('dark-theme');
+          STATE.origBodyClasses = null;
+        } else if (STATE.origBodyClasses) {
           restoreThemeClasses(document.body, STATE.origBodyClasses);
           STATE.origBodyClasses = null;
         }
@@ -1322,10 +1490,11 @@
       // Keep core style if Appearance panel is open so the switcher card remains styled
       ensureStyleEl('apple-hig-core-style', boot.css || '');
     } else {
-      if (!STATE.origHtmlClasses && html) {
+      const wasActive = html.getAttribute('data-apple-hig') === '1';
+      if (!wasActive && !STATE.origHtmlClasses && html) {
         STATE.origHtmlClasses = snapshotThemeClasses(html);
       }
-      if (!STATE.origBodyClasses && document.body) {
+      if (!wasActive && !STATE.origBodyClasses && document.body) {
         STATE.origBodyClasses = snapshotThemeClasses(document.body);
       }
       ensureStyleEl('apple-hig-core-style', boot.css || '');
@@ -1342,6 +1511,10 @@
       if (document.body) {
         syncThemeClasses(document.body, isDark);
       }
+    }
+
+    if (typeof window.__ag_sync_preset_fn === 'function') {
+      try { window.__ag_sync_preset_fn(); } catch (_) {}
     }
 
     syncAppleSfIcons();
@@ -1438,7 +1611,7 @@
 
     const lbl = document.createElement('span');
     lbl.className = 'apple-thumb-label';
-    lbl.textContent = opt.label;
+    lbl.textContent = getPresetLabel(opt);
 
     btn.appendChild(frame);
     btn.appendChild(lbl);
@@ -1449,8 +1622,9 @@
     const panel = document.getElementById('apple-hig-settings-panel');
     if (!panel || !STATE.boot) return;
     const cfg = STATE.boot.config || {};
+    const s = getAppleStrings();
     const active = resolveActivePreset(cfg);
-    const activeMode = active === 'native' ? 'native' : cfg.followSystem ? 'auto' : active;
+    const activeMode = active === 'native' ? 'native' : (cfg.followSystem || cfg.preset === 'auto') ? 'auto' : active;
     const activeOpt = PRESET_OPTIONS.find((o) => o.id === active) || PRESET_OPTIONS.find((o) => o.id === activeMode);
 
     panel.querySelectorAll('[data-apple-preset-btn]').forEach((btn) => {
@@ -1463,6 +1637,11 @@
     const effectsSec = panel.querySelector('[data-ag-sec="effects"]');
     if (effectsSec) {
       effectsSec.style.display = active === 'native' ? 'none' : '';
+    }
+
+    const mutexWrap = panel.querySelector('[data-ag-subsec="appearanceMutex"]');
+    if (mutexWrap) {
+      mutexWrap.style.display = active === 'native' ? 'none' : '';
     }
 
     const toggleMap = {
@@ -1487,13 +1666,13 @@
 
     const sub = panel.querySelector('[data-apple-sub]');
     if (sub) {
-      const modeName = activeOpt ? activeOpt.label : active;
+      const modeName = activeOpt ? getPresetLabel(activeOpt) : active;
       sub.textContent =
         active === 'native'
-          ? '官方原版'
-          : cfg.followSystem
-            ? `跟随系统 · ${modeName}`
-            : `固定 · ${modeName}`;
+          ? s.subNative
+          : (cfg.followSystem || cfg.preset === 'auto')
+            ? `${s.subAutoPrefix}${modeName}`
+            : `${s.subFixedPrefix}${modeName}`;
     }
 
     syncAppearanceMutualExclusion(active);
@@ -1504,30 +1683,68 @@
       el.removeAttribute('data-apple-mutex');
     });
 
+    const s = getAppleStrings();
     const note = document.querySelector('[data-apple-mutex-note="1"]');
     const isNative = active === 'native';
     if (note) {
       note.style.display = isNative ? 'none' : 'block';
-      note.textContent = isNative ? '' : '当前由 Apple 主题接管，下方原生 Theme / 配色已暂停；切回「原版」可恢复编辑';
+      note.textContent = isNative ? '' : s.mutexBody;
     }
-    if (isNative) return;
+
+    const existingBanner = document.getElementById('ag-apple-appearance-banner');
+    if (isNative) {
+      if (existingBanner) existingBanner.remove();
+      return;
+    }
 
     const themeSec = document.getElementById('theme');
     if (themeSec) {
       const card = themeSec.querySelector('.agy-card');
       if (card && card.children.length > 0) {
         const firstRow = card.children[0];
-        if (/^Theme\b/i.test((firstRow.textContent || '').trim())) {
+        if (/^(?:Theme\b|主题模式|主题)/i.test((firstRow.textContent || '').trim())) {
           firstRow.setAttribute('data-apple-mutex', '1');
         }
       }
+      const presetName = getPresetLabel(active);
+      const bannerSig = `${s.lang}|${presetName}`;
+      let banner = existingBanner;
+      if (!banner || banner.parentElement !== themeSec) {
+        if (banner) banner.remove();
+        banner = document.createElement('div');
+        banner.id = 'ag-apple-appearance-banner';
+        banner.className = 'apple-hig-appearance-banner';
+        const anchor = card || themeSec.firstChild;
+        themeSec.insertBefore(banner, anchor || null);
+      }
+      if (banner.getAttribute('data-banner-sig') !== bannerSig) {
+        banner.setAttribute('data-banner-sig', bannerSig);
+        while (banner.firstChild) banner.removeChild(banner.firstChild);
+        const txt = document.createElement('span');
+        txt.className = 'apple-hig-appearance-banner-text';
+        txt.textContent = s.appearanceBannerText(presetName);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'apple-hig-appearance-banner-btn';
+        btn.textContent = s.appearanceBannerBtn;
+        btn.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const navBtn = document.getElementById('ag-settings-nav-btn');
+          if (navBtn) navBtn.click();
+        });
+        banner.appendChild(txt);
+        banner.appendChild(btn);
+      }
+    } else if (existingBanner) {
+      existingBanner.remove();
     }
 
     const modal = document.querySelector('.settings-modal-container');
     if (modal) {
       modal.querySelectorAll('h3').forEach((h3) => {
         const txt = (h3.textContent || '').trim();
-        if (txt === 'Light Theme' || txt === 'Dark Theme') {
+        if (txt === 'Light Theme' || txt === 'Dark Theme' || txt === '浅色主题' || txt === '深色主题') {
           const sec = h3.closest('.space-y-2');
           if (sec) sec.setAttribute('data-apple-mutex', '1');
         }
@@ -1647,14 +1864,16 @@
   }
 
   function buildSettingsCard() {
+    const s = getAppleStrings();
     const panel = document.createElement('div');
     panel.id = 'apple-hig-settings-panel';
+    panel.setAttribute('data-apple-lang', s.lang);
 
     // Tier 1 Section A: macOS Appearance Thumbnails
     const subHint = document.createElement('span');
     subHint.className = 'ag-s-section-hint';
     subHint.setAttribute('data-apple-sub', '1');
-    const secA = buildCollapsibleSection('appearance', 'Apple 主题外观', subHint, false);
+    const secA = buildCollapsibleSection('appearance', s.secAppearance, subHint, false);
 
     const thumbRow = document.createElement('div');
     thumbRow.className = 'ag-s-row';
@@ -1672,12 +1891,20 @@
         } else if (opt.id === 'auto') {
           prev.enabled = true;
           prev.followSystem = true;
-          prev.preset = (prev.preset === 'apple-graphite' || prev.preset === 'apple-sand') ? prev.preset : 'apple-light';
-          if (!DARK_PRESETS.has(prev.darkPreset)) prev.darkPreset = 'apple-dark';
+          if (!LIGHT_PRESETS.has(prev.lightPreset)) {
+            prev.lightPreset = LIGHT_PRESETS.has(prev.preset) ? prev.preset : 'apple-light';
+          }
+          if (!DARK_PRESETS.has(prev.darkPreset)) {
+            prev.darkPreset = DARK_PRESETS.has(prev.preset) ? prev.preset : 'apple-midnight';
+          }
+          prev.preset = 'auto';
         } else {
           prev.enabled = true;
           prev.followSystem = false;
           prev.preset = opt.id;
+          if (LIGHT_PRESETS.has(opt.id)) {
+            prev.lightPreset = opt.id;
+          }
           if (DARK_PRESETS.has(opt.id)) {
             prev.darkPreset = opt.id;
           }
@@ -1688,7 +1915,7 @@
     }
     thumbRow.appendChild(grid);
 
-    const mutexSub = buildSubCollapse('appearanceMutex', '原生外观接管与互斥说明', true);
+    const mutexSub = buildSubCollapse('appearanceMutex', s.mutexTitle, true);
     const mutexNote = document.createElement('div');
     mutexNote.className = 'apple-hig-mutex-note';
     mutexNote.setAttribute('data-apple-mutex-note', '1');
@@ -1700,14 +1927,12 @@
     // Tier 1 Section B: Unified macOS Standard Switch Rows (Effects & Interaction)
     const fxHint = document.createElement('span');
     fxHint.className = 'ag-s-section-hint';
-    fxHint.textContent = '4 项开关';
-    const secB = buildCollapsibleSection('effects', 'Apple 视觉与交互增强', fxHint, false);
+    fxHint.textContent = s.secEffectsHint;
+    const secB = buildCollapsibleSection('effects', s.secEffects, fxHint, false);
 
     const primarySwitches = [
-      { key: 'liquidGlass', label: '液态玻璃', desc: '顶栏、菜单与悬浮弹窗启用高饱和半透明高斯模糊材质' },
-      { key: 'springMotion', label: '交互微动效', desc: '弹窗、按钮按压与选项卡切换采用苹果弹性阻尼动效' },
-      { key: 'xcodeSyntax', label: 'Xcode 语法配色', desc: '代码块、行内代码与 Diff 高亮应用 Xcode 浅/深色方案' },
-      { key: 'confirmHud', label: '对话框确认弹窗', desc: '将多选提问、命令行与权限确认直接居中弹出在对话窗口上方' },
+      { key: 'liquidGlass', label: s.swLiquidGlass, desc: s.swLiquidGlassDesc },
+      { key: 'xcodeSyntax', label: s.swXcodeSyntax, desc: s.swXcodeSyntaxDesc },
     ];
     for (const item of primarySwitches) {
       secB.card.appendChild(buildStandardSwitchRow(item));
@@ -1716,16 +1941,16 @@
     // Tier 2 Collapsible Sub-option inside Effects
     const advRow = document.createElement('div');
     advRow.className = 'ag-s-row';
-    const fxSub = buildSubCollapse('effectsAdv', '更多状态指示选项', true);
+    const fxSub = buildSubCollapse('effectsAdv', s.fxSubTitle, true);
     const ctxRow = buildStandardSwitchRow({
       key: 'contextPill',
-      label: 'Apple 上下文轻量胶囊',
-      desc: '关闭下方 Codex Token 统计后可启用轻量化上下文胶囊',
+      label: s.swContextPill,
+      desc: s.swContextPillDesc,
     });
     const ctxReplaced = document.createElement('div');
     ctxReplaced.className = 'apple-hig-mutex-note';
     ctxReplaced.setAttribute('data-apple-ctx-replaced', '1');
-    ctxReplaced.textContent = '当前已启用下方「实时会话状态与用量统计」，轻量胶囊已自动退让。';
+    ctxReplaced.textContent = s.ctxReplacedNote;
     fxSub.body.appendChild(ctxRow);
     fxSub.body.appendChild(ctxReplaced);
     advRow.appendChild(fxSub.wrap);
@@ -1747,12 +1972,15 @@
       return;
     }
 
+    const curLang = isAppleZh() ? 'zh' : 'en';
     const existing = document.getElementById('apple-hig-settings-panel');
     if (existing) {
       if (
         existing.parentElement === slot &&
+        existing.getAttribute('data-apple-lang') === curLang &&
         existing.querySelector('[data-apple-preset-btn="auto"]') &&
-        existing.querySelector('input.ag-s-switch[data-apple-switch="liquidGlass"]')
+        existing.querySelector('input.ag-s-switch[data-apple-switch="liquidGlass"]') &&
+        !existing.querySelector('input.ag-s-switch[data-apple-switch="confirmHud"]')
       ) {
         syncSettingsCardUI();
         return;
@@ -1875,53 +2103,54 @@
   }
 
   function renderContextCard(card, data) {
+    const s = getAppleStrings();
     while (card.firstChild) card.removeChild(card.firstChild);
     if (!data || !data.hasData) {
       const hdr = mkCtxEl('div', 'apple-ctx-card-hdr');
-      hdr.appendChild(mkCtxEl('span', 'apple-ctx-card-title', '当前会话指标'));
-      hdr.appendChild(mkCtxEl('span', 'apple-ctx-card-meta', '等待首轮响应'));
+      hdr.appendChild(mkCtxEl('span', 'apple-ctx-card-title', s.ctxCardTitleEmpty));
+      hdr.appendChild(mkCtxEl('span', 'apple-ctx-card-meta', s.ctxCardWaiting));
       card.appendChild(hdr);
-      card.appendChild(mkCtxEl('div', 'apple-ctx-empty', '发送一条消息并收到响应后，这里将展示速度、耗时、净增输入、输出比例与上下文水位线。'));
+      card.appendChild(mkCtxEl('div', 'apple-ctx-empty', s.ctxCardEmptyDesc));
       return;
     }
 
     const durStr = data.turnDurSec >= 10 ? `${Math.round(data.turnDurSec)}s` : `${Number(data.turnDurSec || 0).toFixed(1)}s`;
     const hdr1 = mkCtxEl('div', 'apple-ctx-card-hdr');
-    hdr1.appendChild(mkCtxEl('span', 'apple-ctx-card-title', '当前轮次'));
-    hdr1.appendChild(mkCtxEl('span', 'apple-ctx-card-meta', `第${data.turnNum}轮  总${data.turnSteps}步  共耗时${durStr}`));
+    hdr1.appendChild(mkCtxEl('span', 'apple-ctx-card-title', s.ctxTurnTitle));
+    hdr1.appendChild(mkCtxEl('span', 'apple-ctx-card-meta', s.ctxTurnMeta(data.turnNum, data.turnSteps, durStr)));
     card.appendChild(hdr1);
 
     const rowSpeed = mkCtxEl('div', 'apple-ctx-row');
-    rowSpeed.appendChild(mkCtxEl('span', 'apple-ctx-lbl', '生成速度'));
+    rowSpeed.appendChild(mkCtxEl('span', 'apple-ctx-lbl', s.ctxSpeedLbl));
     const speedStr = data.useStream
-      ? `流式 ${Number(data.streamTps).toFixed(1)} tok/s  |  端到端 ${Number(data.e2eTps).toFixed(1)} tok/s`
-      : `端到端 ${Number(data.e2eTps).toFixed(1)} tok/s`;
+      ? s.ctxSpeedStream(Number(data.streamTps).toFixed(1), Number(data.e2eTps).toFixed(1))
+      : s.ctxSpeedE2e(Number(data.e2eTps).toFixed(1));
     rowSpeed.appendChild(mkCtxEl('span', 'apple-ctx-val', speedStr));
     card.appendChild(rowSpeed);
 
     const rowLat = mkCtxEl('div', 'apple-ctx-row');
-    rowLat.appendChild(mkCtxEl('span', 'apple-ctx-lbl', '响应耗时'));
+    rowLat.appendChild(mkCtxEl('span', 'apple-ctx-lbl', s.ctxLatLbl));
     const latStr = data.useStream
-      ? `TTFT ${Number(data.ttftSec).toFixed(2)}s  |  流式 ${Number(data.streamSec).toFixed(2)}s  |  总计 ${Number(data.totalSec).toFixed(2)}s`
-      : `等待 ${Number(data.ttftSec).toFixed(2)}s  |  刷出 ${Number(data.streamSec).toFixed(2)}s  |  总计 ${Number(data.totalSec).toFixed(2)}s`;
+      ? s.ctxLatStream(Number(data.ttftSec).toFixed(2), Number(data.streamSec).toFixed(2), Number(data.totalSec).toFixed(2))
+      : s.ctxLatHold(Number(data.ttftSec).toFixed(2), Number(data.streamSec).toFixed(2), Number(data.totalSec).toFixed(2));
     rowLat.appendChild(mkCtxEl('span', 'apple-ctx-val', latStr));
     card.appendChild(rowLat);
 
     const rowNet = mkCtxEl('div', 'apple-ctx-row');
-    rowNet.appendChild(mkCtxEl('span', 'apple-ctx-lbl', '本轮净增'));
+    rowNet.appendChild(mkCtxEl('span', 'apple-ctx-lbl', s.ctxNetLbl));
     const netRight = mkCtxEl('span', 'apple-ctx-val-group');
     netRight.appendChild(mkCtxEl('span', 'apple-ctx-val apple-ctx-strong', `+${fmtTokShort(data.turnNetIn)}`));
-    netRight.appendChild(mkCtxEl('span', `apple-ctx-badge apple-ctx-tier-${data.lastCacheTier}`, `缓存率 ${Number(data.lastCacheRate).toFixed(1)}%`));
+    netRight.appendChild(mkCtxEl('span', `apple-ctx-badge apple-ctx-tier-${data.lastCacheTier}`, s.ctxCacheRate(Number(data.lastCacheRate).toFixed(1))));
     rowNet.appendChild(netRight);
     card.appendChild(rowNet);
 
     const rowSplit = mkCtxEl('div', 'apple-ctx-row');
-    rowSplit.appendChild(mkCtxEl('span', 'apple-ctx-lbl', '输出比例'));
+    rowSplit.appendChild(mkCtxEl('span', 'apple-ctx-lbl', s.ctxSplitLbl));
     if (data.thinkUnreported) {
-      rowSplit.appendChild(mkCtxEl('span', 'apple-ctx-val', `${fmtTokShort(data.turnOut)} (含思考链)`));
+      rowSplit.appendChild(mkCtxEl('span', 'apple-ctx-val', s.ctxSplitUnreported(fmtTokShort(data.turnOut))));
     } else {
       const splitGrp = mkCtxEl('span', 'apple-ctx-split-group');
-      splitGrp.appendChild(mkCtxEl('span', 'apple-ctx-think-lbl', `思考链 ${data.thinkRatioPct}%`));
+      splitGrp.appendChild(mkCtxEl('span', 'apple-ctx-think-lbl', s.ctxThinkRatio(data.thinkRatioPct)));
       const track = mkCtxEl('span', 'apple-ctx-split-track');
       const fillThink = mkCtxEl('span', 'apple-ctx-split-think');
       fillThink.style.width = `${data.thinkRatioPct}%`;
@@ -1930,14 +2159,14 @@
       track.appendChild(fillThink);
       track.appendChild(fillResp);
       splitGrp.appendChild(track);
-      splitGrp.appendChild(mkCtxEl('span', 'apple-ctx-resp-lbl', `正文/工具 ${data.respRatioPct}%`));
+      splitGrp.appendChild(mkCtxEl('span', 'apple-ctx-resp-lbl', s.ctxRespRatio(data.respRatioPct)));
       rowSplit.appendChild(splitGrp);
     }
     card.appendChild(rowSplit);
 
     const hdr2 = mkCtxEl('div', 'apple-ctx-card-hdr apple-ctx-card-sec');
-    hdr2.appendChild(mkCtxEl('span', 'apple-ctx-card-title', '会话总计'));
-    hdr2.appendChild(mkCtxEl('span', 'apple-ctx-card-meta', `${data.totalTurns} 轮提问 / ${data.totalCalls} 次调用`));
+    hdr2.appendChild(mkCtxEl('span', 'apple-ctx-card-title', s.ctxSessionTitle));
+    hdr2.appendChild(mkCtxEl('span', 'apple-ctx-card-meta', s.ctxSessionMeta(data.totalTurns, data.totalCalls)));
     card.appendChild(hdr2);
 
     const barRow = mkCtxEl('div', 'apple-ctx-bar-row');
@@ -1955,7 +2184,7 @@
       )
     );
     const avgWrap = mkCtxEl('span', 'apple-ctx-avg-wrap');
-    avgWrap.appendChild(mkCtxEl('span', 'apple-ctx-lbl', '全轮次平均缓存 '));
+    avgWrap.appendChild(mkCtxEl('span', 'apple-ctx-lbl', s.ctxAvgCache));
     avgWrap.appendChild(mkCtxEl('span', `apple-ctx-num-${data.sessionCacheTier}`, `${Number(data.sessionCacheRate).toFixed(1)}%`));
     barRow.appendChild(avgWrap);
     card.appendChild(barRow);
@@ -2073,11 +2302,12 @@
       bindGlobalContextDismiss();
     }
 
+    const s = getAppleStrings();
     const sig = data && data.hasData
       ? (data.displayTps > 0
-        ? `tps:${data.ctxPct}:${data.ctxTier}:${Math.round(data.displayTps)}:${data.useStream ? 1 : 0}:${Number(data.ttftSec).toFixed(1)}`
-        : `tok:${data.ctxPct}:${data.ctxTier}:${fmtTokShort(data.ctxTokens)}:${fmtCeilShort(data.maxCtxTokens)}`)
-      : 'ready';
+        ? `tps:${s.lang}:${data.ctxPct}:${data.ctxTier}:${Math.round(data.displayTps)}:${data.useStream ? 1 : 0}:${Number(data.ttftSec).toFixed(1)}`
+        : `tok:${s.lang}:${data.ctxPct}:${data.ctxTier}:${fmtTokShort(data.ctxTokens)}:${fmtCeilShort(data.maxCtxTokens)}`)
+      : `ready:${s.lang}`;
     if (pill.style.display !== '') pill.style.display = '';
     if (pill.getAttribute('data-apple-ctx-sig') !== sig) {
       pill.setAttribute('data-apple-ctx-sig', sig);
@@ -2092,7 +2322,7 @@
         pill.appendChild(mkCtxEl('span', 'apple-ctx-text', summaryText));
       } else {
         pill.appendChild(createCtxRingSvg(8, 'ok'));
-        pill.appendChild(mkCtxEl('span', 'apple-ctx-text apple-ctx-muted', '上下文就绪'));
+        pill.appendChild(mkCtxEl('span', 'apple-ctx-text apple-ctx-muted', s.ctxReady));
       }
     }
 
@@ -2115,6 +2345,7 @@
   function findActiveConfirmTarget() {
     const scope = document.querySelector('[data-testid="conversation-view"]') || document.body;
     if (!scope) return null;
+    const s = getAppleStrings();
 
     // 0. Live dock container above composer ([data-testid="agent-input-box"] > div.hidden-if-empty)
     //    Hosts ask_question cards (Skip/Submit + numbered options + Other input) AND docked permission prompts.
@@ -2137,7 +2368,7 @@
             [...card.querySelectorAll('button')].some((b) => /^(submit|skip|提交|跳过)$/i.test((b.textContent || '').trim()));
           return {
             mode: 'elevate-live',
-            kind: isQuestion ? '待你选择 · 请在弹窗作答' : '等待确认 · 命令 / 权限审批',
+            kind: isQuestion ? s.confirmQuestion : s.confirmCommand,
             root: card,
           };
         }
@@ -2153,7 +2384,7 @@
         (b) => !b.disabled && b.offsetParent !== null && (b.textContent || '').trim().length > 0 && !/copy|expand|collapse|dismiss/i.test(b.getAttribute('aria-label') || '')
       );
       if (btns.length > 0) {
-        return { mode: 'hud-proxy', kind: '等待确认 · 权限 / 命令审批', root: card, buttons: btns };
+        return { mode: 'hud-proxy', kind: s.confirmApproval, root: card, buttons: btns };
       }
     }
 
@@ -2163,7 +2394,7 @@
       const card = subApprove.closest('[data-testid="agent-inline-card-slot"], .rounded-lg, .border') || subApprove.parentElement?.parentElement || subApprove.parentElement;
       const btns = card ? [...card.querySelectorAll('button')].filter((b) => !b.disabled && b.offsetParent !== null && (b.textContent || '').trim().length > 0) : [subApprove];
       if (btns.length > 0) {
-        return { mode: 'hud-proxy', kind: '等待确认 · 子智能体审批', root: card || subApprove, buttons: btns };
+        return { mode: 'hud-proxy', kind: s.confirmSubagent, root: card || subApprove, buttons: btns };
       }
     }
 
@@ -2177,7 +2408,7 @@
       const hasInteractive = Boolean(card.querySelector('input, textarea')) ||
         [...card.querySelectorAll('button')].some((b) => isActionConfirmBtnText(b.textContent || ''));
       if (hasInteractive) {
-        return { mode: 'elevate-live', kind: '待你选择 · 请在弹窗作答', root: card };
+        return { mode: 'elevate-live', kind: s.confirmQuestion, root: card };
       }
     }
 
@@ -2189,7 +2420,7 @@
       const btn = proceedBtns[proceedBtns.length - 1];
       const card = btn.closest('[data-testid="artifact-card"]');
       if (card) {
-        return { mode: 'hud-proxy', kind: '等待确认 · 执行计划', root: card, buttons: [btn] };
+        return { mode: 'hud-proxy', kind: s.confirmPlan, root: card, buttons: [btn] };
       }
     }
     return null;
@@ -2232,20 +2463,11 @@
   function syncConfirmationHud() {
     let hud = document.getElementById('ag-apple-confirm-hud');
     let pill = document.getElementById('ag-apple-confirm-pill');
-    const enabled =
-      isAntigravityHost() &&
-      STATE.boot &&
-      resolveActivePreset(STATE.boot.config || {}) !== 'native' &&
-      STATE.boot.config?.confirmHud !== false &&
-      !document.querySelector('.settings-modal-container');
-
-    const target = enabled ? findActiveConfirmTarget() : null;
-    if (!target) {
-      clearElevatedPopupState();
-      if (hud) hud.removeAttribute('data-visible');
-      if (pill) pill.removeAttribute('data-visible');
-      return;
-    }
+    // Unstable confirmation modal hijacking disabled; always keep native inline prompts intact
+    clearElevatedPopupState();
+    if (hud) hud.removeAttribute('data-visible');
+    if (pill) pill.removeAttribute('data-visible');
+    return;
 
     const composer = document.querySelector('.surface-composer');
     const mainBody = document.querySelector('[data-main-content-body]') || document.querySelector('[data-testid="conversation-view"]');
@@ -2259,6 +2481,7 @@
     document.documentElement.style.setProperty('--ag-modal-x', `${centerX}px`);
     document.documentElement.style.setProperty('--ag-modal-y', `${centerY}px`);
 
+    const s = getAppleStrings();
     const isMinimized = STATE.dismissedConfirmNodes.has(target.root);
     if (isMinimized) {
       clearElevatedPopupState();
@@ -2275,7 +2498,7 @@
       const dot = document.createElement('span');
       dot.className = 'ag-confirm-dot';
       const txt = document.createElement('span');
-      txt.textContent = `${target.kind} · 点击居中弹窗`;
+      txt.textContent = `${target.kind}${s.confirmPillSuffix}`;
       pill.appendChild(dot);
       pill.appendChild(txt);
       pill.onclick = () => {
@@ -2307,8 +2530,9 @@
         topbar.id = 'ag-apple-modal-topbar';
         document.body.appendChild(topbar);
       }
-      if (topbar.getAttribute('data-kind') !== target.kind) {
-        topbar.setAttribute('data-kind', target.kind);
+      const kindSig = `${s.lang}|${target.kind}`;
+      if (topbar.getAttribute('data-kind') !== kindSig) {
+        topbar.setAttribute('data-kind', kindSig);
         while (topbar.firstChild) topbar.removeChild(topbar.firstChild);
         const badge = document.createElement('div');
         badge.className = 'ag-confirm-badge';
@@ -2321,7 +2545,7 @@
         const minBtn = document.createElement('button');
         minBtn.type = 'button';
         minBtn.className = 'ag-confirm-tool-btn';
-        minBtn.textContent = '收起到底部';
+        minBtn.textContent = s.confirmMinimizeBottom;
         minBtn.onclick = dismissFn;
         topbar.appendChild(badge);
         topbar.appendChild(minBtn);
@@ -2342,7 +2566,7 @@
       hud = document.createElement('div');
       hud.id = 'ag-apple-confirm-hud';
       hud.setAttribute('role', 'dialog');
-      hud.setAttribute('aria-label', '待确认操作');
+      hud.setAttribute('aria-label', target.kind);
       document.body.appendChild(hud);
     }
     while (hud.firstChild) hud.removeChild(hud.firstChild);
@@ -2363,7 +2587,7 @@
     const locBtn = document.createElement('button');
     locBtn.type = 'button';
     locBtn.className = 'ag-confirm-tool-btn';
-    locBtn.textContent = '定位原文';
+    locBtn.textContent = s.confirmLocate;
     locBtn.onclick = () => {
       try {
         target.root.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2374,7 +2598,7 @@
     const minBtn = document.createElement('button');
     minBtn.type = 'button';
     minBtn.className = 'ag-confirm-tool-btn';
-    minBtn.textContent = '收起';
+    minBtn.textContent = s.confirmCollapse;
     minBtn.onclick = dismissFn;
     tools.appendChild(locBtn);
     tools.appendChild(minBtn);
@@ -2389,7 +2613,7 @@
       .trim();
     const preview = document.createElement('div');
     preview.className = 'ag-confirm-body';
-    preview.textContent = rawText.length > 180 ? `${rawText.slice(0, 177)}…` : rawText || '请确认是否继续当前操作';
+    preview.textContent = rawText.length > 180 ? `${rawText.slice(0, 177)}…` : rawText || s.confirmFallbackBody;
     hud.appendChild(preview);
 
     const actRow = document.createElement('div');
@@ -2483,6 +2707,14 @@
     }, 1200);
   }
 
+  window.__agAppleHigSyncConfig = function (nextCfg) {
+    if (!STATE.boot || !nextCfg || typeof nextCfg !== 'object') return;
+    STATE.boot.config = Object.assign({}, STATE.boot.config || {}, nextCfg);
+    try { localStorage.setItem('ag-apple-hig-config', JSON.stringify(STATE.boot.config)); } catch (_) {}
+    applyThemeState();
+    tryMountSettingsCard();
+  };
+
   window.__agAppleHigApply = function (boot) {
     if (!boot || typeof boot !== 'object') return { ok: false };
     STATE.boot = boot;
@@ -2530,12 +2762,13 @@
   const defaultCfg = {
     enabled: true,
     preset: 'apple-light',
+    lightPreset: 'apple-light',
     darkPreset: 'apple-midnight',
     followSystem: false,
     liquidGlass: true,
     springMotion: true,
     xcodeSyntax: true,
-    confirmHud: true,
+    confirmHud: false,
     contextPill: false,
   };
   let cfg = defaultCfg;
@@ -2602,6 +2835,7 @@
   }
 
   if (typeof window.__agAppleHigApply === 'function') {
-    window.__agAppleHigApply({ config: cfg, css: '', customCss: '' });
+    const i18nEnabled = Boolean(typeof MODULES === 'object' && MODULES && MODULES.i18n);
+    window.__agAppleHigApply({ config: cfg, css: '', customCss: '', i18n: i18nEnabled });
   }
 })();

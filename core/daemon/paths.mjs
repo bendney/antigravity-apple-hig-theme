@@ -200,6 +200,7 @@ const VALID_APPLE_HIG_PRESETS = new Set([
   'apple-dark',
   'apple-midnight'
 ]);
+const VALID_APPLE_HIG_LIGHT_PRESETS = new Set(['apple-light', 'apple-sand', 'apple-graphite']);
 const VALID_APPLE_HIG_DARK_PRESETS = new Set(['apple-dark', 'apple-midnight']);
 
 export function normalizeAppleHigConfig(raw) {
@@ -208,6 +209,9 @@ export function normalizeAppleHigConfig(raw) {
   if (typeof raw.enabled === 'boolean') out.enabled = raw.enabled;
   if (typeof raw.preset === 'string' && VALID_APPLE_HIG_PRESETS.has(raw.preset.trim())) {
     out.preset = raw.preset.trim();
+  }
+  if (typeof raw.lightPreset === 'string' && VALID_APPLE_HIG_LIGHT_PRESETS.has(raw.lightPreset.trim())) {
+    out.lightPreset = raw.lightPreset.trim();
   }
   if (typeof raw.darkPreset === 'string' && VALID_APPLE_HIG_DARK_PRESETS.has(raw.darkPreset.trim())) {
     out.darkPreset = raw.darkPreset.trim();

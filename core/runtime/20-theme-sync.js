@@ -13,7 +13,7 @@
   }
 
   function syncThemePreset() {
-    if (MODULES.theme === false) {
+    if (MODULES.theme === false || document.documentElement.getAttribute('data-apple-hig') === '1') {
       document.documentElement.removeAttribute('data-ag-preset');
       document.documentElement.removeAttribute('data-ag-theme-mode');
       return;

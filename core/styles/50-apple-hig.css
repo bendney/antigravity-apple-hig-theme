@@ -38,8 +38,8 @@ html[data-apple-hig="1"][data-apple-preset="apple-light"] body[data-agy-theme] {
   --card-border: rgba(29, 29, 31, 0.085) !important;
   --card-edge: rgba(29, 29, 31, 0.09) !important;
   --border: rgba(29, 29, 31, 0.075) !important;
-  --glass: rgba(255, 255, 255, 0.88) !important;
-  --menu-surface: rgba(255, 255, 255, 0.98) !important;
+  --glass: rgba(255, 255, 255, 0.72) !important;
+  --menu-surface: rgba(255, 255, 255, 0.74) !important;
   --glass-border: rgba(29, 29, 31, 0.085) !important;
   --glass-highlight: rgba(255, 255, 255, 0.98) !important;
   --glass-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.03) !important;
@@ -104,8 +104,8 @@ html[data-apple-hig="1"][data-apple-preset="apple-sand"] body[data-agy-theme] {
   --card-border: rgba(84, 62, 58, 0.09) !important;
   --card-edge: rgba(84, 62, 58, 0.095) !important;
   --border: rgba(84, 62, 58, 0.08) !important;
-  --glass: rgba(255, 255, 255, 0.89) !important;
-  --menu-surface: rgba(255, 255, 255, 0.98) !important;
+  --glass: rgba(255, 252, 250, 0.72) !important;
+  --menu-surface: rgba(255, 252, 250, 0.74) !important;
   --glass-border: rgba(84, 62, 58, 0.09) !important;
   --glass-highlight: rgba(255, 255, 255, 0.98) !important;
   --glass-shadow: 0 12px 32px -10px rgba(72, 42, 36, 0.07), 0 2px 6px -2px rgba(72, 42, 36, 0.03) !important;
@@ -170,8 +170,8 @@ html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme
   --card-border: rgba(58, 52, 92, 0.09) !important;
   --card-edge: rgba(58, 52, 92, 0.095) !important;
   --border: rgba(58, 52, 92, 0.08) !important;
-  --glass: rgba(255, 255, 255, 0.89) !important;
-  --menu-surface: rgba(255, 255, 255, 0.98) !important;
+  --glass: rgba(255, 252, 250, 0.72) !important;
+  --menu-surface: rgba(255, 252, 250, 0.74) !important;
   --glass-border: rgba(58, 52, 92, 0.09) !important;
   --glass-highlight: rgba(255, 255, 255, 0.98) !important;
   --glass-shadow: 0 12px 32px -10px rgba(42, 36, 78, 0.07), 0 2px 6px -2px rgba(42, 36, 78, 0.03) !important;
@@ -236,8 +236,8 @@ html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme] {
   --card-border: rgba(255, 255, 255, 0.105) !important;
   --card-edge: rgba(255, 255, 255, 0.105) !important;
   --border: rgba(255, 255, 255, 0.085) !important;
-  --glass: rgba(30, 30, 38, 0.84) !important;
-  --menu-surface: rgba(32, 32, 41, 0.97) !important;
+  --glass: rgba(26, 26, 35, 0.66) !important;
+  --menu-surface: rgba(28, 28, 38, 0.70) !important;
   --glass-border: rgba(255, 255, 255, 0.115) !important;
   --glass-highlight: rgba(255, 255, 255, 0.10) !important;
   --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.58), 0 2px 10px -2px rgba(0, 0, 0, 0.36) !important;
@@ -302,8 +302,8 @@ html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme
   --card-border: rgba(255, 255, 255, 0.105) !important;
   --card-edge: rgba(255, 255, 255, 0.105) !important;
   --border: rgba(255, 255, 255, 0.085) !important;
-  --glass: rgba(24, 25, 33, 0.84) !important;
-  --menu-surface: rgba(25, 26, 34, 0.98) !important;
+  --glass: rgba(20, 21, 30, 0.66) !important;
+  --menu-surface: rgba(22, 23, 33, 0.70) !important;
   --glass-border: rgba(255, 255, 255, 0.115) !important;
   --glass-highlight: rgba(255, 255, 255, 0.095) !important;
   --glass-shadow: 0 20px 46px -12px rgba(0, 0, 0, 0.72), 0 3px 10px -2px rgba(0, 0, 0, 0.45) !important;
@@ -406,8 +406,10 @@ html[data-apple-hig="1"] body[data-agy-theme] {
    3. Xcode 19-Token Semantic & Syntax Palette
    ========================================================================== */
 
-html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-light"], [data-apple-preset="apple-graphite"]) body,
-html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-light"], [data-apple-preset="apple-graphite"]) body[data-agy-theme] {
+html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-light"], [data-apple-preset="apple-sand"], [data-apple-preset="apple-graphite"]),
+html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-light"], [data-apple-preset="apple-sand"], [data-apple-preset="apple-graphite"]) body,
+html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-light"], [data-apple-preset="apple-sand"], [data-apple-preset="apple-graphite"]) body[data-agy-theme] {
+  --code-foreground: #9B2393 !important;
   --syntax-comment: #5D6C79 !important;
   --syntax-punctuation: #636366 !important;
   --syntax-property: #2E6F76 !important;
@@ -429,8 +431,10 @@ html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-li
   --syntax-default-fg: #1D1D1F !important;
 }
 
+html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]),
 html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body,
 html[data-apple-hig="1"][data-apple-syntax="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] {
+  --code-foreground: #FC5FA3 !important;
   --syntax-comment: #8A97A4 !important;
   --syntax-punctuation: #98989D !important;
   --syntax-property: #9EF1DD !important;
@@ -527,9 +531,9 @@ html[data-apple-hig="1"][data-apple-motion="on"] body[data-agy-theme] :is(
   [data-testid="cascade-system-message-toolbar"] button,
   [data-testid="worked-for-collapsible"],
   [data-testid="diff-view-mode-trigger"],
-  button[aria-label="Add context"],
-  button[aria-label="Record voice memo"],
-  button[aria-label="Copy code"],
+  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"]),
+  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"]),
+  button:is([aria-label="Copy code"], [data-ag-orig-aria-label="Copy code"]),
   [data-testid="background-task-command-copy"],
   [data-testid="background-task-command-expand-toggle"]
 ):not(:disabled):active {
@@ -648,8 +652,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="best-of-n-inline"],
   [data-testid="best-of-n-forks"],
   [data-testid="orchestrator-mode"],
-  button[aria-label="Add context"],
-  button[aria-label="Record voice memo"]
+  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"]),
+  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"])
 ) {
   border-radius: 9px !important;
 }
@@ -688,8 +692,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="autonomous-mode-inline"],
   [data-testid="best-of-n-inline"],
   [data-testid="orchestrator-mode"],
-  button[aria-label="Add context"],
-  button[aria-label="Record voice memo"]
+  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"]),
+  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"])
 ):not(:disabled):hover,
 html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="model-selector-trigger"],
@@ -708,8 +712,8 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
   [data-testid="autonomous-mode-inline"],
   [data-testid="best-of-n-inline"],
   [data-testid="orchestrator-mode"],
-  button[aria-label="Add context"],
-  button[aria-label="Record voice memo"]
+  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"]),
+  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"])
 ):not(:disabled):hover {
   background-color: rgba(10, 132, 255, 0.18) !important;
   box-shadow: inset 0 0 0 0.5px rgba(64, 156, 255, 0.30) !important;
@@ -1030,39 +1034,39 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] :is(
-  [data-testid="cascade-system-message-toolbar"] button[aria-label="Copy"],
-  [data-testid="user-message-actions"] button[aria-label="Copy"],
+  [data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]),
+  [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]),
   [data-testid="revert-button"]
 ):not(:disabled):hover {
   background-color: rgba(0, 113, 227, 0.10) !important;
   color: #0071E3 !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] button[aria-label="Good response"]:not(:disabled):hover {
+html[data-apple-hig="1"] body[data-agy-theme] button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"]):not(:disabled):hover {
   background-color: rgba(52, 199, 89, 0.12) !important;
   color: #1F7E36 !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] button[aria-label="Bad response"]:not(:disabled):hover {
+html[data-apple-hig="1"] body[data-agy-theme] button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"]):not(:disabled):hover {
   background-color: rgba(255, 59, 48, 0.11) !important;
   color: #D70015 !important;
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(
-  [data-testid="cascade-system-message-toolbar"] button[aria-label="Copy"],
-  [data-testid="user-message-actions"] button[aria-label="Copy"],
+  [data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]),
+  [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]),
   [data-testid="revert-button"]
 ):not(:disabled):hover {
   background-color: rgba(10, 132, 255, 0.18) !important;
   color: #409CFF !important;
 }
 
-html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] button[aria-label="Good response"]:not(:disabled):hover {
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"]):not(:disabled):hover {
   background-color: rgba(48, 209, 88, 0.18) !important;
   color: #30D158 !important;
 }
 
-html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] button[aria-label="Bad response"]:not(:disabled):hover {
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"]):not(:disabled):hover {
   background-color: rgba(255, 69, 58, 0.18) !important;
   color: #FF6961 !important;
 }
@@ -1104,11 +1108,11 @@ html[data-apple-hig="1"] body[data-agy-theme] :not(pre) > code[class*="language-
   padding: 0.14em 0.36em !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] :is(button[aria-label="Copy code"], button[aria-label="Copied"]) {
+html[data-apple-hig="1"] body[data-agy-theme] :is(button:is([aria-label="Copy code"], [data-ag-orig-aria-label="Copy code"]), button:is([aria-label="Copied"], [data-ag-orig-aria-label="Copied"])) {
   border-radius: 7px !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] :is(button[aria-label="Copy code"], button[aria-label="Copied"]):hover {
+html[data-apple-hig="1"] body[data-agy-theme] :is(button:is([aria-label="Copy code"], [data-ag-orig-aria-label="Copy code"]), button:is([aria-label="Copied"], [data-ag-orig-aria-label="Copied"])):hover {
   background-color: var(--secondary) !important;
   color: var(--foreground) !important;
 }
@@ -1398,6 +1402,67 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(.agy-dialog:not([class*="round
   box-shadow: inset 0 1px 0 var(--glass-highlight), 0 24px 64px -14px rgba(0, 0, 0, 0.28) !important;
 }
 
+/* Genuine Liquid Glass on Settings Backdrop & Dialogs when liquidGlass=on (zero scroll-container backdrop-filter glitches) */
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .settings-modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.14) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.45) !important;
+  backdrop-filter: blur(18px) saturate(1.45) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .settings-modal-backdrop {
+  background-color: rgba(4, 6, 12, 0.42) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.4) !important;
+  backdrop-filter: blur(20px) saturate(1.4) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] .settings-modal-backdrop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(.agy-dialog:not([class*="rounded-none"]), .settings-modal-container):not([data-has-browser-hole="true"]) {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.72) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 0 0 0.5px rgba(29, 29, 31, 0.08),
+    0 28px 72px -14px rgba(15, 23, 42, 0.24) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(.agy-dialog:not([class*="rounded-none"]), .settings-modal-container):not([data-has-browser-hole="true"]) {
+  background-color: rgba(22, 23, 31, 0.86) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 32px 80px -14px rgba(0, 0, 0, 0.68) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .settings-modal-container [data-testid="settings-sidebar"] {
+  background: linear-gradient(180deg, rgba(240, 243, 249, 0.78) 0%, rgba(230, 234, 244, 0.72) 100%) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"][data-apple-preset="apple-sand"] body[data-agy-theme] .settings-modal-container [data-testid="settings-sidebar"] {
+  background: linear-gradient(180deg, rgba(249, 241, 238, 0.80) 0%, rgba(244, 232, 228, 0.74) 100%) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"][data-apple-preset="apple-graphite"] body[data-agy-theme] .settings-modal-container [data-testid="settings-sidebar"] {
+  background: linear-gradient(180deg, rgba(242, 240, 250, 0.80) 0%, rgba(233, 230, 246, 0.74) 100%) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .settings-modal-container [data-testid="settings-sidebar"] {
+  background: linear-gradient(180deg, rgba(26, 27, 36, 0.76) 0%, rgba(16, 17, 24, 0.72) 100%) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .settings-modal-container :is(#ag-settings-pane .ag-s-card, .agy-card) {
+  background: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 1px 3px rgba(15, 23, 42, 0.035) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .settings-modal-container :is(#ag-settings-pane .ag-s-card, .agy-card) {
+  background: rgba(34, 35, 46, 0.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.24) !important;
+}
+
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] {
   background: linear-gradient(180deg, #F0F2F7 0%, #E7EAF1 100%) !important;
   border-inline-end: 0.5px solid rgba(29, 29, 31, 0.09) !important;
@@ -1447,7 +1512,7 @@ html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container[data-app
 }
 
 /* macOS Preferences top-left traffic lights for Settings modal */
-html[data-apple-hig="1"] .settings-modal-container > button[aria-label="Close"] {
+html[data-apple-hig="1"] .settings-modal-container > button:is([aria-label="Close"], [data-ag-orig-aria-label="Close"], [aria-label="关闭"]) {
   display: none !important;
 }
 
@@ -1523,7 +1588,7 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-search-inpu
   opacity: 0.72 !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] .agy-field:has([data-testid="settings-search-input"]) > button[aria-label="Clear search"] {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] .agy-field:has([data-testid="settings-search-input"]) > button:is([aria-label="Clear search"], [data-ag-orig-aria-label="Clear search"]) {
   right: 5px !important;
   width: 20px !important;
   height: 20px !important;
@@ -1983,8 +2048,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="subagent-tab-conversation"],
   [data-testid="subagent-tab-conversation"] *,
   [data-testid="autoscroll-viewport"],
-  div[aria-label="Sidebar"],
-  div[aria-label="Sidebar"] *,
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]),
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]) *,
   [data-main-content-body],
   [data-main-content-body] *
 ):not(.monaco-editor):not(.monaco-editor *):not(.xterm):not(.xterm *) {
@@ -2007,8 +2072,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="subagent-tab-conversation"],
   [data-testid="subagent-tab-conversation"] *,
   [data-testid="autoscroll-viewport"],
-  div[aria-label="Sidebar"],
-  div[aria-label="Sidebar"] *,
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]),
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]) *,
   [data-main-content-body],
   [data-main-content-body] *
 ):not(.monaco-editor):not(.monaco-editor *):not(.xterm):not(.xterm *)::-webkit-scrollbar {
@@ -2042,8 +2107,8 @@ html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] :is(
   [data-testid="permissions-menu"],
   [data-testid="side-panel-popover"],
   [role="menu"],
-  [role="listbox"],
-  [role="dialog"],
+  [role="listbox"]:not([data-testid="settings-search-results"]),
+  [role="dialog"]:not([data-modal-shell]):not(:has([data-testid="fastpick"])),
   [role="alertdialog"],
   .agy-dialog,
   .settings-modal-container,
@@ -2051,10 +2116,15 @@ html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] :is(
   .agy-tip-card,
   .compact-tooltip,
   .agy-takeover-card,
-  .agy-scroll-bottom
+  .agy-scroll-bottom,
+  div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]),
+  div:has(> [data-testid="open-editor-single"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab),
+  div:has(> [data-testid="toggle-aux-sidebar"])
 ):not(:where([data-has-browser-hole="true"])) {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+  background: var(--card) !important;
   background-color: var(--card) !important;
 }
 
@@ -2125,6 +2195,48 @@ html[data-apple-hig="1"] [data-apple-mutex="1"] {
 
 html[data-apple-hig="1"] #theme .agy-card > [data-apple-mutex="1"] + * {
   border-top-width: 0 !important;
+}
+
+.apple-hig-appearance-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: var(--card, rgba(255, 255, 255, 0.72));
+  border: 1px solid var(--card-border, rgba(0, 0, 0, 0.08));
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--secondary-foreground, inherit);
+}
+
+.apple-hig-appearance-banner-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.apple-hig-appearance-banner-btn {
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--primary, #007AFF) 35%, transparent);
+  background: color-mix(in srgb, var(--primary, #007AFF) 12%, transparent);
+  color: var(--primary, #007AFF);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.apple-hig-appearance-banner-btn:hover {
+  background: color-mix(in srgb, var(--primary, #007AFF) 20%, transparent);
+}
+
+.apple-hig-appearance-banner-btn:active {
+  transform: scale(0.97);
 }
 
 /* macOS Appearance Thumbnail Picker & Unified Settings Switch Container */
@@ -2393,8 +2505,8 @@ svg[data-apple-sf-icon="1"] {
 html[data-apple-hig="1"] :is(
   svg[data-apple-orig-icon="1"],
   [data-testid="sidebar-toggle"] svg:not([data-apple-sf-icon="1"]),
-  button[aria-label="Go Back"] svg:not([data-apple-sf-icon="1"]),
-  button[aria-label="Go Forward"] svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"]) svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"]) svg:not([data-apple-sf-icon="1"]),
   [data-testid="sidebar-search-button"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="new-conversation-button"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="automations-button"] svg:not([data-apple-sf-icon="1"]),
@@ -2405,29 +2517,44 @@ html[data-apple-hig="1"] :is(
   [data-testid="toggle-aux-sidebar"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="project-header-icon"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="sidebar-add-project-button"] svg:not([data-apple-sf-icon="1"]),
-  button[aria-label="Display Options"] svg:not([data-apple-sf-icon="1"]),
-  button[aria-label="New Conversation in Project"] svg:not([data-apple-sf-icon="1"]),
-  button[aria-label="Project options"] svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="Display Options"], [data-ag-orig-aria-label="Display Options"]) svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="New Conversation in Project"], [data-ag-orig-aria-label="New Conversation in Project"]) svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="Project options"], [data-ag-orig-aria-label="Project options"]) svg:not([data-apple-sf-icon="1"]),
   [data-testid="conversation-archive-button"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="conversation-pin-button"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="conversation-kebab"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="input-cancel-button"] svg:not([data-apple-sf-icon="1"]),
-  button[aria-label="Add context"] svg:not([data-apple-sf-icon="1"]),
-  button[aria-label="Record voice memo"] svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"]) svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"]) svg:not([data-apple-sf-icon="1"]),
   [data-testid="overview-panel-row-review"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="overview-panel-row-files"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="overview-panel-row-terminal"] svg:not([data-apple-sf-icon="1"]),
-  [data-testid="cascade-system-message-toolbar"] button[aria-label="Copy"] svg:not([data-apple-sf-icon="1"]),
-  [data-testid="user-message-actions"] button[aria-label="Copy"] svg:not([data-apple-sf-icon="1"]),
+  [data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]) svg:not([data-apple-sf-icon="1"]),
+  [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]) svg:not([data-apple-sf-icon="1"]),
   [data-testid="user-message-actions"] [data-testid="revert-button"] svg:not([data-apple-sf-icon="1"]),
-  button[aria-label="Good response"] svg:not([data-apple-sf-icon="1"]),
-  button[aria-label="Bad response"] svg:not([data-apple-sf-icon="1"])
+  button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"]) svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"]) svg:not([data-apple-sf-icon="1"])
 ) {
   display: none !important;
 }
 
 html[data-apple-hig="1"] svg[data-apple-sf-icon="1"] {
   display: inline-block !important;
+}
+
+/* Preset-adaptive Liquid Glass Duotone folder tokens (harmonized with all 5 palettes) */
+html[data-apple-hig="1"] {
+  --apple-folder-tab: color-mix(in srgb, var(--primary, #0D9488) 34%, var(--sidebar, #F4F7F9));
+  --apple-folder-body: color-mix(in srgb, var(--primary, #0D9488) 17%, #FFFFFF);
+  --apple-folder-stroke: color-mix(in srgb, var(--primary, #0D9488) 54%, transparent);
+  --apple-folder-specular: rgba(255, 255, 255, 0.85);
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) {
+  --apple-folder-tab: color-mix(in srgb, var(--primary, #38BDF8) 38%, #151720);
+  --apple-folder-body: color-mix(in srgb, var(--primary, #38BDF8) 21%, #1B1E28);
+  --apple-folder-stroke: color-mix(in srgb, var(--primary, #38BDF8) 58%, transparent);
+  --apple-folder-specular: rgba(255, 255, 255, 0.34);
 }
 
 /* Inset shell window curvature & subtle top ambient depth */
@@ -2465,7 +2592,7 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
   background-image: radial-gradient(ellipse 80% 210px at 50% -90px, rgba(10, 132, 255, 0.055), transparent 72%) !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] div[aria-label="Sidebar"] {
+html[data-apple-hig="1"] body[data-agy-theme] div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]) {
   background: var(--sidebar) !important;
 }
 
@@ -2551,7 +2678,7 @@ html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="toggle-aux
 }
 
 /* Clean borderless macOS Window Titlebar Breadcrumb (no chunky pill border) */
-html[data-apple-hig="1"] body[data-agy-theme] nav[aria-label="Breadcrumb"] {
+html[data-apple-hig="1"] body[data-agy-theme] nav:is([aria-label="Breadcrumb"], [data-ag-orig-aria-label="Breadcrumb"]) {
   height: 28px !important;
   min-height: 28px !important;
   padding: 0 4px !important;
@@ -2572,8 +2699,8 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="open-editor-single"]
 /* Circular Glass Controls inside Titlebar Capsules (all uniform 24px inside 28px capsules) */
 html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="sidebar-toggle"],
-  button[aria-label="Go Back"],
-  button[aria-label="Go Forward"],
+  button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"]),
+  button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"]),
   [data-testid="sidebar-search-button"],
   [data-testid="titlebar-more-actions"],
   [data-testid="toggle-overview-panel"],
@@ -2598,8 +2725,8 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="side-panel-new-tab-b
 
 html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="sidebar-toggle"],
-  button[aria-label="Go Back"],
-  button[aria-label="Go Forward"],
+  button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"]),
+  button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"]),
   [data-testid="sidebar-search-button"],
   [data-testid="titlebar-more-actions"],
   [data-testid="toggle-overview-panel"],
@@ -2612,8 +2739,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(
   [data-testid="sidebar-toggle"],
-  button[aria-label="Go Back"],
-  button[aria-label="Go Forward"],
+  button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"]),
+  button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"]),
   [data-testid="sidebar-search-button"],
   [data-testid="titlebar-more-actions"],
   [data-testid="toggle-overview-panel"],
@@ -2626,8 +2753,8 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
 
 html[data-apple-hig="1"][data-apple-motion="on"] body[data-agy-theme] :is(
   [data-testid="sidebar-toggle"],
-  button[aria-label="Go Back"],
-  button[aria-label="Go Forward"],
+  button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"]),
+  button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"]),
   [data-testid="sidebar-search-button"],
   [data-testid="titlebar-more-actions"],
   [data-testid="toggle-overview-panel"],
@@ -2640,9 +2767,9 @@ html[data-apple-hig="1"][data-apple-motion="on"] body[data-agy-theme] :is(
 
 /* Top-left capsule keeps ONLY [ sidebar | search ], hiding Back/Forward (< >) */
 html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-search-button"]) :is(
-  button[aria-label="Go Back"],
-  button[aria-label="Go Forward"],
-  div:has(> button[aria-label="Go Back"]):has(> button[aria-label="Go Forward"])
+  button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"]),
+  button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"]),
+  div:has(> button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"])):has(> button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"]))
 ) {
   display: none !important;
 }
@@ -2669,7 +2796,7 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
 }
 
 /* Breadcrumb segments & Open IDE button inside Glass Capsules */
-html[data-apple-hig="1"] body[data-agy-theme] nav[aria-label="Breadcrumb"] {
+html[data-apple-hig="1"] body[data-agy-theme] nav:is([aria-label="Breadcrumb"], [data-ag-orig-aria-label="Breadcrumb"]) {
   padding: 2px 6px !important;
 }
 
@@ -3838,7 +3965,7 @@ html[data-apple-glass="on"] #ag-apple-confirm-hud {
 }
 
 /* Assistant Reply Speech Bubbles (airy translucent macaron gradients — zero dull beige) */
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1):has([data-markdown-root] > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote), > div > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote)) {
   width: fit-content !important;
   max-width: 100% !important;
   border-radius: 16px !important;
@@ -3851,7 +3978,7 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div
     0 2px 10px -4px rgba(109, 93, 251, 0.08) !important;
 }
 
-html[data-apple-hig="1"][data-apple-preset="apple-sand"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) {
+html[data-apple-hig="1"][data-apple-preset="apple-sand"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1):has([data-markdown-root] > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote), > div > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote)) {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 247, 250, 0.94) 55%, rgba(249, 236, 243, 0.92) 100%) !important;
   border-color: rgba(219, 112, 147, 0.18) !important;
   box-shadow:
@@ -3859,7 +3986,7 @@ html[data-apple-hig="1"][data-apple-preset="apple-sand"] body[data-agy-theme] [d
     0 2px 10px -4px rgba(219, 112, 147, 0.08) !important;
 }
 
-html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) {
+html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1):has([data-markdown-root] > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote), > div > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote)) {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(243, 249, 253, 0.94) 55%, rgba(232, 244, 252, 0.92) 100%) !important;
   border-color: rgba(56, 189, 248, 0.20) !important;
   box-shadow:
@@ -3867,7 +3994,7 @@ html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme
     0 2px 10px -4px rgba(14, 165, 233, 0.08) !important;
 }
 
-html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) {
+html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1):has([data-markdown-root] > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote), > div > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote)) {
   background: linear-gradient(180deg, rgba(54, 52, 74, 0.62) 0%, rgba(36, 35, 50, 0.58) 55%, rgba(24, 24, 34, 0.64) 100%) !important;
   border: 0.5px solid rgba(167, 139, 250, 0.18) !important;
   box-shadow:
@@ -3875,7 +4002,7 @@ html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme] [d
     0 4px 16px -6px rgba(0, 0, 0, 0.38) !important;
 }
 
-html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) {
+html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1):has([data-markdown-root] > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote), > div > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote)) {
   background: linear-gradient(180deg, rgba(40, 42, 60, 0.70) 0%, rgba(25, 26, 36, 0.68) 55%, rgba(17, 18, 26, 0.74) 100%) !important;
   border: 0.5px solid rgba(165, 180, 252, 0.14) !important;
   box-shadow:
@@ -3934,16 +4061,16 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="artifact-card"]:hove
 }
 
 /* Keep wide markdown tables & code blocks strictly inside the AI speech bubble (prevents .md-table-host negative/centered breakout bleeding outside bubble borders) */
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)):has(.md-table-host, table, pre) {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1):has([data-markdown-root] > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote), > div > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote)):has(.md-table-host, table, pre) {
   width: 100% !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) > div {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1):has([data-markdown-root] > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote), > div > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote)) :is(> div, [data-markdown-root]) {
   min-width: 0 !important;
   max-width: 100% !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1 .md-table-host {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1) .md-table-host {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
@@ -3952,19 +4079,19 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div
   transform: none !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1 .md-table-scroll {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1) .md-table-scroll {
   width: 100% !important;
   max-width: 100% !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1 .agy-md-table {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1) .agy-md-table {
   width: fit-content !important;
   min-width: 100% !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1 .md-table-el :is(th, td) code {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1) .md-table-el :is(th, td) code {
   overflow-wrap: normal !important;
   word-break: normal !important;
 }
@@ -3993,12 +4120,12 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-light"], [data-apple-prese
 }
 
 /* Remove extra outer margins inside the AI bubble top/bottom children */
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) > div > :first-child:not(style),
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) > div > style + * {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1):has([data-markdown-root] > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote), > div > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote)) :is(> div, [data-markdown-root]) > :first-child:not(style),
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1):has([data-markdown-root] > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote), > div > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote)) :is(> div, [data-markdown-root]) > style + * {
   margin-top: 0 !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] div.px-2.py-1:has(> div > :is(p, h1, h2, h3, ul, ol, pre, table, blockquote)) > div > :last-child {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is([data-testid="planner-response-text"], div.px-2.py-1):has([data-markdown-root] > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote), > div > :is(p, h1, h2, h3, h4, ul, ol, pre, table, blockquote)) :is(> div, [data-markdown-root]) > :last-child {
   margin-bottom: 0 !important;
 }
 

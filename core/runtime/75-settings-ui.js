@@ -212,9 +212,10 @@
       function isZhUi() {
         return Boolean(uiState.config.modules.i18n);
       }
+      window.__ag_is_zh_ui = isZhUi;
 
       function getStrings() {
-        if (isZhUi() || document.documentElement.getAttribute('data-apple-hig') === '1') {
+        if (isZhUi()) {
           return {
             navTitle: 'Apple HIG',
             pageTitle: 'Apple HIG',
@@ -223,7 +224,11 @@
             refreshedBadge: '已刷新',
             subtitlePrefix: 'macOS 视觉主题预设与模型 / Token 实时监控（',
             subtitleSuffix: '）。',
-            secCore: '模型与 Token 显示',
+            secCore: '界面语言与用量显示',
+            secCoreHint: '4 项开关',
+            quotaStylesSubTitle: '侧栏额度视觉样式（当前 / 其他模型池）',
+            cacheSessionShort: '会话',
+            cacheStepShort: '单步',
             modTheme: 'Codex 昼夜主题',
             modThemeDesc: '浅色纯白与中性炭灰深色配色，随 IDE 外观自动切换',
             modI18n: '中文界面汉化',
@@ -330,7 +335,11 @@
           refreshedBadge: 'Refreshed',
           subtitlePrefix: 'macOS visual presets & live model/token telemetry (',
           subtitleSuffix: ').',
-          secCore: 'Model & Token Display',
+          secCore: 'Interface & Telemetry',
+          secCoreHint: '4 toggles',
+          quotaStylesSubTitle: 'Sidebar Quota Visual Styles (Active / Other Pools)',
+          cacheSessionShort: 'Session',
+          cacheStepShort: 'Step',
           modTheme: 'Codex Light & Dark Theme',
           modThemeDesc: 'Pure white light and charcoal dark palettes that follow IDE appearance automatically',
           modI18n: 'Chinese UI Localization',
@@ -1741,10 +1750,24 @@
           (isSecCollapsed('secCore', false) ? 'false' : 'true') +
           '"><span class="ag-s-section-title">' +
           escHtml(s.secCore) +
-          '</span><span class="ag-s-section-right"><span class="ag-s-section-hint">3 项开关</span>' +
+          '</span><span class="ag-s-section-right"><span class="ag-s-section-hint">' +
+          escHtml(s.secCoreHint) +
+          '</span>' +
           chevSvg +
           '</span></button>' +
           '<div class="ag-s-card">' +
+          '<div class="ag-s-row"><div class="ag-s-row-main">' +
+          '<div class="ag-s-row-info"><label class="ag-s-row-label" for="ag-s-sw-i18n">' +
+          escHtml(s.modI18n) +
+          '</label><div class="ag-s-row-desc">' +
+          escHtml(s.modI18nDesc) +
+          '</div></div>' +
+          '<input id="ag-s-sw-i18n" type="checkbox" switch role="switch" class="ag-s-switch" data-bind-mod="i18n" aria-label="' +
+          escHtml(s.modI18n) +
+          '" ' +
+          (mods.i18n ? 'checked' : '') +
+          ' />' +
+          '</div></div>' +
           '<div class="ag-s-row"><div class="ag-s-row-main">' +
           '<div class="ag-s-row-info"><label class="ag-s-row-label" for="ag-s-sw-metrics">' +
           escHtml(s.modMetrics) +
@@ -1788,7 +1811,9 @@
           '>' +
           '<button type="button" class="ag-s-subcollapse-btn" data-ag-sub-toggle="quotaStyles" aria-expanded="' +
           (isSecCollapsed('quotaStyles', true) ? 'false' : 'true') +
-          '"><span>侧栏额度视觉样式（当前 / 其他模型池）</span>' +
+          '"><span>' +
+          escHtml(s.quotaStylesSubTitle) +
+          '</span>' +
           chevSvg +
           '</button>' +
           '<div class="ag-s-subcollapse-body">' +
@@ -1832,9 +1857,9 @@
           '"><span class="ag-s-section-title">' +
           escHtml(s.secTelemetry) +
           '</span><span class="ag-s-section-right"><span class="ag-s-section-hint">' +
-          (cfg.telemetryLayout === 'detailed' ? '详细' : '紧凑') +
+          escHtml(cfg.telemetryLayout === 'detailed' ? s.layoutDetailed : s.layoutCompact) +
           ' · ' +
-          (cfg.telemetryCacheMode === 'step' ? '单步' : '会话') +
+          escHtml(cfg.telemetryCacheMode === 'step' ? s.cacheStepShort : s.cacheSessionShort) +
           '</span>' +
           chevSvg +
           '</span></button>' +
@@ -2397,6 +2422,7 @@
           // Preserve nav & pane nodes across hot-reloads only if modal is closed? Remove cleanly so new bundle re-mounts fresh with preserved __ag_settings_tab_open!
           cleanupCodexSettingsDom();
           try { delete window.__ag_on_settings_state; } catch { window.__ag_on_settings_state = null; }
+          try { delete window.__ag_is_zh_ui; } catch { window.__ag_is_zh_ui = null; }
         });
       }
     })();

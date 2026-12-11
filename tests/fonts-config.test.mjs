@@ -263,17 +263,18 @@ test('readSfntFontMeta and scanUserInstalledFonts classify sans and mono fonts c
 
 test('normalizeAppleHigConfig and sanitizeConfigPatch persist valid Apple HIG theme selections', () => {
   const next = sanitizeConfigPatch(
-    { enabled: true, appleHig: { enabled: true, preset: 'apple-light', liquidGlass: true } },
-    { appleHig: { preset: 'apple-midnight', darkPreset: 'apple-midnight', followSystem: false, bogus: 'x' } }
+    { enabled: true, appleHig: { enabled: true, preset: 'apple-light', lightPreset: 'apple-sand', liquidGlass: true } },
+    { appleHig: { preset: 'auto', lightPreset: 'apple-sand', darkPreset: 'apple-midnight', followSystem: true, bogus: 'x' } }
   );
   assert.deepEqual(next.appleHig, {
     enabled: true,
-    preset: 'apple-midnight',
+    preset: 'auto',
+    lightPreset: 'apple-sand',
     darkPreset: 'apple-midnight',
-    followSystem: false,
+    followSystem: true,
     liquidGlass: true
   });
 
-  const invalid = normalizeAppleHigConfig({ preset: 'unknown-theme', darkPreset: 'bad' });
+  const invalid = normalizeAppleHigConfig({ preset: 'unknown-theme', lightPreset: 'apple-dark', darkPreset: 'bad' });
   assert.equal(invalid, null);
 });

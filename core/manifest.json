@@ -9,8 +9,8 @@
       "bytes": 5269
     },
     "daemon/cdp-bridge.mjs": {
-      "sha256": "ab481753c252282e76220a3e39de882a3075f8bbc20a94dcf51ba0fc0d2532d2",
-      "bytes": 54176
+      "sha256": "79278d1f69e33de4c2148424ee20a756b8d97eeece9c4c269d699ec4951441b3",
+      "bytes": 55204
     },
     "daemon/cdp-relaunch.mjs": {
       "sha256": "19609f94ebc741efe96a450173222ceb28501ed5813ef3386cf87c3fee4ef543",
@@ -21,8 +21,8 @@
       "bytes": 2123
     },
     "daemon/paths.mjs": {
-      "sha256": "fa9354edb2cd3f1a54e8a80493b4ce2f13e947bd350b5eb280f4b964cf207c6f",
-      "bytes": 27073
+      "sha256": "a6a82898d980af479add657a96f9fb4a57d869b5f7bd10c7e48b89510fbfd625",
+      "bytes": 27325
     },
     "daemon/prompt-suggest.mjs": {
       "sha256": "fe346ce102abb5d9a1ac76d68e8e7e054380ab2f042c7b3c2255a2c05be52407",
@@ -81,8 +81,8 @@
       "bytes": 2542
     },
     "runtime/20-theme-sync.js": {
-      "sha256": "fd4d48ff82246a690d684a98d9a70f4c1126476d4e7078ed90971ec6a6b98dc5",
-      "bytes": 6481
+      "sha256": "232a0a8c0cd25ac7f80ede2000ef6e29651183be4590e95a6a7989304d6df2a5",
+      "bytes": 6548
     },
     "runtime/30-antigravity-probe.js": {
       "sha256": "424f6a42c645d470edd70e9d8e490bcc40885d359d74631ce340cc9c6193516d",
@@ -109,12 +109,12 @@
       "bytes": 13183
     },
     "runtime/75-settings-ui.js": {
-      "sha256": "a05d29f71f6b3e4f19c571e63f4f9d932522d69a41e6aca0969932e35541e129",
-      "bytes": 102282
+      "sha256": "4429b648049eae1c382063cdf66744a1566fb4ed6842b3b740f58a18d35426af",
+      "bytes": 103401
     },
     "runtime/80-apple-hig.js": {
-      "sha256": "746865e55fbc4379c71d7d9ce0c49d203b68b8247db44b223750f342119a4d09",
-      "bytes": 115768
+      "sha256": "c610229b0ebe5094d04da60c5d0bede844ec541088d813964e6d48fed4a8c10a",
+      "bytes": 127131
     },
     "runtime/90-tail.js": {
       "sha256": "958cf7de0f460f4dc3ab0fdd6e4efd1061682e226ef2bdf2f00ca98fc15401c0",
@@ -153,8 +153,8 @@
       "bytes": 30590
     },
     "styles/50-apple-hig.css": {
-      "sha256": "aec636957b8159336a067b653fc072f9a4e65b2260e972bfddc4fd53cc913044",
-      "bytes": 160155
+      "sha256": "39007e0195273a40b874a68646b06649f62b58a6eee98252ec59b41a9ced7645",
+      "bytes": 170847
     }
   }
 }
