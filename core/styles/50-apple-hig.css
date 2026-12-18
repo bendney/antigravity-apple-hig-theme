@@ -1402,66 +1402,7 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(.agy-dialog:not([class*="round
   box-shadow: inset 0 1px 0 var(--glass-highlight), 0 24px 64px -14px rgba(0, 0, 0, 0.28) !important;
 }
 
-/* Genuine Liquid Glass on Settings Backdrop & Dialogs when liquidGlass=on (zero scroll-container backdrop-filter glitches) */
-html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .settings-modal-backdrop {
-  background-color: rgba(15, 23, 42, 0.14) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.45) !important;
-  backdrop-filter: blur(18px) saturate(1.45) !important;
-}
-
-html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .settings-modal-backdrop {
-  background-color: rgba(4, 6, 12, 0.42) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(1.4) !important;
-  backdrop-filter: blur(20px) saturate(1.4) !important;
-}
-
-html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] .settings-modal-backdrop {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(.agy-dialog:not([class*="rounded-none"]), .settings-modal-container):not([data-has-browser-hole="true"]) {
-  background-color: rgba(255, 255, 255, 0.88) !important;
-  border: 0.5px solid rgba(255, 255, 255, 0.72) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.94),
-    0 0 0 0.5px rgba(29, 29, 31, 0.08),
-    0 28px 72px -14px rgba(15, 23, 42, 0.24) !important;
-}
-
-html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(.agy-dialog:not([class*="rounded-none"]), .settings-modal-container):not([data-has-browser-hole="true"]) {
-  background-color: rgba(22, 23, 31, 0.86) !important;
-  border: 0.5px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 32px 80px -14px rgba(0, 0, 0, 0.68) !important;
-}
-
-html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .settings-modal-container [data-testid="settings-sidebar"] {
-  background: linear-gradient(180deg, rgba(240, 243, 249, 0.78) 0%, rgba(230, 234, 244, 0.72) 100%) !important;
-}
-
-html[data-apple-hig="1"][data-apple-glass="on"][data-apple-preset="apple-sand"] body[data-agy-theme] .settings-modal-container [data-testid="settings-sidebar"] {
-  background: linear-gradient(180deg, rgba(249, 241, 238, 0.80) 0%, rgba(244, 232, 228, 0.74) 100%) !important;
-}
-
-html[data-apple-hig="1"][data-apple-glass="on"][data-apple-preset="apple-graphite"] body[data-agy-theme] .settings-modal-container [data-testid="settings-sidebar"] {
-  background: linear-gradient(180deg, rgba(242, 240, 250, 0.80) 0%, rgba(233, 230, 246, 0.74) 100%) !important;
-}
-
-html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .settings-modal-container [data-testid="settings-sidebar"] {
-  background: linear-gradient(180deg, rgba(26, 27, 36, 0.76) 0%, rgba(16, 17, 24, 0.72) 100%) !important;
-}
-
-html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .settings-modal-container :is(#ag-settings-pane .ag-s-card, .agy-card) {
-  background: rgba(255, 255, 255, 0.78) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 1px 3px rgba(15, 23, 42, 0.035) !important;
-}
-
-html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .settings-modal-container :is(#ag-settings-pane .ag-s-card, .agy-card) {
-  background: rgba(34, 35, 46, 0.72) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.24) !important;
-}
+/* Legacy Settings Backdrop/Dialog rules superseded by Section 17 macOS 27 Liquid Glass */
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] {
   background: linear-gradient(180deg, #F0F2F7 0%, #E7EAF1 100%) !important;
@@ -2054,6 +1995,7 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-main-content-body] *
 ):not(.monaco-editor):not(.monaco-editor *):not(.xterm):not(.xterm *) {
   scrollbar-width: none !important;
+  scrollbar-gutter: auto !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] :is(
@@ -2117,7 +2059,6 @@ html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] :is(
   .compact-tooltip,
   .agy-takeover-card,
   .agy-scroll-bottom,
-  div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]),
   div:has(> [data-testid="open-editor-single"]),
   [data-side-panel-strip="true"]:has(.agy-aux-tab),
   div:has(> [data-testid="toggle-aux-sidebar"])
@@ -2542,19 +2483,39 @@ html[data-apple-hig="1"] svg[data-apple-sf-icon="1"] {
   display: inline-block !important;
 }
 
-/* Preset-adaptive Liquid Glass Duotone folder tokens (harmonized with all 5 palettes) */
+/* Preset-adaptive macOS 27 Liquid Glass Duotone icon & folder tokens (all 5 presets + glass on/off) */
 html[data-apple-hig="1"] {
-  --apple-folder-tab: color-mix(in srgb, var(--primary, #0D9488) 34%, var(--sidebar, #F4F7F9));
-  --apple-folder-body: color-mix(in srgb, var(--primary, #0D9488) 17%, #FFFFFF);
-  --apple-folder-stroke: color-mix(in srgb, var(--primary, #0D9488) 54%, transparent);
-  --apple-folder-specular: rgba(255, 255, 255, 0.85);
+  --apple-ico-bg: color-mix(in srgb, currentColor 13%, rgba(255, 255, 255, 0.56));
+  --apple-ico-border: color-mix(in srgb, currentColor 25%, rgba(255, 255, 255, 0.42));
+  --apple-ico-spec: rgba(255, 255, 255, 0.86);
+  --apple-ico-spec-core: rgba(255, 255, 255, 0.94);
+  --apple-folder-tab: color-mix(in srgb, var(--primary, #0D9488) 32%, var(--sidebar, #F4F7F9));
+  --apple-folder-body: color-mix(in srgb, var(--primary, #0D9488) 15%, #FFFFFF);
+  --apple-folder-stroke: color-mix(in srgb, var(--primary, #0D9488) 50%, transparent);
+  --apple-folder-specular: rgba(255, 255, 255, 0.88);
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) {
-  --apple-folder-tab: color-mix(in srgb, var(--primary, #38BDF8) 38%, #151720);
-  --apple-folder-body: color-mix(in srgb, var(--primary, #38BDF8) 21%, #1B1E28);
-  --apple-folder-stroke: color-mix(in srgb, var(--primary, #38BDF8) 58%, transparent);
-  --apple-folder-specular: rgba(255, 255, 255, 0.34);
+  --apple-ico-bg: color-mix(in srgb, currentColor 19%, rgba(255, 255, 255, 0.04));
+  --apple-ico-border: color-mix(in srgb, currentColor 34%, rgba(255, 255, 255, 0.10));
+  --apple-ico-spec: rgba(255, 255, 255, 0.32);
+  --apple-ico-spec-core: rgba(255, 255, 255, 0.86);
+  --apple-folder-tab: color-mix(in srgb, var(--primary, #38BDF8) 36%, #151720);
+  --apple-folder-body: color-mix(in srgb, var(--primary, #38BDF8) 20%, #1B1E28);
+  --apple-folder-stroke: color-mix(in srgb, var(--primary, #38BDF8) 54%, transparent);
+  --apple-folder-specular: rgba(255, 255, 255, 0.32);
+}
+
+html[data-apple-hig="1"][data-apple-glass="off"] {
+  --apple-ico-bg: color-mix(in srgb, currentColor 14%, var(--card, #FFFFFF));
+  --apple-ico-border: color-mix(in srgb, currentColor 24%, transparent);
+  --apple-ico-spec: rgba(255, 255, 255, 0.48);
+}
+
+html[data-apple-hig="1"][data-apple-glass="off"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) {
+  --apple-ico-bg: color-mix(in srgb, currentColor 18%, var(--card, #1A1B24));
+  --apple-ico-border: color-mix(in srgb, currentColor 30%, transparent);
+  --apple-ico-spec: rgba(255, 255, 255, 0.16);
 }
 
 /* Inset shell window curvature & subtle top ambient depth */
@@ -2613,9 +2574,8 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="right-cluster-fade"]
   display: none !important;
 }
 
-/* Top-Left, Middle-Right & Top-Right Unified 28px Safari Liquid Glass Capsules */
+/* Middle-Right & Top-Right Unified 28px Safari Liquid Glass Capsules */
 html[data-apple-hig="1"] body[data-agy-theme] :is(
-  div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]),
   div:has(> [data-testid="open-editor-single"]),
   [data-side-panel-strip="true"]:has(.agy-aux-tab),
   div:has(> [data-testid="toggle-aux-sidebar"])
@@ -2636,7 +2596,6 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(
-  div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]),
   div:has(> [data-testid="open-editor-single"]),
   [data-side-panel-strip="true"]:has(.agy-aux-tab),
   div:has(> [data-testid="toggle-aux-sidebar"])
@@ -2650,7 +2609,6 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
 }
 
 html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
-  div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]),
   div:has(> [data-testid="open-editor-single"]),
   [data-side-panel-strip="true"]:has(.agy-aux-tab),
   div:has(> [data-testid="toggle-aux-sidebar"])
@@ -2774,25 +2732,81 @@ html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-se
   display: none !important;
 }
 
-/* Subtle Apple hairline grouping divider between [ sidebar | search ] */
-html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-search-button"]) > [data-testid="sidebar-toggle"] {
-  position: relative;
-  margin-right: 4px !important;
+/* Gemini-style frameless Top-Left Controls: [ search  sidebar-toggle ] aligned to sidebar right edge */
+html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  gap: 6px !important;
+  display: flex !important;
+  align-items: center !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-search-button"]) > [data-testid="sidebar-toggle"]::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: 5px;
-  bottom: 5px;
-  width: 0.5px;
-  background-color: rgba(29, 29, 31, 0.14);
-  pointer-events: none;
+html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]) > :is([data-testid="sidebar-search-button"], [data-testid="sidebar-toggle"]) {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  margin: 0 !important;
+  border-radius: 9999px !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] div:has(> [data-testid="sidebar-search-button"]) > [data-testid="sidebar-toggle"]::after {
-  background-color: rgba(255, 255, 255, 0.16);
+html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]) > :is([data-testid="sidebar-search-button"], [data-testid="sidebar-toggle"]):not(:disabled):hover {
+  background-color: rgba(29, 29, 31, 0.075) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]) > :is([data-testid="sidebar-search-button"], [data-testid="sidebar-toggle"]):not(:disabled):hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]) > [data-testid="sidebar-search-button"] {
+  order: 1 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]) > [data-testid="sidebar-toggle"] {
+  order: 2 !important;
+}
+
+/* Compact Gemini-proportioned default sidebar width (216px vs native 256px; preserves smooth 0px collapse & drag-wider) */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-split"] > div:first-child:has([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"])[style*="min(256px"]:not([style*="width: 0px"]):not([style*="visibility: hidden"]) {
+  width: 216px !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-split"] > div:first-child:has([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]) > div[style*="max(256px, 256px)"] {
+  width: 216px !important;
+  min-width: 0 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-inset-shell[data-apple-sidebar-open="1"] div.absolute.left-0.top-0:has([data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]) {
+  width: var(--apple-sidebar-w, 216px) !important;
+  padding-right: 12px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-inset-shell[data-apple-sidebar-open="1"] div.absolute.left-0.top-0:has([data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]) > div:has([data-testid="sidebar-toggle"]) {
+  width: 100% !important;
+  justify-content: space-between !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-inset-shell[data-apple-sidebar-open="0"] div.absolute.left-0.top-0:has([data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]) {
+  width: auto !important;
+  padding-right: 0 !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] .agy-inset-shell[data-apple-sidebar-open="0"] div.absolute.left-0.top-0:has([data-testid="sidebar-toggle"]):has([data-testid="sidebar-search-button"]) > div:has([data-testid="sidebar-toggle"]) {
+  width: auto !important;
+  justify-content: flex-start !important;
 }
 
 /* Breadcrumb segments & Open IDE button inside Glass Capsules */
@@ -2816,86 +2830,70 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
   background-color: rgba(255, 255, 255, 0.12) !important;
 }
 
-/* Sidebar Navigation Block: Flat resting rows + Capsule hover pill across all 3 items */
+/* Sidebar Navigation Block: Unified macOS 27 10px rounded hover rows across ALL nav items (New Chat, Automations, Extensions, Apps) */
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] {
-  gap: 3px !important;
+  gap: 2px !important;
   margin-top: 4px !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button) {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button),
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] [data-testid="plugins-button"],
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] [data-testid="plugin-sidebar-item"] {
   height: 32px !important;
-  border-radius: 9999px !important;
-  padding: 0 11px !important;
+  border-radius: 10px !important;
+  padding: 0 10px !important;
   gap: 9px !important;
   color: var(--secondary-foreground) !important;
   background: transparent !important;
   background-image: none !important;
-  border: 0.5px solid transparent !important;
+  border: none !important;
   box-shadow: none !important;
-  transition:
-    background-color 140ms ease,
-    color 140ms ease,
-    border-color 140ms ease,
-    box-shadow 140ms ease,
-    transform 130ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover {
-  color: #1D1D1F !important;
-  background: linear-gradient(180deg, #FFFFFF 0%, #EEFBF6 100%) !important;
-  border-color: rgba(13, 148, 136, 0.26) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 2px 8px -3px rgba(13, 148, 136, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.03) !important;
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > div.group,
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] [data-testid="plugin-nav-items"] > div.group {
+  border-radius: 10px !important;
+  transition: background-color 140ms ease !important;
 }
 
-html[data-apple-hig="1"][data-apple-preset="apple-sand"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover {
-  color: #231F20 !important;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFF0EA 100%) !important;
-  border-color: rgba(225, 107, 90, 0.26) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 2px 8px -3px rgba(225, 107, 90, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.03) !important;
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover,
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > div.group:hover,
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] [data-testid="plugin-nav-items"] > div.group:hover,
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] [data-testid="plugin-sidebar-item"]:not(:disabled):hover {
+  color: var(--foreground) !important;
+  background: rgba(29, 29, 31, 0.058) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
-html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover {
-  color: #1E1D24 !important;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F1EEFF 100%) !important;
-  border-color: rgba(109, 93, 251, 0.24) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 2px 8px -3px rgba(109, 93, 251, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.03) !important;
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > div.group:hover [data-testid="plugins-button"],
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] [data-testid="plugin-nav-items"] > div.group:hover [data-testid="plugin-sidebar-item"] {
+  background: transparent !important;
+  color: var(--foreground) !important;
 }
 
-html[data-apple-hig="1"][data-apple-preset="apple-dark"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover {
-  color: #F4F4F8 !important;
-  background: linear-gradient(180deg, rgba(52, 211, 153, 0.22) 0%, rgba(52, 211, 153, 0.11) 100%) !important;
-  border-color: rgba(52, 211, 153, 0.34) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 4px 14px -4px rgba(0, 0, 0, 0.44) !important;
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover,
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="sidebar-navigation-items"] > div.group:hover,
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="sidebar-navigation-items"] [data-testid="plugin-nav-items"] > div.group:hover,
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="sidebar-navigation-items"] [data-testid="plugin-sidebar-item"]:not(:disabled):hover {
+  color: var(--foreground) !important;
+  background: rgba(255, 255, 255, 0.085) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
-html[data-apple-hig="1"][data-apple-preset="apple-midnight"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] > :is(a, button):not(:disabled):hover {
-  color: #F4F5F8 !important;
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.11) 100%) !important;
-  border-color: rgba(56, 189, 248, 0.34) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 4px 14px -4px rgba(0, 0, 0, 0.46) !important;
-}
-
-/* Sidebar Footer Row: Standalone Circular Account Avatar (Left) + Settings (Right) */
+/* Sidebar Footer Row: Refined Low-Profile Circular Avatar (Left) + Frameless Circular Settings Button (Right) */
 html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: wrap !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 6px !important;
+  row-gap: 8px !important;
+  column-gap: 6px !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > #ag-quota {
@@ -2905,33 +2903,33 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > #ag
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-button"] {
-  height: 31px !important;
+  height: 28px !important;
   border-radius: 9999px !important;
-  padding: 0 11px !important;
-  gap: 9px !important;
+  padding: 0 10px !important;
+  gap: 8px !important;
   color: var(--secondary-foreground) !important;
-  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 130ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: background-color 140ms ease, color 140ms ease, transform 130ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [data-testid="settings-button"] {
   order: 3 !important;
   flex: 0 0 auto !important;
-  width: 31px !important;
-  height: 31px !important;
-  min-width: 31px !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  margin-right: 4px !important;
   padding: 0 !important;
   gap: 0 !important;
   justify-content: center !important;
   align-items: center !important;
   border-radius: 9999px !important;
-  border: 0.5px solid var(--card-border) !important;
-  background-color: rgba(255, 255, 255, 0.54) !important;
-  box-shadow: inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.72)), 0 1px 3px rgba(0, 0, 0, 0.06) !important;
-}
-
-html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-apple-footer-wrap="1"] > [data-testid="settings-button"] {
-  background-color: rgba(255, 255, 255, 0.07) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.24) !important;
+  border: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [data-testid="settings-button"] > span:not(:has(svg)) {
@@ -2939,11 +2937,11 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [da
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [data-testid="settings-button"] svg[data-apple-sf-icon="1"] {
-  width: 26px !important;
-  height: 26px !important;
+  width: 16px !important;
+  height: 16px !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [data-testid="settings-button"] svg[data-apple-sf-icon="1"] rect {
+html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [data-testid="settings-button"] svg[data-apple-sf-icon="1"] :is(rect, [data-apple-glass-plate="1"]) {
   display: none !important;
 }
 
@@ -2954,26 +2952,27 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [da
 html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-btn {
   order: 2 !important;
   flex: 0 0 auto !important;
-  width: 31px !important;
-  height: 31px !important;
-  padding: 1.5px !important;
+  width: 26px !important;
+  height: 26px !important;
+  margin-left: 4px !important;
+  padding: 0 !important;
   border-radius: 9999px !important;
   overflow: hidden !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  border: 0.5px solid var(--card-border) !important;
-  background: color-mix(in srgb, var(--primary) 14%, transparent) !important;
+  border: 0.5px solid var(--border) !important;
+  background: color-mix(in srgb, var(--primary) 12%, transparent) !important;
   color: var(--primary) !important;
-  box-shadow: inset 0 1px 0 var(--glass-highlight, rgba(255, 255, 255, 0.45)), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
   transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, border-color 150ms ease !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-btn:hover {
-  transform: scale(1.06);
-  border-color: color-mix(in srgb, var(--primary) 42%, var(--card-border)) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent), 0 2px 6px rgba(0, 0, 0, 0.14) !important;
+  transform: scale(1.05);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border)) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent) !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-btn:active {
@@ -2989,67 +2988,64 @@ html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-img {
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] .apple-main-acc-initial {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-button"]:not(:disabled):hover {
-  background-color: rgba(255, 255, 255, 0.78) !important;
+html[data-apple-hig="1"] body[data-agy-theme] [data-apple-footer-wrap="1"] > [data-testid="settings-button"]:not(:disabled):hover {
+  background-color: rgba(29, 29, 31, 0.075) !important;
   color: var(--foreground) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  box-shadow: none !important;
 }
 
-html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="settings-button"]:not(:disabled):hover {
-  background-color: rgba(255, 255, 255, 0.11) !important;
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-apple-footer-wrap="1"] > [data-testid="settings-button"]:not(:disabled):hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
   color: var(--foreground) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 1px 4px rgba(0, 0, 0, 0.28) !important;
+  box-shadow: none !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="sidebar-navigation-items"] > :is(a, button):not([data-testid="new-conversation-button"]),
-  [data-testid="settings-button"]
+  [data-testid="sidebar-navigation-items"] [data-testid="plugins-button"],
+  [data-testid="sidebar-navigation-items"] [data-testid="plugin-sidebar-item"]
 ):is([aria-current="page"], [data-selected="true"]) {
-  background-color: rgba(0, 113, 227, 0.12) !important;
-  color: var(--primary) !important;
-  box-shadow: inset 0 0 0 0.5px rgba(0, 113, 227, 0.20) !important;
+  background-color: var(--sidebar-secondary) !important;
+  color: var(--foreground) !important;
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--primary) 22%, transparent) !important;
 }
 
-/* Apple macOS System Semantic Icon Tints in Sidebar & Titlebar */
+/* macOS 27 Liquid Glass Duotone Semantic Icon Tints (Sidebar, Overview & Settings) */
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="new-conversation-button"] svg[data-apple-sf-icon="1"] {
-  color: #0071E3 !important;
-}
-
-html[data-apple-hig="1"][data-apple-preset="apple-graphite"] body[data-agy-theme] [data-testid="new-conversation-button"] svg[data-apple-sf-icon="1"] {
-  color: #545B66 !important;
+  color: var(--link, var(--primary)) !important;
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="new-conversation-button"] svg[data-apple-sf-icon="1"] {
-  color: #409CFF !important;
+  color: var(--primary) !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="automations-button"] svg[data-apple-sf-icon="1"] {
-  color: #D97000 !important;
+  color: #C2701A !important;
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="automations-button"] svg[data-apple-sf-icon="1"] {
-  color: #FF9F0A !important;
+  color: #FBBF24 !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-navigation-items"] a[href="/customizations"] svg[data-apple-sf-icon="1"] {
-  color: #5856D6 !important;
+  color: #6D5BD0 !important;
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="sidebar-navigation-items"] a[href="/customizations"] svg[data-apple-sf-icon="1"] {
-  color: #BF5AF2 !important;
+  color: #C4B5FD !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-button"] svg[data-apple-sf-icon="1"] {
-  color: #555962 !important;
+  color: var(--secondary-foreground) !important;
 }
 
-html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="settings-button"] svg[data-apple-sf-icon="1"] {
-  color: #AEAEB2 !important;
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-button"]:not(:disabled):hover svg[data-apple-sf-icon="1"] {
+  color: var(--foreground) !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-add-project-button"]:not(:disabled):hover svg[data-apple-sf-icon="1"] {
@@ -3066,35 +3062,50 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="overview-panel-row-review"] svg[data-apple-sf-icon="1"] {
-  color: #0066CC !important;
+  color: #2563EB !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="overview-panel-row-files"] svg[data-apple-sf-icon="1"] {
-  color: #0284C7 !important;
+  color: var(--link, #0284C7) !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="overview-panel-row-terminal"] svg[data-apple-sf-icon="1"] {
-  color: #0F766E !important;
+  color: #0D9488 !important;
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] [data-testid="overview-panel-row-plugins"] svg[data-apple-sf-icon="1"] {
-  color: #8944AB !important;
+  color: #7C5CE6 !important;
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="overview-panel-row-review"] svg[data-apple-sf-icon="1"] {
-  color: #409CFF !important;
+  color: #60A5FA !important;
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="overview-panel-row-files"] svg[data-apple-sf-icon="1"] {
-  color: #5AC8FA !important;
+  color: var(--primary, #5AC8FA) !important;
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="overview-panel-row-terminal"] svg[data-apple-sf-icon="1"] {
-  color: #64D2FF !important;
+  color: #2DD4BF !important;
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="overview-panel-row-plugins"] svg[data-apple-sf-icon="1"] {
-  color: #BF5AF2 !important;
+  color: #C4B5FD !important;
+}
+
+/* Settings Sidebar: Unified Preset-Harmonized Liquid Glass Badges (eliminates chaotic rainbow + grey mismatch) */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="settings-sidebar"] :is(
+  [data-testid^="settings-nav-item-"],
+  #ag-settings-nav-btn
+) svg[data-apple-sf-icon="1"] {
+  color: var(--link, var(--primary)) !important;
+}
+
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="settings-sidebar"] :is(
+  [data-testid^="settings-nav-item-"],
+  #ag-settings-nav-btn
+) svg[data-apple-sf-icon="1"] {
+  color: var(--primary) !important;
 }
 
 /* ==========================================================================
@@ -4132,4 +4143,452 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="agent-response"] :is
 /* Hide empty <details></details> stubs emitted by markdown/tool transitions (prevents blank "詳細資料" toggles) */
 html[data-apple-hig="1"] body[data-agy-theme] [data-markdown-root] details:empty {
   display: none !important;
+}
+
+/* ==========================================================================
+   17. macOS 27 Liquid Glass Optical Engine, Specular Fresnel Rims & Floating Chrome
+   ========================================================================== */
+
+/* --- 17.1 Adaptive Optical Tokens (Light & Dark × Clear / Standard / Tinted) --- */
+html[data-apple-hig="1"][data-apple-glass="on"] {
+  --lg-blur-pill: 11px;
+  --lg-blur-card: 13px;
+  --lg-blur-menu: 18px;
+  --lg-blur-backdrop: 22px;
+  --lg-sat: 2.15;
+  --lg-bright: 1.07;
+  --lg-contrast: 1.04;
+  --lg-filter-pill: url(#ag-lg-lens-pill);
+  --lg-filter-card: url(#ag-lg-lens-card);
+
+  /* Light Mode macOS 27 Crystal Glass (neutral optical glass — preserves preset palette) */
+  --lg-pill-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.34) 52%, rgba(255, 255, 255, 0.52) 100%);
+  --lg-card-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.32) 54%, rgba(255, 255, 255, 0.46) 100%);
+  --lg-menu-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.78) 0%, rgba(252, 253, 255, 0.62) 56%, rgba(255, 255, 255, 0.72) 100%);
+  --lg-modal-bg: var(--background);
+  --lg-rim-top: rgba(255, 255, 255, 0.98);
+  --lg-rim-side: rgba(255, 255, 255, 0.62);
+  --lg-rim-bottom: rgba(255, 255, 255, 0.56);
+  --lg-rim-inner: rgba(255, 255, 255, 0.44);
+  --lg-outer-edge: rgba(15, 23, 42, 0.115);
+  --lg-sheen-color: rgba(255, 255, 255, 0.72);
+  --lg-glint-color: rgba(255, 255, 255, 0.68);
+  --lg-shadow-pill: 0 6px 18px -6px rgba(15, 23, 42, 0.14), 0 1.5px 4px -1px rgba(15, 23, 42, 0.07);
+  --lg-shadow-float: 0 20px 50px -14px rgba(15, 23, 42, 0.20), 0 6px 18px -6px rgba(15, 23, 42, 0.09);
+}
+
+/* Dark Mode macOS 27 Smoked Crystal Glass (neutral dark glass — no color cast over preset) */
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) {
+  --lg-bright: 1.16;
+  --lg-contrast: 1.05;
+  --lg-sat: 2.15;
+  --lg-pill-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.14) 0%, rgba(28, 30, 38, 0.42) 50%, rgba(255, 255, 255, 0.07) 100%);
+  --lg-card-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.115) 0%, rgba(20, 22, 30, 0.44) 48%, rgba(255, 255, 255, 0.06) 100%);
+  --lg-menu-bg: linear-gradient(168deg, rgba(42, 44, 56, 0.68) 0%, rgba(22, 23, 31, 0.62) 52%, rgba(32, 34, 44, 0.66) 100%);
+  --lg-modal-bg: var(--background);
+  --lg-rim-top: rgba(255, 255, 255, 0.26);
+  --lg-rim-side: rgba(255, 255, 255, 0.14);
+  --lg-rim-bottom: rgba(255, 255, 255, 0.10);
+  --lg-rim-inner: rgba(255, 255, 255, 0.10);
+  --lg-outer-edge: rgba(0, 0, 0, 0.68);
+  --lg-sheen-color: rgba(255, 255, 255, 0.18);
+  --lg-glint-color: rgba(255, 255, 255, 0.24);
+  --lg-shadow-pill: 0 6px 18px -5px rgba(0, 0, 0, 0.54), 0 1.5px 4px rgba(0, 0, 0, 0.34);
+  --lg-shadow-float: 0 24px 58px -12px rgba(0, 0, 0, 0.74), 0 6px 18px -4px rgba(0, 0, 0, 0.46);
+}
+
+/* macOS 27 Glass Finish: CLEAR (Ultra-transparent optical lens refraction) */
+html[data-apple-hig="1"][data-apple-glass="on"][data-apple-glass-style="clear"] {
+  --lg-blur-pill: 7px;
+  --lg-blur-card: 8px;
+  --lg-blur-menu: 13px;
+  --lg-blur-backdrop: 16px;
+  --lg-sat: 2.3;
+  --lg-bright: 1.08;
+  --lg-filter-pill: url(#ag-lg-lens-pill-clear);
+  --lg-filter-card: url(#ag-lg-lens-card-clear);
+  --lg-pill-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.14) 52%, rgba(255, 255, 255, 0.30) 100%);
+  --lg-card-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.14) 54%, rgba(255, 255, 255, 0.28) 100%);
+  --lg-menu-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.64) 0%, rgba(252, 253, 255, 0.44) 56%, rgba(255, 255, 255, 0.56) 100%);
+  --lg-modal-bg: var(--background);
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"][data-apple-glass-style="clear"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) {
+  --lg-bright: 1.22;
+  --lg-pill-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(22, 24, 32, 0.24) 50%, rgba(255, 255, 255, 0.07) 100%);
+  --lg-card-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.105) 0%, rgba(18, 20, 28, 0.26) 46%, rgba(255, 255, 255, 0.055) 100%);
+  --lg-menu-bg: linear-gradient(168deg, rgba(38, 40, 52, 0.54) 0%, rgba(18, 20, 28, 0.46) 52%, rgba(28, 30, 42, 0.50) 100%);
+  --lg-modal-bg: var(--background);
+}
+
+/* macOS 27 Glass Finish: TINTED (Higher contrast frosted vibrancy for dense legibility) */
+html[data-apple-hig="1"][data-apple-glass="on"][data-apple-glass-style="tinted"] {
+  --lg-blur-pill: 18px;
+  --lg-blur-card: 22px;
+  --lg-blur-menu: 26px;
+  --lg-blur-backdrop: 26px;
+  --lg-sat: 1.85;
+  --lg-bright: 1.03;
+  --lg-filter-pill: contrast(1);
+  --lg-filter-card: contrast(1);
+  --lg-pill-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 254, 0.74) 54%, rgba(255, 255, 255, 0.82) 100%);
+  --lg-card-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.86) 0%, rgba(250, 252, 255, 0.76) 54%, rgba(255, 255, 255, 0.82) 100%);
+  --lg-menu-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.90) 0%, rgba(249, 251, 255, 0.84) 56%, rgba(255, 255, 255, 0.88) 100%);
+  --lg-modal-bg: var(--background);
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"][data-apple-glass-style="tinted"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) {
+  --lg-bright: 1.08;
+  --lg-pill-bg: linear-gradient(165deg, rgba(46, 48, 58, 0.80) 0%, rgba(28, 30, 38, 0.74) 54%, rgba(38, 40, 50, 0.78) 100%);
+  --lg-card-bg: linear-gradient(168deg, rgba(36, 38, 48, 0.82) 0%, rgba(22, 24, 32, 0.78) 54%, rgba(30, 32, 42, 0.80) 100%);
+  --lg-menu-bg: linear-gradient(168deg, rgba(40, 42, 54, 0.88) 0%, rgba(24, 26, 34, 0.84) 56%, rgba(34, 36, 46, 0.86) 100%);
+  --lg-modal-bg: var(--background);
+}
+
+/* --- 17.2 Ambient Preset Glow Behind Flush Sidebar & Titlebar Capsules (Zero Nested Frame) --- */
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="sidebar-split"] {
+  background:
+    radial-gradient(ellipse 520px 360px at 8% 4%, color-mix(in srgb, var(--primary) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 420px 340px at 14% 94%, color-mix(in srgb, var(--primary) 11%, transparent), transparent 72%),
+    var(--shell-canvas) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="sidebar-split"] {
+  background:
+    radial-gradient(ellipse 480px 340px at 6% 4%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 68%),
+    radial-gradient(ellipse 420px 340px at 12% 95%, color-mix(in srgb, var(--code-foreground, var(--primary)) 16%, transparent), transparent 70%),
+    var(--shell-canvas) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="conversation-list-sidebar"] .bg-sidebar {
+  background-color: transparent !important;
+}
+
+/* --- 17.3 Floating Liquid Glass Composer Dock (Preserves Exact Theme Layout; Content Refracts Behind Glass) --- */
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="conversation-view"]:has([data-testid="autoscroll-viewport"]):has(.surface-composer) {
+  overflow: hidden !important;
+}
+
+/* Keep composer wrapper in flex flow (position: relative + negative margin-top) so it natively
+   inherits [data-testid="conversation-view"]'s animated padding-right when toggling the overview panel */
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="conversation-view"]:has([data-testid="autoscroll-viewport"]) > div:has(.surface-composer) {
+  position: relative !important;
+  margin-top: calc(-1 * var(--apple-composer-h, 118px)) !important;
+  z-index: 25 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Symmetric left/right gutters when left turn-navigator reserve is active (e.g. Fill / Wide layouts) */
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="conversation-view"][style*="--conversation-nav-reserve:"]:not([style*="--conversation-nav-reserve: 0"]) {
+  --conversation-nav-reserve: 1.75rem !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="conversation-view"][style*="--conversation-nav-reserve:"]:not([style*="--conversation-nav-reserve: 0"])[style*="padding-right: 0px"] [data-testid="autoscroll-viewport"],
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="conversation-view"][style*="--conversation-nav-reserve:"]:not([style*="--conversation-nav-reserve: 0"])[style*="padding-right: 0px"] > div:has(.surface-composer) {
+  padding-right: calc(var(--conversation-nav-reserve, 0px) + 1rem) !important;
+}
+
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="conversation-view"] > div:has(.surface-composer) {
+  transition: padding-left 500ms var(--ease-expo-out), padding-right 500ms var(--ease-expo-out) !important;
+}
+
+/* Remove opaque bottom scroll-fade scrim so live conversation content shines & refracts behind the glass composer */
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="conversation-view"]:has([data-testid="autoscroll-viewport"]) > div:has([data-testid="autoscroll-viewport"]) > div.absolute.bottom-0.pointer-events-none {
+  opacity: 0 !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="conversation-view"]:has([data-testid="autoscroll-viewport"]) > div:has(.surface-composer) > * {
+  pointer-events: auto !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="conversation-view"]:has(.surface-composer) [data-testid="autoscroll-viewport"] {
+  padding-bottom: calc(var(--apple-composer-h, 106px) + 28px) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testid="conversation-view"]:has(.surface-composer) button:is([aria-label="Scroll to Bottom"], [data-ag-orig-aria-label="Scroll to Bottom"], [aria-label="滚动到底部"]) {
+  bottom: calc(var(--apple-composer-h, 106px) + 12px) !important;
+}
+
+/* Composer outer frame MUST stay transparent (defeats opaque Section 12 gradient!) so backdrop-filter sees live conversation pixels */
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .surface-composer {
+  border-radius: 22px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: var(--lg-shadow-float) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .surface-composer > .surface-composer-card {
+  position: relative !important;
+  border-radius: 21px !important;
+  background: var(--lg-card-bg) !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-card)) var(--lg-filter-card) saturate(var(--lg-sat)) brightness(var(--lg-bright)) contrast(var(--lg-contrast)) !important;
+  backdrop-filter: blur(var(--lg-blur-card)) var(--lg-filter-card) saturate(var(--lg-sat)) brightness(var(--lg-bright)) contrast(var(--lg-contrast)) !important;
+  box-shadow:
+    inset 0 1.25px 0.75px var(--lg-rim-top),
+    inset 1px 0 0.75px var(--lg-rim-side),
+    inset 0 -1px 1px var(--lg-rim-bottom),
+    inset 0 0 0 0.75px var(--lg-rim-inner),
+    0 0 0 0.5px var(--lg-outer-edge) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .surface-composer > .surface-composer-card[data-lg-lit="1"] {
+  background:
+    radial-gradient(240px circle at var(--lg-x, 50%) var(--lg-y, 0%), var(--lg-glint-color), transparent 72%),
+    var(--lg-card-bg) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .surface-composer:focus-within {
+  box-shadow:
+    0 0 0 1.5px var(--focus-ring-color),
+    var(--lg-shadow-float) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .surface-composer:focus-within > .surface-composer-card {
+  box-shadow:
+    inset 0 1.25px 0.75px var(--lg-rim-top),
+    inset 1px 0 0.75px var(--lg-rim-side),
+    inset 0 -1px 1px var(--lg-rim-bottom),
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 54%, var(--lg-rim-inner)),
+    0 0 0 0.5px color-mix(in srgb, var(--primary) 30%, var(--lg-outer-edge)) !important;
+}
+
+/* --- 17.4 Crystal macOS 27 Titlebar Capsules, Floating Orbs & Footer Glass Discs --- */
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
+  div:has(> [data-testid="open-editor-single"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab),
+  div:has(> [data-testid="toggle-aux-sidebar"])
+) {
+  background: var(--lg-pill-bg) !important;
+  border: 0.5px solid var(--lg-rim-inner) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-pill)) var(--lg-filter-pill) saturate(var(--lg-sat)) brightness(var(--lg-bright)) contrast(var(--lg-contrast)) !important;
+  backdrop-filter: blur(var(--lg-blur-pill)) var(--lg-filter-pill) saturate(var(--lg-sat)) brightness(var(--lg-bright)) contrast(var(--lg-contrast)) !important;
+  box-shadow:
+    inset 0 1.25px 0.5px var(--lg-rim-top),
+    inset 0.75px 0 0.5px var(--lg-rim-side),
+    inset 0 -0.75px 0.75px var(--lg-rim-bottom),
+    0 0 0 0.5px var(--lg-outer-edge),
+    var(--lg-shadow-pill) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
+  div:has(> [data-testid="open-editor-single"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab),
+  div:has(> [data-testid="toggle-aux-sidebar"])
+)[data-lg-lit="1"] {
+  background:
+    radial-gradient(72px circle at var(--lg-x, 50%) var(--lg-y, 50%), var(--lg-glint-color), transparent 72%),
+    var(--lg-pill-bg) !important;
+}
+
+/* Floating Scroll-to-Top / Scroll-to-Bottom & Context Pill — true liquid glass lenses over live text */
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
+  .agy-scroll-bottom,
+  button:is([aria-label="Scroll to Top"], [data-ag-orig-aria-label="Scroll to Top"], [aria-label="滚动到顶部"]),
+  button:is([aria-label="Scroll to Bottom"], [data-ag-orig-aria-label="Scroll to Bottom"], [aria-label="滚动到底部"]),
+  .apple-ctx-pill,
+  [data-testid="media-modal-zoom-controls"],
+  [data-testid="media-modal-header"] button
+) {
+  background: var(--lg-pill-bg) !important;
+  background-color: transparent !important;
+  border: 0.5px solid var(--lg-rim-inner) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-pill)) var(--lg-filter-pill) saturate(var(--lg-sat)) brightness(var(--lg-bright)) contrast(var(--lg-contrast)) !important;
+  backdrop-filter: blur(var(--lg-blur-pill)) var(--lg-filter-pill) saturate(var(--lg-sat)) brightness(var(--lg-bright)) contrast(var(--lg-contrast)) !important;
+  box-shadow:
+    inset 0 1.25px 0.5px var(--lg-rim-top),
+    inset 0.75px 0 0.5px var(--lg-rim-side),
+    inset 0 -0.75px 0.75px var(--lg-rim-bottom),
+    0 0 0 0.5px var(--lg-outer-edge),
+    var(--lg-shadow-pill) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
+  .agy-scroll-bottom,
+  .apple-ctx-pill,
+  [data-testid="media-modal-zoom-controls"]
+)[data-lg-lit="1"] {
+  background:
+    radial-gradient(64px circle at var(--lg-x, 50%) var(--lg-y, 50%), var(--lg-glint-color), transparent 72%),
+    var(--lg-pill-bg) !important;
+}
+
+/* --- 17.5 Popovers, Menus, Spotlight Fastpick, Telemetry Card & Takeover Cards --- */
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
+  .surface-glass,
+  .agy-fastpick.surface-glass,
+  .quick-input-widget.surface-glass,
+  [data-testid="fastpick"].agy-fastpick,
+  .quick-input-widget,
+  .agy-overlay,
+  .agy-takeover-card,
+  [data-testid="context-menu-popup"],
+  [data-testid="context-menu-submenu-popup"],
+  [data-testid="permissions-menu"],
+  [data-testid="side-panel-popover"],
+  [role="menu"],
+  [role="listbox"]:not([data-testid="fastpick"] [role="listbox"]):not([data-testid="settings-search-results"]),
+  [role="dialog"]:not(.settings-modal-container):not(.agy-dialog):not([data-modal-shell]):not(:has([data-testid="fastpick"])),
+  [role="alertdialog"],
+  .agy-toast,
+  .agy-tip-card,
+  .compact-tooltip,
+  #ag-live-metrics-tooltip,
+  .apple-ctx-card
+):not(:where([data-has-browser-hole="true"])):not(:has([data-testid="model-selector-panel"], [role="presentation"], [role="menu"])) {
+  background: var(--lg-menu-bg) !important;
+  background-color: transparent !important;
+  border: 0.5px solid var(--lg-rim-inner) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-menu)) var(--lg-filter-card) saturate(var(--lg-sat)) brightness(var(--lg-bright)) contrast(var(--lg-contrast)) !important;
+  backdrop-filter: blur(var(--lg-blur-menu)) var(--lg-filter-card) saturate(var(--lg-sat)) brightness(var(--lg-bright)) contrast(var(--lg-contrast)) !important;
+  box-shadow:
+    inset 0 1.25px 0.75px var(--lg-rim-top),
+    inset 1px 0 0.5px var(--lg-rim-side),
+    inset 0 -1px 1px var(--lg-rim-bottom),
+    0 0 0 0.5px var(--lg-outer-edge),
+    var(--lg-shadow-float) !important;
+}
+
+/* Re-assert submenu containment safeguard (never trap position:fixed submenus under backdrop-filter) */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  .agy-overlay,
+  .surface-glass,
+  [role="menu"],
+  [role="listbox"]
+):has([data-testid="model-selector-panel"], [role="presentation"], [role="menu"]),
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="model-selector-panel"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* --- 17.6 macOS 27 System Settings Modal Liquid Glass Shell (Zero Scroll-Container Glitches) --- */
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .settings-modal-backdrop {
+  background: radial-gradient(ellipse 90% 80% at 50% 42%, rgba(255, 255, 255, 0.06), rgba(15, 23, 42, 0.22)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-backdrop)) saturate(1.8) !important;
+  backdrop-filter: blur(var(--lg-blur-backdrop)) saturate(1.8) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .settings-modal-backdrop {
+  background: radial-gradient(ellipse 90% 80% at 50% 42%, rgba(30, 38, 60, 0.28), rgba(2, 4, 10, 0.58)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-backdrop)) saturate(1.85) !important;
+  backdrop-filter: blur(var(--lg-blur-backdrop)) saturate(1.85) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(.agy-dialog:not([class*="rounded-none"]), .settings-modal-container):not([data-has-browser-hole="true"]) {
+  border-radius: 20px !important;
+  background: var(--lg-modal-bg) !important;
+  background-image: none !important;
+  border: 0.5px solid var(--lg-rim-inner) !important;
+  box-shadow:
+    inset 0 1.25px 0.75px var(--lg-rim-top),
+    inset 1px 0 0.5px var(--lg-rim-side),
+    inset 0 -1px 1px var(--lg-rim-bottom),
+    0 0 0 0.5px var(--lg-outer-edge),
+    0 32px 86px -14px rgba(15, 23, 42, 0.28) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(.agy-dialog:not([class*="rounded-none"]), .settings-modal-container):not([data-has-browser-hole="true"]) {
+  box-shadow:
+    inset 0 1.25px 0.75px var(--lg-rim-top),
+    inset 1px 0 0.5px var(--lg-rim-side),
+    inset 0 -1px 1px var(--lg-rim-bottom),
+    0 0 0 0.5px var(--lg-outer-edge),
+    0 36px 96px -14px rgba(0, 0, 0, 0.80) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .settings-modal-container :is(#ag-settings-pane .ag-s-card, .agy-card) {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border: 0.5px solid rgba(29, 29, 31, 0.085) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 10px -4px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] .settings-modal-container :is(#ag-settings-pane .ag-s-card, .agy-card) {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 4px 14px -6px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] .settings-modal-backdrop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* --- 17.7 macOS 27 Glass Finish Segmented Control inside Apple Settings --- */
+.apple-glass-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2.5px;
+  border-radius: 9999px;
+  background: var(--onyx-well, rgba(128, 128, 128, 0.14));
+  border: 0.5px solid var(--border, rgba(128, 128, 128, 0.22));
+  flex-shrink: 0;
+}
+
+.apple-glass-seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--secondary-foreground, var(--muted-foreground));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.apple-glass-seg-btn:hover {
+  color: var(--foreground);
+}
+
+.apple-glass-seg-btn[data-active="true"] {
+  background: var(--lg-pill-bg, var(--onyx-key, #FFFFFF));
+  color: var(--foreground);
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim-top, rgba(255, 255, 255, 0.85)),
+    0 0 0 0.5px var(--lg-outer-edge, rgba(0, 0, 0, 0.12)),
+    0 2px 6px -2px rgba(0, 0, 0, 0.16);
+}
+
+/* --- 17.8 Clean Solid Fallback when liquidGlass="off" --- */
+html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] [data-testid="conversation-view"] > div:has(.surface-composer) {
+  position: relative !important;
+  margin-top: 0 !important;
+  pointer-events: auto !important;
+  background: transparent !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] [data-testid="conversation-view"] [data-testid="autoscroll-viewport"] {
+  padding-bottom: 0 !important;
+}
+
+html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] :is(
+  button:is([aria-label="Scroll to Top"], [data-ag-orig-aria-label="Scroll to Top"], [aria-label="滚动到顶部"]),
+  button:is([aria-label="Scroll to Bottom"], [data-ag-orig-aria-label="Scroll to Bottom"], [aria-label="滚动到底部"]),
+  .apple-ctx-pill,
+  .apple-ctx-card,
+  #ag-live-metrics-tooltip,
+  [data-testid="media-modal-zoom-controls"],
+  [data-testid="media-modal-header"] button
+) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: var(--card) !important;
+  background-color: var(--card) !important;
 }

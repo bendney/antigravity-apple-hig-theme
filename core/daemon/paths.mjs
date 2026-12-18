@@ -202,6 +202,7 @@ const VALID_APPLE_HIG_PRESETS = new Set([
 ]);
 const VALID_APPLE_HIG_LIGHT_PRESETS = new Set(['apple-light', 'apple-sand', 'apple-graphite']);
 const VALID_APPLE_HIG_DARK_PRESETS = new Set(['apple-dark', 'apple-midnight']);
+const VALID_APPLE_HIG_GLASS_STYLES = new Set(['clear', 'standard', 'tinted']);
 
 export function normalizeAppleHigConfig(raw) {
   if (!raw || typeof raw !== 'object') return null;
@@ -215,6 +216,9 @@ export function normalizeAppleHigConfig(raw) {
   }
   if (typeof raw.darkPreset === 'string' && VALID_APPLE_HIG_DARK_PRESETS.has(raw.darkPreset.trim())) {
     out.darkPreset = raw.darkPreset.trim();
+  }
+  if (typeof raw.glassStyle === 'string' && VALID_APPLE_HIG_GLASS_STYLES.has(raw.glassStyle.trim())) {
+    out.glassStyle = raw.glassStyle.trim();
   }
   for (const key of ['followSystem', 'liquidGlass', 'springMotion', 'xcodeSyntax', 'confirmHud', 'contextPill']) {
     if (typeof raw[key] === 'boolean') out[key] = raw[key];

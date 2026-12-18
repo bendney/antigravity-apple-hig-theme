@@ -39,6 +39,11 @@
 
   const LIGHT_PRESETS = new Set(['apple-light', 'apple-sand', 'apple-graphite']);
   const DARK_PRESETS = new Set(['apple-dark', 'apple-midnight']);
+  const GLASS_STYLE_IDS = new Set(['clear', 'standard', 'tinted']);
+
+  function normalizeGlassStyle(v) {
+    return GLASS_STYLE_IDS.has(v) ? v : 'standard';
+  }
 
   function isAppleZh() {
     if (typeof window.__ag_is_zh_ui === 'function') {
@@ -71,7 +76,12 @@
         secEffects: 'Apple 视觉增强',
         secEffectsHint: '2 项开关',
         swLiquidGlass: '液态玻璃',
-        swLiquidGlassDesc: '设置窗、弹出菜单、输入框与顶栏启用通透毛玻璃材质；关闭切回纯色极简',
+        swLiquidGlassDesc: '参照 macOS 27 液态玻璃：启用光学折射边缘、高光倒角与通透悬浮玻璃材质',
+        glassFinishLabel: '玻璃质感',
+        glassFinishDesc: '参照 macOS 27 外观调节：在清透折射与高对比磨砂之间切换',
+        glassClear: '通透',
+        glassStandard: '标准',
+        glassTinted: '磨砂',
         swXcodeSyntax: 'Xcode 语法配色',
         swXcodeSyntaxDesc: '全 5 套浅/深色预设的代码块、行内代码与 Diff 应用 Xcode 语法高亮',
         fxSubTitle: '更多状态指示选项',
@@ -124,7 +134,12 @@
       secEffects: 'Apple Visual Effects',
       secEffectsHint: '2 toggles',
       swLiquidGlass: 'Liquid Glass',
-      swLiquidGlassDesc: 'Enable frosted translucent glass on settings modal, popovers, composer, and titlebar; disable for solid surfaces',
+      swLiquidGlassDesc: 'macOS 27 Liquid Glass with optical rim refraction, specular bevels, and translucent floating glass',
+      glassFinishLabel: 'Glass Finish',
+      glassFinishDesc: 'Tune between ultra-clear macOS 27 refraction and higher-contrast frosted glass',
+      glassClear: 'Clear',
+      glassStandard: 'Standard',
+      glassTinted: 'Tinted',
       swXcodeSyntax: 'Xcode Syntax Highlighting',
       swXcodeSyntaxDesc: 'Apply Xcode Light & Dark syntax palettes to code blocks, inline code, and diffs across all 5 presets',
       fxSubTitle: 'More Status Options',
@@ -166,15 +181,49 @@
   }
 
   const SF_SVG_NS = 'http://www.w3.org/2000/svg';
-  const SF_ICON_REV = '7';
+  const SF_ICON_REV = '10';
+
+  const PRECISION_GEAR_D =
+    'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z';
+
+  function makeGlassBadgeNodes(glyphNodes) {
+    return [
+      {
+        tag: 'rect',
+        attrs: {
+          x: '1.75',
+          y: '1.75',
+          width: '20.5',
+          height: '20.5',
+          rx: '6.2',
+          fill: 'var(--apple-ico-bg, color-mix(in srgb, currentColor 14%, transparent))',
+          stroke: 'var(--apple-ico-border, color-mix(in srgb, currentColor 26%, transparent))',
+          'stroke-width': '0.9',
+          'data-apple-glass-plate': '1',
+        },
+      },
+      {
+        tag: 'path',
+        attrs: {
+          d: 'M7.1 2.6h9.8',
+          fill: 'none',
+          stroke: 'var(--apple-ico-spec, rgba(255, 255, 255, 0.78))',
+          'stroke-width': '0.85',
+          'stroke-linecap': 'round',
+          'data-apple-glass-plate': '1',
+        },
+      },
+      ...glyphNodes,
+    ];
+  }
 
   const FINDER_FOLDER_NODES = [
     {
       tag: 'path',
       attrs: {
-        d: 'M3.2 7.2A2.2 2.2 0 0 1 5.4 5h3.15c.62 0 1.21.26 1.63.72l.92 1.03h7.5a2.2 2.2 0 0 1 2.2 2.2v2.1H3.2V7.2Z',
-        fill: 'var(--apple-folder-tab, color-mix(in srgb, var(--primary, #0D9488) 36%, transparent))',
-        stroke: 'var(--apple-folder-stroke, color-mix(in srgb, var(--primary, #0D9488) 54%, transparent))',
+        d: 'M3.1 7.3A2.2 2.2 0 0 1 5.3 5.1h3.25c.6 0 1.18.25 1.58.7l.92 1.02h7.65a2.1 2.1 0 0 1 2.1 2.1v2.05H3.1V7.3Z',
+        fill: 'var(--apple-folder-tab, color-mix(in srgb, var(--primary, #0D9488) 32%, transparent))',
+        stroke: 'var(--apple-folder-stroke, color-mix(in srgb, var(--primary, #0D9488) 52%, transparent))',
         'stroke-width': '0.9',
         'stroke-linejoin': 'round',
       },
@@ -182,133 +231,165 @@
     {
       tag: 'rect',
       attrs: {
-        x: '2.6',
-        y: '8.5',
-        width: '18.8',
-        height: '10.6',
-        rx: '2.5',
-        fill: 'var(--apple-folder-body, color-mix(in srgb, var(--primary, #0D9488) 18%, var(--card, #FFFFFF)))',
-        stroke: 'var(--apple-folder-stroke, color-mix(in srgb, var(--primary, #0D9488) 58%, transparent))',
+        x: '2.5',
+        y: '8.4',
+        width: '19',
+        height: '10.8',
+        rx: '2.6',
+        fill: 'var(--apple-folder-body, color-mix(in srgb, var(--primary, #0D9488) 16%, var(--card, #FFFFFF)))',
+        stroke: 'var(--apple-folder-stroke, color-mix(in srgb, var(--primary, #0D9488) 56%, transparent))',
         'stroke-width': '1.05',
       },
     },
     {
       tag: 'path',
       attrs: {
-        d: 'M4.9 9.7h14.2',
+        d: 'M5.2 9.55h13.6',
         fill: 'none',
-        stroke: 'var(--apple-folder-specular, rgba(255, 255, 255, 0.78))',
-        'stroke-width': '0.95',
+        stroke: 'var(--apple-folder-specular, rgba(255, 255, 255, 0.84))',
+        'stroke-width': '0.9',
         'stroke-linecap': 'round',
       },
     },
   ];
 
+  const APPLE_HIG_PRISM_NODES = makeGlassBadgeNodes([
+    {
+      tag: 'path',
+      attrs: {
+        d: 'M12 5.4l5.7 5.7a1.27 1.27 0 0 1 0 1.8L12 18.6l-5.7-5.7a1.27 1.27 0 0 1 0-1.8L12 5.4Z',
+        fill: 'currentColor',
+        'fill-opacity': '0.16',
+        stroke: 'currentColor',
+        'stroke-opacity': '0.52',
+        'stroke-width': '1.05',
+        'stroke-linejoin': 'round',
+      },
+    },
+    {
+      tag: 'path',
+      attrs: {
+        d: 'M12 6.45c.62 2.95 2.6 4.93 5.55 5.55-2.95.62-4.93 2.6-5.55 5.55-.62-2.95-2.6-4.93-5.55-5.55 2.95-.62 4.93-2.6 5.55-5.55Z',
+        fill: 'currentColor',
+      },
+    },
+    {
+      tag: 'circle',
+      attrs: {
+        cx: '12',
+        cy: '12',
+        r: '1.15',
+        fill: 'var(--apple-ico-spec-core, rgba(255, 255, 255, 0.92))',
+      },
+    },
+  ]);
+
   const SF_GLYPHS = {
     eye: [
-      { tag: 'path', attrs: { d: 'M2.6 12s3.5-5.6 9.4-5.6 9.4 5.6 9.4 5.6-3.5 5.6-9.4 5.6-9.4-5.6-9.4-5.6Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M2.6 12s3.5-5.6 9.4-5.6 9.4 5.6 9.4 5.6-3.5 5.6-9.4 5.6-9.4-5.6-9.4-5.6Z', fill: 'currentColor', 'fill-opacity': '0.1', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
       { tag: 'circle', attrs: { cx: '12', cy: '12', r: '2.75', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
       { tag: 'circle', attrs: { cx: '12', cy: '12', r: '0.95', fill: 'currentColor' } },
     ],
     lock: [
-      { tag: 'rect', attrs: { x: '5.3', y: '10.4', width: '13.4', height: '9.4', rx: '2.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
+      { tag: 'rect', attrs: { x: '5.3', y: '10.4', width: '13.4', height: '9.4', rx: '2.6', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.65' } },
       { tag: 'path', attrs: { d: 'M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
       { tag: 'circle', attrs: { cx: '12', cy: '15.1', r: '1.15', fill: 'currentColor' } },
     ],
     shieldCheck: [
-      { tag: 'path', attrs: { d: 'M12 3.3l7 2.55v5.35c0 4.55-3.05 8.05-7 9.45-3.95-1.4-7-4.9-7-9.45V5.85l7-2.55Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
-      { tag: 'path', attrs: { d: 'M9.1 12.1l2.1 2.1 3.9-4.15', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M12 3.3l7 2.55v5.35c0 4.55-3.05 8.05-7 9.45-3.95-1.4-7-4.9-7-9.45V5.85l7-2.55Z', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M9.1 12.1l2.1 2.1 3.9-4.15', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
     ],
     shieldAlert: [
-      { tag: 'path', attrs: { d: 'M12 3.3l7 2.55v5.35c0 4.55-3.05 8.05-7 9.45-3.95-1.4-7-4.9-7-9.45V5.85l7-2.55Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
-      { tag: 'path', attrs: { d: 'M12 8.2v4.3', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round' } },
+      { tag: 'path', attrs: { d: 'M12 3.3l7 2.55v5.35c0 4.55-3.05 8.05-7 9.45-3.95-1.4-7-4.9-7-9.45V5.85l7-2.55Z', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M12 8.2v4.3', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
       { tag: 'circle', attrs: { cx: '12', cy: '15.55', r: '1.05', fill: 'currentColor' } },
     ],
     infoCircle: [
-      { tag: 'circle', attrs: { cx: '12', cy: '12', r: '8.7', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
-      { tag: 'path', attrs: { d: 'M12 11.2v4.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
+      { tag: 'circle', attrs: { cx: '12', cy: '12', r: '8.7', fill: 'currentColor', 'fill-opacity': '0.1', stroke: 'currentColor', 'stroke-width': '1.65' } },
+      { tag: 'path', attrs: { d: 'M12 11.2v4.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round' } },
       { tag: 'circle', attrs: { cx: '12', cy: '8.15', r: '1', fill: 'currentColor' } },
     ],
     checkmark: [
-      { tag: 'path', attrs: { d: 'M5.6 12.6l4.1 4.1 8.8-9.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.95', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M5.6 12.6l4.1 4.1 8.8-9.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.85', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
     ],
     chevronRight: [
-      { tag: 'path', attrs: { d: 'M9.2 6.2L15 12l-5.8 5.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M9.3 6.3L15 12l-5.7 5.7', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
     ],
     chevronDown: [
-      { tag: 'path', attrs: { d: 'M6.2 9.2L12 15l5.8-5.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M6.3 9.3L12 15l5.7-5.7', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
     ],
     reviewDoc: [
-      { tag: 'path', attrs: { d: 'M7.5 4.2h6.2l3.8 3.8v11.3a1.5 1.5 0 0 1-1.5 1.5H7.5A1.5 1.5 0 0 1 6 19.3V5.7a1.5 1.5 0 0 1 1.5-1.5Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linejoin': 'round' } },
-      { tag: 'path', attrs: { d: 'M13.5 4.4v3.8h3.8M9.5 13h5M12 10.5v5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } },
+      { tag: 'path', attrs: { d: 'M7.5 4.2h6.2l3.8 3.8v11.3a1.6 1.6 0 0 1-1.6 1.6H7.5A1.6 1.6 0 0 1 5.9 19.3V5.8a1.6 1.6 0 0 1 1.6-1.6Z', fill: 'currentColor', 'fill-opacity': '0.1', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M13.5 4.4v3.8h3.8M9.5 13h5M12 10.5v5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
     ],
     arrowDown: [
-      { tag: 'path', attrs: { d: 'M12 5.2v13.6M6.8 13.6L12 18.8l5.2-5.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M12 5.4v13.2M7 13.6L12 18.6l5-5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
     ],
     plus: [
-      { tag: 'path', attrs: { d: 'M12 5.5v13M5.5 12h13', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round' } },
+      { tag: 'path', attrs: { d: 'M12 5.6v12.8M5.6 12h12.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
     ],
     xmark: [
-      { tag: 'path', attrs: { d: 'M6.5 6.5l11 11M17.5 6.5l-11 11', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.85', 'stroke-linecap': 'round' } },
+      { tag: 'path', attrs: { d: 'M6.6 6.6l10.8 10.8M17.4 6.6L6.6 17.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
     ],
     search: [
-      { tag: 'circle', attrs: { cx: '10.8', cy: '10.8', r: '5.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.85' } },
-      { tag: 'line', attrs: { x1: '15.2', y1: '15.2', x2: '19.6', y2: '19.6', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round' } },
+      { tag: 'circle', attrs: { cx: '10.8', cy: '10.8', r: '5.8', fill: 'currentColor', 'fill-opacity': '0.08', stroke: 'currentColor', 'stroke-width': '1.7' } },
+      { tag: 'line', attrs: { x1: '15.1', y1: '15.1', x2: '19.5', y2: '19.5', stroke: 'currentColor', 'stroke-width': '1.85', 'stroke-linecap': 'round' } },
     ],
     ellipsis: [
-      { tag: 'circle', attrs: { cx: '6', cy: '12', r: '1.45', fill: 'currentColor' } },
-      { tag: 'circle', attrs: { cx: '12', cy: '12', r: '1.45', fill: 'currentColor' } },
-      { tag: 'circle', attrs: { cx: '18', cy: '12', r: '1.45', fill: 'currentColor' } },
+      { tag: 'circle', attrs: { cx: '6.2', cy: '12', r: '1.4', fill: 'currentColor' } },
+      { tag: 'circle', attrs: { cx: '12', cy: '12', r: '1.4', fill: 'currentColor' } },
+      { tag: 'circle', attrs: { cx: '17.8', cy: '12', r: '1.4', fill: 'currentColor' } },
     ],
     docText: [
-      { tag: 'rect', attrs: { x: '5.5', y: '4.2', width: '13', height: '15.6', rx: '2.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
+      { tag: 'rect', attrs: { x: '5.5', y: '4.2', width: '13', height: '15.6', rx: '2.4', fill: 'currentColor', 'fill-opacity': '0.1', stroke: 'currentColor', 'stroke-width': '1.65' } },
       { tag: 'path', attrs: { d: 'M8.8 9.2h6.4M8.8 12.4h6.4M8.8 15.6h4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } },
     ],
     historyClock: [
-      { tag: 'path', attrs: { d: 'M5.2 9.4a7.4 7.4 0 1 1-.6 4.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round' } },
-      { tag: 'path', attrs: { d: 'M4.4 5.4v4h4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
-      { tag: 'path', attrs: { d: 'M12 8.4v3.8l2.5 1.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M5.2 9.4a7.4 7.4 0 1 1-.6 4.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
+      { tag: 'path', attrs: { d: 'M4.4 5.4v4h4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M12 8.4v3.8l2.5 1.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
     ],
     viewUsage: [
-      { tag: 'path', attrs: { d: 'M5.5 16.5a7.5 7.5 0 1 1 13 0', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
-      { tag: 'path', attrs: { d: 'M12 13.2l3.8-3.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round' } },
+      { tag: 'path', attrs: { d: 'M5.5 16.5a7.5 7.5 0 1 1 13 0', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round' } },
+      { tag: 'path', attrs: { d: 'M12 13.2l3.8-3.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
       { tag: 'circle', attrs: { cx: '12', cy: '13.5', r: '1.4', fill: 'currentColor' } },
     ],
     filterLines: [
-      { tag: 'path', attrs: { d: 'M4.5 7h15M7.2 12h9.6M10 17h4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
+      { tag: 'path', attrs: { d: 'M4.6 7h14.8M7.3 12h9.4M10.1 17h3.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round' } },
     ],
     chatBubble: [
-      { tag: 'path', attrs: { d: 'M5.2 7.2a2.4 2.4 0 0 1 2.4-2.4h8.8a2.4 2.4 0 0 1 2.4 2.4v6.6a2.4 2.4 0 0 1-2.4 2.4h-5.8l-3.4 2.8v-2.8h-.6A2.4 2.4 0 0 1 5.2 13.8V7.2Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M5.2 7.2a2.4 2.4 0 0 1 2.4-2.4h8.8a2.4 2.4 0 0 1 2.4 2.4v6.6a2.4 2.4 0 0 1-2.4 2.4h-5.8l-3.4 2.8v-2.8h-.6A2.4 2.4 0 0 1 5.2 13.8V7.2Z', fill: 'currentColor', 'fill-opacity': '0.1', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
     ],
     pencil: [
-      { tag: 'path', attrs: { d: 'M15.4 5.2l3.4 3.4-9.8 9.8-4.2.8.8-4.2 9.8-9.8Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
-      { tag: 'path', attrs: { d: 'M13.5 7.1l3.4 3.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5' } },
+      { tag: 'path', attrs: { d: 'M15.4 5.2l3.4 3.4-9.8 9.8-4.2.8.8-4.2 9.8-9.8Z', fill: 'currentColor', 'fill-opacity': '0.1', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M13.5 7.1l3.4 3.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.55' } },
     ],
     pin: [
-      { tag: 'path', attrs: { d: 'M9 4.8h6l-1 4.6 2.5 2.4v1.4H12.8v5.6l-.8 1.2-.8-1.2v-5.6H7.5v-1.4L10 9.4 9 4.8Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.55', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M9 4.8h6l-1 4.6 2.5 2.4v1.4H12.8v5.6l-.8 1.2-.8-1.2v-5.6H7.5v-1.4L10 9.4 9 4.8Z', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linejoin': 'round' } },
     ],
     archive: [
-      { tag: 'rect', attrs: { x: '4.2', y: '5.2', width: '15.6', height: '3.6', rx: '1', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
+      { tag: 'rect', attrs: { x: '4.2', y: '5.2', width: '15.6', height: '3.6', rx: '1.1', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.65' } },
       { tag: 'path', attrs: { d: 'M5.6 8.8v8.4a1.6 1.6 0 0 0 1.6 1.6h9.6a1.6 1.6 0 0 0 1.6-1.6V8.8M10 12.6h4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
     ],
     splitPane: [
-      { tag: 'rect', attrs: { x: '3.5', y: '4.5', width: '17', height: '15', rx: '2.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
+      { tag: 'rect', attrs: { x: '3.5', y: '4.5', width: '17', height: '15', rx: '3', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
+      { tag: 'rect', attrs: { x: '4.3', y: '5.3', width: '7.5', height: '13.4', rx: '2', fill: 'currentColor', 'fill-opacity': '0.11' } },
       { tag: 'line', attrs: { x1: '12', y1: '4.8', x2: '12', y2: '19.2', stroke: 'currentColor', 'stroke-width': '1.55' } },
     ],
     copyDoc: [
-      { tag: 'rect', attrs: { x: '8.5', y: '8.5', width: '10.5', height: '11.5', rx: '2.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7' } },
-      { tag: 'path', attrs: { d: 'M15.5 8.2V6.3A2 2 0 0 0 13.5 4.3H7A2 2 0 0 0 5 6.3v9.2a2 2 0 0 0 2 2h1.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round' } },
+      { tag: 'rect', attrs: { x: '8.5', y: '8.5', width: '10.5', height: '11.5', rx: '2.4', fill: 'currentColor', 'fill-opacity': '0.1', stroke: 'currentColor', 'stroke-width': '1.65' } },
+      { tag: 'path', attrs: { d: 'M15.5 8.2V6.3A2 2 0 0 0 13.5 4.3H7A2 2 0 0 0 5 6.3v9.2a2 2 0 0 0 2 2h1.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
     ],
     puzzlePiece: [
-      { tag: 'path', attrs: { d: 'M6.5 8.2h2.8a1.9 1.9 0 1 1 3.6 0h3.6a1.5 1.5 0 0 1 1.5 1.5v2.9a1.9 1.9 0 1 1 0 3.6v2.1a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 18.3V9.7a1.5 1.5 0 0 1 1.5-1.5Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M6.5 8.2h2.8a1.9 1.9 0 1 1 3.6 0h3.6a1.5 1.5 0 0 1 1.5 1.5v2.9a1.9 1.9 0 1 1 0 3.6v2.1a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 18.3V9.7a1.5 1.5 0 0 1 1.5-1.5Z', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linejoin': 'round' } },
     ],
     quoteBubble: [
-      { tag: 'path', attrs: { d: 'M6 10.2A2.4 2.4 0 0 1 8.4 7.8h1a1.2 1.2 0 0 1 1.2 1.2v2.4c0 2-.9 3.5-2.6 4.4M13.6 10.2A2.4 2.4 0 0 1 16 7.8h1a1.2 1.2 0 0 1 1.2 1.2v2.4c0 2-.9 3.5-2.6 4.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      { tag: 'path', attrs: { d: 'M6 10.2A2.4 2.4 0 0 1 8.4 7.8h1a1.2 1.2 0 0 1 1.2 1.2v2.4c0 2-.9 3.5-2.6 4.4M13.6 10.2A2.4 2.4 0 0 1 16 7.8h1a1.2 1.2 0 0 1 1.2 1.2v2.4c0 2-.9 3.5-2.6 4.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
     ],
     subagentNode: [
-      { tag: 'circle', attrs: { cx: '12', cy: '12', r: '8.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.55', opacity: '0.85' } },
-      { tag: 'circle', attrs: { cx: '12', cy: '9.4', r: '2.1', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.55' } },
-      { tag: 'path', attrs: { d: 'M8.1 16.2a4.3 4.3 0 0 1 7.8 0', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.55', 'stroke-linecap': 'round' } },
+      { tag: 'circle', attrs: { cx: '12', cy: '12', r: '8.2', fill: 'currentColor', 'fill-opacity': '0.09', stroke: 'currentColor', 'stroke-width': '1.6', opacity: '0.9' } },
+      { tag: 'circle', attrs: { cx: '12', cy: '9.4', r: '2.1', fill: 'currentColor', 'fill-opacity': '0.16', stroke: 'currentColor', 'stroke-width': '1.6' } },
+      { tag: 'path', attrs: { d: 'M8.1 16.2a4.3 4.3 0 0 1 7.8 0', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } },
     ],
   };
 
@@ -346,87 +427,95 @@
       selector: '[data-testid="sidebar-toggle"]',
       size: 16,
       nodes: [
-        { tag: 'rect', attrs: { x: '2.5', y: '4', width: '19', height: '16', rx: '3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7' } },
-        { tag: 'line', attrs: { x1: '8.5', y1: '4.5', x2: '8.5', y2: '19.5', stroke: 'currentColor', 'stroke-width': '1.6' } },
-        { tag: 'line', attrs: { x1: '4.8', y1: '8.2', x2: '6.6', y2: '8.2', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linecap': 'round' } },
-        { tag: 'line', attrs: { x1: '4.8', y1: '11.4', x2: '6.6', y2: '11.4', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linecap': 'round' } },
-        { tag: 'line', attrs: { x1: '4.8', y1: '14.6', x2: '6.6', y2: '14.6', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linecap': 'round' } },
+        { tag: 'rect', attrs: { x: '2.6', y: '4.1', width: '18.8', height: '15.8', rx: '3.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
+        { tag: 'rect', attrs: { x: '3.4', y: '4.9', width: '5.1', height: '14.2', rx: '2.6', fill: 'currentColor', 'fill-opacity': '0.12' } },
+        { tag: 'line', attrs: { x1: '8.7', y1: '4.6', x2: '8.7', y2: '19.4', stroke: 'currentColor', 'stroke-width': '1.55' } },
+        { tag: 'line', attrs: { x1: '5.1', y1: '8.6', x2: '6.8', y2: '8.6', stroke: 'currentColor', 'stroke-width': '1.45', 'stroke-linecap': 'round' } },
+        { tag: 'line', attrs: { x1: '5.1', y1: '11.9', x2: '6.8', y2: '11.9', stroke: 'currentColor', 'stroke-width': '1.45', 'stroke-linecap': 'round' } },
+        { tag: 'line', attrs: { x1: '5.1', y1: '15.2', x2: '6.5', y2: '15.2', stroke: 'currentColor', 'stroke-width': '1.45', 'stroke-linecap': 'round' } },
       ],
     },
     {
       selector: 'button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"])',
       size: 15,
       nodes: [
-        { tag: 'path', attrs: { d: 'M14.8 5.2L8.2 12l6.6 6.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M14.6 5.6L8.4 12l6.2 6.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
       ],
     },
     {
       selector: 'button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"])',
       size: 15,
       nodes: [
-        { tag: 'path', attrs: { d: 'M9.2 5.2L15.8 12l-6.6 6.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M9.4 5.6L15.6 12l-6.2 6.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
       ],
     },
     {
       selector: '[data-testid="sidebar-search-button"]',
       size: 15,
       nodes: [
-        { tag: 'circle', attrs: { cx: '10.8', cy: '10.8', r: '5.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.85' } },
-        { tag: 'line', attrs: { x1: '15.2', y1: '15.2', x2: '19.6', y2: '19.6', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round' } },
+        { tag: 'circle', attrs: { cx: '10.8', cy: '10.8', r: '5.7', fill: 'currentColor', 'fill-opacity': '0.08', stroke: 'currentColor', 'stroke-width': '1.7' } },
+        { tag: 'line', attrs: { x1: '15.1', y1: '15.1', x2: '19.5', y2: '19.5', stroke: 'currentColor', 'stroke-width': '1.85', 'stroke-linecap': 'round' } },
       ],
     },
     {
       selector: '[data-testid="new-conversation-button"]',
-      size: 18,
+      size: 19,
       nodes: [
-        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '9.5', fill: 'currentColor' } },
-        { tag: 'path', attrs: { d: 'M12 8.2v7.6M8.2 12h7.6', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '2', 'stroke-linecap': 'round' } },
+        {
+          tag: 'circle',
+          attrs: {
+            cx: '12',
+            cy: '12',
+            r: '9.55',
+            fill: 'var(--apple-ico-bg, color-mix(in srgb, currentColor 15%, transparent))',
+            stroke: 'var(--apple-ico-border, color-mix(in srgb, currentColor 32%, transparent))',
+            'stroke-width': '0.95',
+          },
+        },
+        {
+          tag: 'path',
+          attrs: {
+            d: 'M8.2 4.15a8.4 8.4 0 0 1 7.6 0',
+            fill: 'none',
+            stroke: 'var(--apple-ico-spec, rgba(255, 255, 255, 0.82))',
+            'stroke-width': '0.9',
+            'stroke-linecap': 'round',
+          },
+        },
+        {
+          tag: 'path',
+          attrs: {
+            d: 'M12 8.1v7.8M8.1 12h7.8',
+            fill: 'none',
+            stroke: 'currentColor',
+            'stroke-width': '1.85',
+            'stroke-linecap': 'round',
+          },
+        },
       ],
     },
     {
       selector: '[data-testid="automations-button"]',
       size: 19,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: 'currentColor', opacity: '0.14' } },
-        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75' } },
-        { tag: 'path', attrs: { d: 'M12 8.7v3.5l2.4 1.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '5.6', fill: 'currentColor', 'fill-opacity': '0.14', stroke: 'currentColor', 'stroke-width': '1.65' } },
+        { tag: 'path', attrs: { d: 'M12 9.1v3.1l2.2 1.35', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="sidebar-navigation-items"] a[href="/customizations"]',
       size: 19,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: 'currentColor', opacity: '0.13' } },
-        { tag: 'path', attrs: { d: 'M10.8 5.6l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2 1.2-3.3z', fill: 'currentColor' } },
-        { tag: 'path', attrs: { d: 'M16.2 13.4l.65 1.85 1.85.65-1.85.65-.65 1.85-.65-1.85-1.85-.65 1.85-.65.65-1.85z', fill: 'currentColor', opacity: '0.85' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M10.75 6.2l1.15 3.05 3.05 1.15-3.05 1.15-1.15 3.05-1.15-3.05-3.05-1.15 3.05-1.15 1.15-3.05Z', fill: 'currentColor', 'fill-opacity': '0.24', stroke: 'currentColor', 'stroke-width': '1.35', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M16.1 13.3l.62 1.72 1.72.62-1.72.62-.62 1.72-.62-1.72-1.72-.62 1.72-.62.62-1.72Z', fill: 'currentColor' } },
+      ]),
     },
     {
       selector: '[data-testid="settings-button"]',
-      size: 19,
+      size: 16,
       nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: 'currentColor', opacity: '0.13' } },
-        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '2.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7' } },
-        { tag: 'path', attrs: { d: 'M12 5.4v1.6M12 17v1.6M5.4 12H7M17 12h1.6M7.3 7.3l1.1 1.1M15.6 15.6l1.1 1.1M16.7 7.3l-1.1 1.1M8.4 15.6l-1.1 1.1', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
-        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.45', opacity: '0.9' } },
-      ],
-    },
-    {
-      selector: 'button:is([aria-label="Display Options"], [data-ag-orig-aria-label="Display Options"])',
-      size: 15,
-      nodes: [
-        { tag: 'path', attrs: { d: 'M4 7h16M4 12h16M4 17h16', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
-        { tag: 'circle', attrs: { cx: '9', cy: '7', r: '1.7', fill: 'var(--sidebar, #EFF1F7)', stroke: 'currentColor', 'stroke-width': '1.65' } },
-        { tag: 'circle', attrs: { cx: '15.5', cy: '12', r: '1.7', fill: 'var(--sidebar, #EFF1F7)', stroke: 'currentColor', 'stroke-width': '1.65' } },
-        { tag: 'circle', attrs: { cx: '10.5', cy: '17', r: '1.7', fill: 'var(--sidebar, #EFF1F7)', stroke: 'currentColor', 'stroke-width': '1.65' } },
-      ],
-    },
-    {
-      selector: '[data-testid="sidebar-add-project-button"]',
-      size: 15,
-      nodes: [
-        { tag: 'path', attrs: { d: 'M3 7.5A2 2 0 0 1 5 5.5h3.2c.55 0 1.08.23 1.45.64l.95 1.06H19a2 2 0 0 1 2 2v7.3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linejoin': 'round' } },
-        { tag: 'path', attrs: { d: 'M12 10.7v4.6M9.7 13h4.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round' } },
+        { tag: 'path', attrs: { d: PRECISION_GEAR_D, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '3', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6' } },
       ],
     },
     {
@@ -438,108 +527,105 @@
       selector: '[data-testid="titlebar-more-actions"]',
       size: 16,
       nodes: [
-        { tag: 'circle', attrs: { cx: '6', cy: '12', r: '1.5', fill: 'currentColor' } },
-        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '1.5', fill: 'currentColor' } },
-        { tag: 'circle', attrs: { cx: '18', cy: '12', r: '1.5', fill: 'currentColor' } },
+        { tag: 'circle', attrs: { cx: '6.2', cy: '12', r: '1.4', fill: 'currentColor' } },
+        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '1.4', fill: 'currentColor' } },
+        { tag: 'circle', attrs: { cx: '17.8', cy: '12', r: '1.4', fill: 'currentColor' } },
       ],
     },
     {
       selector: '[data-testid="toggle-overview-panel"]',
       size: 16,
       nodes: [
-        { tag: 'rect', attrs: { x: '3', y: '4.2', width: '18', height: '15.6', rx: '3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7' } },
+        { tag: 'rect', attrs: { x: '3', y: '4.2', width: '18', height: '15.6', rx: '3.6', fill: 'currentColor', 'fill-opacity': '0.08', stroke: 'currentColor', 'stroke-width': '1.65' } },
         { tag: 'circle', attrs: { cx: '7.5', cy: '9', r: '1', fill: 'currentColor' } },
-        { tag: 'line', attrs: { x1: '10.5', y1: '9', x2: '16.8', y2: '9', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } },
-        { tag: 'circle', attrs: { cx: '7.5', cy: '12.5', r: '1', fill: 'currentColor' } },
-        { tag: 'line', attrs: { x1: '10.5', y1: '12.5', x2: '16.8', y2: '12.5', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } },
-        { tag: 'circle', attrs: { cx: '7.5', cy: '16', r: '1', fill: 'currentColor' } },
-        { tag: 'line', attrs: { x1: '10.5', y1: '16', x2: '14.5', y2: '16', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } },
+        { tag: 'line', attrs: { x1: '10.4', y1: '9', x2: '16.6', y2: '9', stroke: 'currentColor', 'stroke-width': '1.55', 'stroke-linecap': 'round' } },
+        { tag: 'circle', attrs: { cx: '7.5', cy: '12.4', r: '1', fill: 'currentColor' } },
+        { tag: 'line', attrs: { x1: '10.4', y1: '12.4', x2: '16.6', y2: '12.4', stroke: 'currentColor', 'stroke-width': '1.55', 'stroke-linecap': 'round' } },
+        { tag: 'circle', attrs: { cx: '7.5', cy: '15.8', r: '1', fill: 'currentColor' } },
+        { tag: 'line', attrs: { x1: '10.4', y1: '15.8', x2: '14.4', y2: '15.8', stroke: 'currentColor', 'stroke-width': '1.55', 'stroke-linecap': 'round' } },
       ],
     },
     {
       selector: '[data-testid="toggle-aux-sidebar"]',
       size: 16,
       nodes: [
-        { tag: 'rect', attrs: { x: '2.5', y: '4', width: '19', height: '16', rx: '3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7' } },
-        { tag: 'line', attrs: { x1: '15.5', y1: '4.5', x2: '15.5', y2: '19.5', stroke: 'currentColor', 'stroke-width': '1.6' } },
-        { tag: 'line', attrs: { x1: '17.4', y1: '8.5', x2: '19.1', y2: '8.5', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linecap': 'round' } },
-        { tag: 'line', attrs: { x1: '17.4', y1: '12', x2: '19.1', y2: '12', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linecap': 'round' } },
+        { tag: 'rect', attrs: { x: '2.6', y: '4.1', width: '18.8', height: '15.8', rx: '3.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
+        { tag: 'rect', attrs: { x: '15.5', y: '4.9', width: '5.1', height: '14.2', rx: '2.6', fill: 'currentColor', 'fill-opacity': '0.12' } },
+        { tag: 'line', attrs: { x1: '15.3', y1: '4.6', x2: '15.3', y2: '19.4', stroke: 'currentColor', 'stroke-width': '1.55' } },
+        { tag: 'line', attrs: { x1: '17.3', y1: '8.7', x2: '18.9', y2: '8.7', stroke: 'currentColor', 'stroke-width': '1.45', 'stroke-linecap': 'round' } },
+        { tag: 'line', attrs: { x1: '17.3', y1: '12', x2: '18.9', y2: '12', stroke: 'currentColor', 'stroke-width': '1.45', 'stroke-linecap': 'round' } },
       ],
     },
     {
       selector: 'button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"])',
       size: 16,
       nodes: [
-        { tag: 'path', attrs: { d: 'M12 5.5v13M5.5 12h13', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round' } },
+        { tag: 'path', attrs: { d: 'M12 5.6v12.8M5.6 12h12.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
       ],
     },
     {
       selector: 'button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"])',
       size: 16,
       nodes: [
-        { tag: 'rect', attrs: { x: '9', y: '3.8', width: '6', height: '10.2', rx: '3', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75' } },
-        { tag: 'path', attrs: { d: 'M6.2 11.4a5.8 5.8 0 0 0 11.6 0M12 17.2v3M9.2 20.2h5.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
+        { tag: 'rect', attrs: { x: '9.1', y: '3.8', width: '5.8', height: '10', rx: '2.9', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.65' } },
+        { tag: 'path', attrs: { d: 'M6.3 11.4a5.7 5.7 0 0 0 11.4 0M12 17.1v3M9.3 20.1h5.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
       ],
     },
     {
       selector: '[data-testid="input-cancel-button"]',
       size: 13,
       nodes: [
-        { tag: 'rect', attrs: { x: '5.2', y: '5.2', width: '13.6', height: '13.6', rx: '3.2', fill: 'currentColor' } },
+        { tag: 'rect', attrs: { x: '5.4', y: '5.4', width: '13.2', height: '13.2', rx: '3.4', fill: 'currentColor' } },
       ],
     },
     {
       selector: '[data-testid="overview-panel-row-review"]',
       size: 19,
       firstOnly: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: 'currentColor', opacity: '0.13' } },
-        { tag: 'rect', attrs: { x: '6.2', y: '5.5', width: '11.6', height: '13', rx: '2.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
-        { tag: 'path', attrs: { d: 'M9 10h6M9 13.4h4.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'rect', attrs: { x: '6.6', y: '5.8', width: '10.8', height: '12.4', rx: '2.2', fill: 'currentColor', 'fill-opacity': '0.13', stroke: 'currentColor', 'stroke-width': '1.55' } },
+        { tag: 'path', attrs: { d: 'M9.2 10.2h5.6M9.2 13.4h3.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.55', 'stroke-linecap': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="overview-panel-row-files"]',
       size: 19,
       firstOnly: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: 'currentColor', opacity: '0.14' } },
-        { tag: 'path', attrs: { d: 'M5.5 8.5A1.6 1.6 0 0 1 7.1 6.9h2.6c.48 0 .93.2 1.24.56l.66.74h5.3a1.6 1.6 0 0 1 1.6 1.6v5.8a1.6 1.6 0 0 1-1.6 1.6H7.1a1.6 1.6 0 0 1-1.6-1.6V8.5Z', fill: 'currentColor', opacity: '0.92' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M6.1 8.8A1.5 1.5 0 0 1 7.6 7.3h2.4c.44 0 .86.19 1.15.52l.62.68h4.63a1.5 1.5 0 0 1 1.5 1.5v5.2a1.5 1.5 0 0 1-1.5 1.5H7.6a1.5 1.5 0 0 1-1.5-1.5V8.8Z', fill: 'currentColor', 'fill-opacity': '0.18', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linejoin': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="overview-panel-row-terminal"]',
       size: 19,
       firstOnly: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: 'currentColor', opacity: '0.14' } },
-        { tag: 'path', attrs: { d: 'M6.8 9l3.3 3-3.3 3M11.8 15h5.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M7.2 9.1l3 2.9-3 2.9M11.9 14.9h4.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="overview-panel-row-plugins"]',
       size: 19,
       firstOnly: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: 'currentColor', opacity: '0.13' } },
-        { tag: 'path', attrs: { d: 'M12 5.6l5.4 3v6.8l-5.4 3-5.4-3V8.6l5.4-3Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
-        { tag: 'path', attrs: { d: 'M6.8 8.8L12 11.7l5.2-2.9M12 11.7v6.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linecap': 'round' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M12 6l5.1 2.85v6.3L12 18l-5.1-2.85v-6.3L12 6Z', fill: 'currentColor', 'fill-opacity': '0.14', stroke: 'currentColor', 'stroke-width': '1.55', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M7.1 9L12 11.75 16.9 9M12 11.75v6.05', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.45', 'stroke-linecap': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]), [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"])',
       size: 15,
       nodes: [
-        { tag: 'rect', attrs: { x: '8.5', y: '8.5', width: '10.5', height: '11.5', rx: '2.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7' } },
-        { tag: 'path', attrs: { d: 'M15.5 8.2V6.3A2 2 0 0 0 13.5 4.3H7A2 2 0 0 0 5 6.3v9.2a2 2 0 0 0 2 2h1.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round' } },
+        { tag: 'rect', attrs: { x: '8.5', y: '8.5', width: '10.5', height: '11.5', rx: '2.4', fill: 'currentColor', 'fill-opacity': '0.1', stroke: 'currentColor', 'stroke-width': '1.65' } },
+        { tag: 'path', attrs: { d: 'M15.5 8.2V6.3A2 2 0 0 0 13.5 4.3H7A2 2 0 0 0 5 6.3v9.2a2 2 0 0 0 2 2h1.4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
       ],
     },
     {
       selector: '[data-testid="user-message-actions"] [data-testid="revert-button"]',
       size: 15,
       nodes: [
-        { tag: 'path', attrs: { d: 'M8.5 7.5L4.5 11l4 3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
-        { tag: 'path', attrs: { d: 'M5 11h8.8a4.7 4.7 0 0 1 0 9.4H11', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round' } },
+        { tag: 'path', attrs: { d: 'M8.5 7.5L4.5 11l4 3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M5 11h8.8a4.7 4.7 0 0 1 0 9.4H11', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round' } },
       ],
     },
     {
@@ -560,103 +646,113 @@
       selector: '[data-testid="settings-nav-item-General"]',
       size: 18,
       prependIfMissing: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#8E8E93' } },
-        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '2.3', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.6' } },
-        { tag: 'path', attrs: { d: 'M12 5.6v1.6M12 16.8v1.6M5.6 12h1.6M16.8 12h1.6M7.5 7.5l1.1 1.1M15.4 15.4l1.1 1.1M16.5 7.5l-1.1 1.1M8.6 15.4l-1.1 1.1', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.55', 'stroke-linecap': 'round' } },
-        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '4.8', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.35', opacity: '0.92' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: PRECISION_GEAR_D, transform: 'translate(12 12) scale(0.56) translate(-12 -12)', fill: 'none', stroke: 'currentColor', 'stroke-width': '2.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '1.75', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4' } },
+      ]),
+    },
+    {
+      selector: '[data-testid="settings-nav-item-Voice"]',
+      size: 18,
+      prependIfMissing: true,
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M7 10.6v2.8M9.5 8.2v7.6M12 6.8v10.4M14.5 8.6v6.8M17 10.6v2.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } },
+      ]),
+    },
+    {
+      selector: '[data-testid="settings-nav-item-Permissions"]',
+      size: 18,
+      prependIfMissing: true,
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M12 6.4l4.6 1.75v3.55c0 2.95-1.95 5.2-4.6 6.1-2.65-.9-4.6-3.15-4.6-6.1V8.15L12 6.4Z', fill: 'currentColor', 'fill-opacity': '0.14', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M9.9 12.1l1.45 1.45 2.8-2.9', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="settings-nav-item-App"]',
       size: 18,
       prependIfMissing: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#007AFF' } },
-        { tag: 'rect', attrs: { x: '5.8', y: '6.5', width: '12.4', height: '11', rx: '2.2', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.65' } },
-        { tag: 'line', attrs: { x1: '6.2', y1: '9.8', x2: '17.8', y2: '9.8', stroke: '#FFFFFF', 'stroke-width': '1.45' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'rect', attrs: { x: '6', y: '6.6', width: '12', height: '10.8', rx: '2.3', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.55' } },
+        { tag: 'line', attrs: { x1: '6.4', y1: '9.9', x2: '17.6', y2: '9.9', stroke: 'currentColor', 'stroke-width': '1.35' } },
+        { tag: 'circle', attrs: { cx: '8.2', cy: '8.3', r: '0.65', fill: 'currentColor' } },
+        { tag: 'circle', attrs: { cx: '10.1', cy: '8.3', r: '0.65', fill: 'currentColor', opacity: '0.7' } },
+      ]),
     },
     {
       selector: '[data-testid="settings-nav-item-Appearance"]',
       size: 18,
       prependIfMissing: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#5856D6' } },
-        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '5.5', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.65' } },
-        { tag: 'path', attrs: { d: 'M12 6.5a5.5 5.5 0 0 1 0 11V6.5Z', fill: '#FFFFFF' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '5.3', fill: 'currentColor', 'fill-opacity': '0.1', stroke: 'currentColor', 'stroke-width': '1.55' } },
+        { tag: 'path', attrs: { d: 'M12 6.7a5.3 5.3 0 0 1 0 10.6V6.7Z', fill: 'currentColor' } },
+      ]),
     },
     {
       selector: '[data-testid="settings-nav-item-Shortcuts"]',
       size: 18,
       prependIfMissing: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#636366' } },
-        { tag: 'path', attrs: { d: 'M9 9V7.3A1.8 1.8 0 1 0 7.2 9H9Zm6 0h1.8A1.8 1.8 0 1 0 15 7.3V9Zm-6 6H7.2A1.8 1.8 0 1 0 9 16.7V15Zm6 0v1.7a1.8 1.8 0 1 0 1.8-1.7H15ZM9 9h6v6H9V9Z', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.55', 'stroke-linejoin': 'round' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M9.2 9.2V7.65a1.65 1.65 0 1 0-1.65 1.55H9.2Zm5.6 0h1.65a1.65 1.65 0 1 0-1.65-1.55V9.2Zm-5.6 5.6H7.55a1.65 1.65 0 1 0 1.65 1.55V14.8Zm5.6 0v1.55a1.65 1.65 0 1 0 1.65-1.55H14.8ZM9.2 9.2h5.6v5.6H9.2V9.2Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linejoin': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="settings-nav-item-Notifications"]',
       size: 18,
       prependIfMissing: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#FF3B30' } },
-        { tag: 'path', attrs: { d: 'M12 6a3.8 3.8 0 0 0-3.8 3.8v2.4l-1.1 2h9.8l-1.1-2V9.8A3.8 3.8 0 0 0 12 6Zm-1.5 9.8a1.5 1.5 0 0 0 3 0', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M12 6.4a3.6 3.6 0 0 0-3.6 3.6v2.2l-1.05 2h9.3l-1.05-2V10A3.6 3.6 0 0 0 12 6.4Z', fill: 'currentColor', 'fill-opacity': '0.16', stroke: 'currentColor', 'stroke-width': '1.55', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M10.5 16.1a1.55 1.55 0 0 0 3 0', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.55', 'stroke-linecap': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="settings-nav-item-Models"]',
       size: 18,
       prependIfMissing: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#AF52DE' } },
-        { tag: 'path', attrs: { d: 'M10.8 5.8l1.15 3.1 3.1 1.15-3.1 1.15-1.15 3.1-1.15-3.1-3.1-1.15 3.1-1.15 1.15-3.1z', fill: '#FFFFFF' } },
-        { tag: 'path', attrs: { d: 'M16 13.5l.6 1.65 1.65.6-1.65.6-.6 1.65-.6-1.65-1.65-.6 1.65-.6.6-1.65z', fill: '#FFFFFF', opacity: '0.9' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M10.75 6.3l1.1 2.95 2.95 1.1-2.95 1.1-1.1 2.95-1.1-2.95-2.95-1.1 2.95-1.1 1.1-2.95Z', fill: 'currentColor', 'fill-opacity': '0.24', stroke: 'currentColor', 'stroke-width': '1.3', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M15.9 13.4l.58 1.6 1.6.58-1.6.58-.58 1.6-.58-1.6-1.6-.58 1.6-.58.58-1.6Z', fill: 'currentColor' } },
+      ]),
     },
     {
       selector: '[data-testid="settings-nav-item-Browser"]',
       size: 18,
       prependIfMissing: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#0A84FF' } },
-        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '5.5', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.6' } },
-        { tag: 'polygon', attrs: { points: '14.6,9.4 13,13 9.4,14.6 11,11', fill: '#FFFFFF' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '5.3', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.55' } },
+        { tag: 'polygon', attrs: { points: '14.5,9.5 13,13 9.5,14.5 11,11', fill: 'currentColor' } },
+      ]),
     },
     {
       selector: '[data-testid="settings-nav-item-Environment"], [data-testid="settings-nav-item-Credentials"]',
       size: 18,
       prependIfMissing: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#00C7BE' } },
-        { tag: 'path', attrs: { d: 'M7 9.2l2.8 2.8L7 14.8M11.6 15.2h5.2', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.85', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M7.2 9.2l2.7 2.8-2.7 2.8M11.6 15h4.9', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="settings-nav-item-Conversations"]',
       size: 18,
       prependIfMissing: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#34C759' } },
-        { tag: 'path', attrs: { d: 'M6.8 8.2a2 2 0 0 1 2-2h6.4a2 2 0 0 1 2 2v4.8a2 2 0 0 1-2 2h-3.6L8.4 17.6V15h-.6a2 2 0 0 1-1-1.8V8.2Z', fill: '#FFFFFF' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M6.8 8.3a2 2 0 0 1 2-2h6.4a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2h-3.5l-2.9 2.35V14.8h-.2a1.8 1.8 0 0 1-1.8-1.8V8.3Z', fill: 'currentColor', 'fill-opacity': '0.16', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M9.5 10.2h5M9.5 12.4h3.2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.35', 'stroke-linecap': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="settings-nav-item-Provide Feedback"]',
       size: 18,
       prependIfMissing: true,
-      nodes: [
-        { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#30B0C7' } },
-        { tag: 'path', attrs: { d: 'M12 17.2s-5.2-3.2-5.2-6.7a3 3 0 0 1 5.2-2 3 3 0 0 1 5.2 2c0 3.5-5.2 6.7-5.2 6.7Z', fill: '#FFFFFF' } },
-      ],
+      nodes: makeGlassBadgeNodes([
+        { tag: 'path', attrs: { d: 'M12 16.9s-4.85-3-4.85-6.25a2.8 2.8 0 0 1 4.85-1.88 2.8 2.8 0 0 1 4.85 1.88c0 3.25-4.85 6.25-4.85 6.25Z', fill: 'currentColor', 'fill-opacity': '0.2', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linejoin': 'round' } },
+      ]),
     },
     {
       selector: '[data-testid="sidebar-add-project-button"]',
       size: 15,
       nodes: [
-        { tag: 'path', attrs: { d: 'M3.2 7.5A1.8 1.8 0 0 1 5 5.7h3.2c.55 0 1.07.24 1.43.65l.92 1.05H19a1.8 1.8 0 0 1 1.8 1.8v7.6a1.8 1.8 0 0 1-1.8 1.8H5a1.8 1.8 0 0 1-1.8-1.8V7.5Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M3.2 7.5A1.9 1.9 0 0 1 5.1 5.6h3.1c.55 0 1.07.24 1.43.65l.92 1.05H18.9a1.9 1.9 0 0 1 1.9 1.9v7.4a1.9 1.9 0 0 1-1.9 1.9H5.1a1.9 1.9 0 0 1-1.9-1.9V7.5Z', fill: 'currentColor', 'fill-opacity': '0.09', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linejoin': 'round' } },
         { tag: 'path', attrs: { d: 'M12 10.6v4.6M9.7 12.9h4.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
       ],
     },
@@ -674,23 +770,23 @@
       selector: 'button:is([aria-label="New Conversation in Project"], [data-ag-orig-aria-label="New Conversation in Project"])',
       size: 14,
       nodes: [
-        { tag: 'path', attrs: { d: 'M12 5.5v13M5.5 12h13', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.85', 'stroke-linecap': 'round' } },
+        { tag: 'path', attrs: { d: 'M12 5.6v12.8M5.6 12h12.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
       ],
     },
     {
       selector: 'button:is([aria-label="Project options"], [data-ag-orig-aria-label="Project options"]), [data-testid="conversation-kebab"]',
       size: 14,
       nodes: [
-        { tag: 'circle', attrs: { cx: '6.2', cy: '12', r: '1.45', fill: 'currentColor' } },
-        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '1.45', fill: 'currentColor' } },
-        { tag: 'circle', attrs: { cx: '17.8', cy: '12', r: '1.45', fill: 'currentColor' } },
+        { tag: 'circle', attrs: { cx: '6.2', cy: '12', r: '1.4', fill: 'currentColor' } },
+        { tag: 'circle', attrs: { cx: '12', cy: '12', r: '1.4', fill: 'currentColor' } },
+        { tag: 'circle', attrs: { cx: '17.8', cy: '12', r: '1.4', fill: 'currentColor' } },
       ],
     },
     {
       selector: '[data-testid="conversation-archive-button"]',
       size: 14,
       nodes: [
-        { tag: 'rect', attrs: { x: '4.2', y: '5.2', width: '15.6', height: '3.6', rx: '1', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65' } },
+        { tag: 'rect', attrs: { x: '4.2', y: '5.2', width: '15.6', height: '3.6', rx: '1.1', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.65' } },
         { tag: 'path', attrs: { d: 'M5.6 8.8v8.4a1.6 1.6 0 0 0 1.6 1.6h9.6a1.6 1.6 0 0 0 1.6-1.6V8.8M10 12.6h4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round' } },
       ],
     },
@@ -698,7 +794,7 @@
       selector: '[data-testid="conversation-pin-button"]',
       size: 14,
       nodes: [
-        { tag: 'path', attrs: { d: 'M9 4.8h6l-1 4.6 2.5 2.4v1.4H12.8v5.6l-.8 1.2-.8-1.2v-5.6H7.5v-1.4L10 9.4 9 4.8Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.55', 'stroke-linejoin': 'round' } },
+        { tag: 'path', attrs: { d: 'M9 4.8h6l-1 4.6 2.5 2.4v1.4H12.8v5.6l-.8 1.2-.8-1.2v-5.6H7.5v-1.4L10 9.4 9 4.8Z', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linejoin': 'round' } },
       ],
     },
   ];
@@ -956,20 +1052,20 @@
       replacePairedSvg(origSvg, size, match.nodes, match.key, match.mirror);
     }
 
-    // Dedicated Apple HIG icon badge in Settings sidebar
+    // Dedicated Apple HIG Liquid Glass prism emblem in Settings sidebar
     const appleNavBtn = document.getElementById('ag-settings-nav-btn');
     if (appleNavBtn) {
       appleNavBtn.querySelectorAll('svg[data-apple-sf-icon="1"]:not([data-apple-nav-ico="1"])').forEach((s) => s.remove());
-      if (!appleNavBtn.querySelector('svg[data-apple-nav-ico="1"]')) {
-        const anchor = appleNavBtn.querySelector('svg');
-        const navSvg = createSfSvg(16, [
-          { tag: 'rect', attrs: { x: '1.5', y: '1.5', width: '21', height: '21', rx: '6', fill: '#007AFF' } },
-          { tag: 'path', attrs: { d: 'M12 6.2l1.45 3.6 3.85.3-2.95 2.5.9 3.75L12 14.35l-3.25 2 .9-3.75-2.95-2.5 3.85-.3L12 6.2Z', fill: '#FFFFFF' } },
-        ]);
+      appleNavBtn.querySelectorAll(`svg[data-apple-nav-ico="1"]:not([data-apple-sf-rev="${SF_ICON_REV}"])`).forEach((s) => s.remove());
+      if (!appleNavBtn.querySelector(`svg[data-apple-nav-ico="1"][data-apple-sf-rev="${SF_ICON_REV}"]`)) {
+        const anchor = appleNavBtn.querySelector('svg:not([data-apple-sf-icon="1"])');
+        const navSvg = createSfSvg(18, APPLE_HIG_PRISM_NODES);
         navSvg.setAttribute('data-apple-nav-ico', '1');
         if (anchor && anchor.parentNode) {
           anchor.style.display = 'none';
           anchor.parentNode.insertBefore(navSvg, anchor.nextSibling);
+        } else {
+          appleNavBtn.insertBefore(navSvg, appleNavBtn.firstChild || null);
         }
       }
     }
@@ -1447,6 +1543,286 @@
     }
   }
 
+  function makeConvexLensDataUrl(w, h, rFrac, bezelFrac) {
+    try {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      if (!ctx) return '';
+      const img = ctx.createImageData(w, h);
+      const d = img.data;
+      const hw = w / 2;
+      const hh = h / 2;
+      const minSide = Math.min(w, h);
+      const r = minSide * rFrac;
+      const bezel = minSide * bezelFrac;
+      const bx = hw - r;
+      const by = hh - r;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const px = x + 0.5 - hw;
+          const py = y + 0.5 - hh;
+          const qx = Math.abs(px) - bx;
+          const qy = Math.abs(py) - by;
+          let sdf;
+          let nx = 0;
+          let ny = 0;
+          if (qx > 0 && qy > 0) {
+            const dist = Math.hypot(qx, qy);
+            sdf = dist - r;
+            if (dist > 1e-4) {
+              nx = (qx / dist) * Math.sign(px);
+              ny = (qy / dist) * Math.sign(py);
+            }
+          } else if (qx > qy) {
+            sdf = qx - r;
+            nx = Math.sign(px);
+          } else {
+            sdf = qy - r;
+            ny = Math.sign(py);
+          }
+          const dEdge = -sdf;
+          let dx = 0;
+          let dy = 0;
+          if (dEdge >= 0 && dEdge < bezel) {
+            const t = 1 - dEdge / bezel;
+            const smooth = t * t * (3 - 2 * t);
+            const mag = Math.pow(smooth, 1.35) * (1 - 0.14 * Math.pow(t, 8));
+            dx = -nx * mag;
+            dy = -ny * mag;
+          }
+          const idx = (y * w + x) * 4;
+          d[idx] = Math.max(0, Math.min(255, Math.round(128 + dx * 127)));
+          d[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + dy * 127)));
+          d[idx + 2] = 128;
+          d[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return c.toDataURL('image/png');
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function ensureLiquidGlassSvgFilters() {
+    if (document.getElementById('ag-apple-lg-svg')) return;
+    const root = document.documentElement || document.body;
+    if (!root) return;
+    if (!STATE.lgLensMaps) {
+      STATE.lgLensMaps = {
+        pill: makeConvexLensDataUrl(256, 96, 0.48, 0.34),
+        card: makeConvexLensDataUrl(256, 160, 0.22, 0.22),
+      };
+    }
+    if (!STATE.lgLensMaps.pill || !STATE.lgLensMaps.card) return;
+    const svg = document.createElementNS(SF_SVG_NS, 'svg');
+    svg.id = 'ag-apple-lg-svg';
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.style.cssText = 'position:fixed;width:0;height:0;overflow:hidden;pointer-events:none;z-index:-1;';
+    const defs = document.createElementNS(SF_SVG_NS, 'defs');
+    const specs = [
+      { id: 'ag-lg-lens-pill', href: STATE.lgLensMaps.pill, scale: '14' },
+      { id: 'ag-lg-lens-pill-clear', href: STATE.lgLensMaps.pill, scale: '21' },
+      { id: 'ag-lg-lens-card', href: STATE.lgLensMaps.card, scale: '13' },
+      { id: 'ag-lg-lens-card-clear', href: STATE.lgLensMaps.card, scale: '20' },
+    ];
+    for (const sp of specs) {
+      const filter = document.createElementNS(SF_SVG_NS, 'filter');
+      filter.id = sp.id;
+      filter.setAttribute('x', '0%');
+      filter.setAttribute('y', '0%');
+      filter.setAttribute('width', '100%');
+      filter.setAttribute('height', '100%');
+      filter.setAttribute('color-interpolation-filters', 'sRGB');
+      const feImg = document.createElementNS(SF_SVG_NS, 'feImage');
+      feImg.setAttribute('href', sp.href);
+      feImg.setAttribute('preserveAspectRatio', 'none');
+      feImg.setAttribute('result', 'lensMap');
+      const feDisp = document.createElementNS(SF_SVG_NS, 'feDisplacementMap');
+      feDisp.setAttribute('in', 'SourceGraphic');
+      feDisp.setAttribute('in2', 'lensMap');
+      feDisp.setAttribute('scale', sp.scale);
+      feDisp.setAttribute('xChannelSelector', 'R');
+      feDisp.setAttribute('yChannelSelector', 'G');
+      filter.appendChild(feImg);
+      filter.appendChild(feDisp);
+      defs.appendChild(filter);
+    }
+    svg.appendChild(defs);
+    root.appendChild(svg);
+  }
+
+  const LG_GLINT_SELECTOR = [
+    '.surface-composer > .surface-composer-card',
+    '.agy-scroll-bottom',
+    '.apple-ctx-pill',
+    '[data-testid="media-modal-zoom-controls"]',
+    'div:has(> [data-testid="open-editor-single"])',
+    '[data-side-panel-strip="true"]:has(.agy-aux-tab)',
+    'div:has(> [data-testid="toggle-aux-sidebar"])',
+  ].join(',');
+
+  function clearLitGlassEl() {
+    if (STATE.lgLitEl) {
+      try { STATE.lgLitEl.removeAttribute('data-lg-lit'); } catch (_) {}
+      STATE.lgLitEl = null;
+    }
+  }
+
+  function bindLiquidGlassPointerGlow() {
+    if (STATE.lgPointerBound) return;
+    STATE.lgPointerBound = true;
+    let rafId = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let lastTarget = null;
+    const flush = () => {
+      rafId = 0;
+      const html = document.documentElement;
+      if (html.getAttribute('data-apple-hig') !== '1' || html.getAttribute('data-apple-glass') !== 'on') {
+        clearLitGlassEl();
+        return;
+      }
+      const raw = lastTarget;
+      let hit = null;
+      if (raw && typeof raw.closest === 'function') {
+        try { hit = raw.closest(LG_GLINT_SELECTOR); } catch (_) {}
+      }
+      if (!hit) {
+        clearLitGlassEl();
+        return;
+      }
+      if (STATE.lgLitEl && STATE.lgLitEl !== hit) {
+        clearLitGlassEl();
+      }
+      const r = hit.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        hit.style.setProperty('--lg-x', `${Math.round(lastX - r.left)}px`);
+        hit.style.setProperty('--lg-y', `${Math.round(lastY - r.top)}px`);
+        hit.setAttribute('data-lg-lit', '1');
+        STATE.lgLitEl = hit;
+      }
+    };
+    document.addEventListener(
+      'pointermove',
+      (ev) => {
+        lastX = ev.clientX;
+        lastY = ev.clientY;
+        lastTarget = ev.target;
+        if (!rafId) rafId = requestAnimationFrame(flush);
+      },
+      { passive: true }
+    );
+    document.documentElement.addEventListener('pointerleave', clearLitGlassEl, { passive: true });
+  }
+
+  function syncFloatingComposerHeight() {
+    const html = document.documentElement;
+    const active = html.getAttribute('data-apple-hig') === '1' && html.getAttribute('data-apple-glass') === 'on';
+    const convs = document.querySelectorAll('[data-testid="conversation-view"]');
+    if (!active || convs.length === 0) {
+      if (STATE.composerRo) {
+        try { STATE.composerRo.disconnect(); } catch (_) {}
+        STATE.composerRo = null;
+        STATE.composerObservedSet = null;
+      }
+      convs.forEach((c) => {
+        c.style.removeProperty('--apple-composer-h');
+      });
+      return;
+    }
+    if (typeof ResizeObserver === 'function' && !STATE.composerRo) {
+      STATE.composerObservedSet = new WeakSet();
+      STATE.composerRo = new ResizeObserver(() => {
+        syncFloatingComposerHeight();
+      });
+    }
+    convs.forEach((conv) => {
+      let wrap = null;
+      try {
+        wrap = conv.querySelector(':scope > div:has(.surface-composer)');
+      } catch (_) {}
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const h = Number(rect.height.toFixed(2));
+      if (h > 40) {
+        const val = `${h}px`;
+        if (conv.style.getPropertyValue('--apple-composer-h') !== val) {
+          conv.style.setProperty('--apple-composer-h', val);
+        }
+      }
+      if (STATE.composerRo && STATE.composerObservedSet && !STATE.composerObservedSet.has(wrap)) {
+        STATE.composerObservedSet.add(wrap);
+        try { STATE.composerRo.observe(wrap); } catch (_) {}
+      }
+    });
+  }
+
+  function syncSidebarHeaderWidth() {
+    const html = document.documentElement;
+    const active = html.getAttribute('data-apple-hig') === '1';
+    const shell = document.querySelector('.agy-inset-shell');
+    if (!active) {
+      if (STATE.sidebarRo) {
+        try { STATE.sidebarRo.disconnect(); } catch (_) {}
+        STATE.sidebarRo = null;
+        STATE.sidebarObservedEl = null;
+      }
+      if (shell) {
+        shell.removeAttribute('data-apple-sidebar-open');
+        shell.style.removeProperty('--apple-sidebar-w');
+      }
+      return;
+    }
+    if (!shell) return;
+    const sb = document.querySelector('div[aria-label="Sidebar"], div[data-ag-orig-aria-label="Sidebar"]');
+    const sbHost = sb ? (sb.closest('[data-testid="sidebar-split"] > div') || sb) : null;
+    const updateW = () => {
+      const curShell = document.querySelector('.agy-inset-shell');
+      if (!curShell) return;
+      if (!sb || !sb.isConnected || !sbHost || !sbHost.isConnected) {
+        curShell.setAttribute('data-apple-sidebar-open', '0');
+        curShell.style.removeProperty('--apple-sidebar-w');
+        return;
+      }
+      let visible = true;
+      try {
+        const cs = getComputedStyle(sbHost);
+        if (cs && (cs.visibility === 'hidden' || cs.display === 'none')) visible = false;
+      } catch (_) {}
+      const hostRect = sbHost.getBoundingClientRect();
+      const sbRect = sb.getBoundingClientRect();
+      const w = visible ? Math.round(Math.min(hostRect.width, Math.max(0, sbRect.right))) : 0;
+      if (w >= 140) {
+        curShell.style.setProperty('--apple-sidebar-w', `${w}px`);
+        curShell.setAttribute('data-apple-sidebar-open', '1');
+      } else {
+        curShell.setAttribute('data-apple-sidebar-open', '0');
+        curShell.style.removeProperty('--apple-sidebar-w');
+      }
+    };
+    updateW();
+    if (!sbHost) {
+      if (STATE.sidebarRo) {
+        try { STATE.sidebarRo.disconnect(); } catch (_) {}
+        STATE.sidebarRo = null;
+        STATE.sidebarObservedEl = null;
+      }
+      return;
+    }
+    if (typeof ResizeObserver === 'function' && STATE.sidebarObservedEl !== sbHost) {
+      if (STATE.sidebarRo) {
+        try { STATE.sidebarRo.disconnect(); } catch (_) {}
+      }
+      STATE.sidebarObservedEl = sbHost;
+      STATE.sidebarRo = new ResizeObserver(updateW);
+      STATE.sidebarRo.observe(sbHost);
+    }
+  }
+
   function applyThemeState() {
     const boot = STATE.boot;
     if (!boot || !isAntigravityHost()) return;
@@ -1458,9 +1834,11 @@
       html.removeAttribute('data-apple-hig');
       html.removeAttribute('data-apple-preset');
       html.removeAttribute('data-apple-glass');
+      html.removeAttribute('data-apple-glass-style');
       html.removeAttribute('data-apple-motion');
       html.removeAttribute('data-apple-syntax');
       html.removeAttribute('data-apple-ctx-pill');
+      clearLitGlassEl();
       const nativeScheme = html.style ? html.style.colorScheme : '';
       if (STATE.origHtmlClasses) {
         restoreThemeClasses(html, STATE.origHtmlClasses);
@@ -1501,10 +1879,18 @@
       ensureStyleEl('apple-hig-user-style', boot.customCss || '');
       html.setAttribute('data-apple-hig', '1');
       html.setAttribute('data-apple-preset', active);
-      html.setAttribute('data-apple-glass', cfg.liquidGlass === false ? 'off' : 'on');
+      const glassOn = cfg.liquidGlass !== false;
+      html.setAttribute('data-apple-glass', glassOn ? 'on' : 'off');
+      html.setAttribute('data-apple-glass-style', normalizeGlassStyle(cfg.glassStyle));
       html.setAttribute('data-apple-motion', cfg.springMotion === false ? 'off' : 'on');
       html.setAttribute('data-apple-syntax', cfg.xcodeSyntax === false ? 'off' : 'on');
       html.setAttribute('data-apple-ctx-pill', cfg.contextPill === false ? 'off' : 'on');
+      if (glassOn) {
+        ensureLiquidGlassSvgFilters();
+        bindLiquidGlassPointerGlow();
+      } else {
+        clearLitGlassEl();
+      }
 
       const isDark = DARK_PRESETS.has(active);
       syncThemeClasses(html, isDark);
@@ -1518,6 +1904,8 @@
     }
 
     syncAppleSfIcons();
+    syncFloatingComposerHeight();
+    syncSidebarHeaderWidth();
     syncSettingsCardUI();
     syncContextCapsule();
   }
@@ -1662,6 +2050,19 @@
         const ctxNote = panel.querySelector('[data-apple-ctx-replaced="1"]');
         if (ctxNote) ctxNote.style.display = codexActive ? '' : 'none';
       }
+    });
+
+    const glassOn = cfg.liquidGlass !== false;
+    const curGlassStyle = normalizeGlassStyle(cfg.glassStyle);
+    const glassStyleRow = panel.querySelector('[data-apple-glass-style-row="1"]');
+    if (glassStyleRow) {
+      glassStyleRow.style.display = glassOn ? '' : 'none';
+    }
+    panel.querySelectorAll('[data-apple-glass-style-btn]').forEach((btn) => {
+      const id = btn.getAttribute('data-apple-glass-style-btn');
+      const on = id === curGlassStyle;
+      btn.setAttribute('data-active', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
     const sub = panel.querySelector('[data-apple-sub]');
@@ -1930,13 +2331,53 @@
     fxHint.textContent = s.secEffectsHint;
     const secB = buildCollapsibleSection('effects', s.secEffects, fxHint, false);
 
-    const primarySwitches = [
-      { key: 'liquidGlass', label: s.swLiquidGlass, desc: s.swLiquidGlassDesc },
-      { key: 'xcodeSyntax', label: s.swXcodeSyntax, desc: s.swXcodeSyntaxDesc },
+    const liquidRow = buildStandardSwitchRow({ key: 'liquidGlass', label: s.swLiquidGlass, desc: s.swLiquidGlassDesc });
+    secB.card.appendChild(liquidRow);
+
+    // macOS 27 Glass Finish segmented selector (Clear / Standard / Tinted)
+    const finishRow = document.createElement('div');
+    finishRow.className = 'ag-s-row apple-glass-style-row';
+    finishRow.setAttribute('data-apple-glass-style-row', '1');
+    const finishMain = document.createElement('div');
+    finishMain.className = 'ag-s-row-main';
+    const finishInfo = document.createElement('div');
+    finishInfo.className = 'ag-s-row-info';
+    const finishLbl = document.createElement('div');
+    finishLbl.className = 'ag-s-row-label';
+    finishLbl.textContent = s.glassFinishLabel;
+    const finishDesc = document.createElement('div');
+    finishDesc.className = 'ag-s-row-desc';
+    finishDesc.textContent = s.glassFinishDesc;
+    finishInfo.appendChild(finishLbl);
+    finishInfo.appendChild(finishDesc);
+    const finishSeg = document.createElement('div');
+    finishSeg.className = 'apple-glass-seg';
+    finishSeg.setAttribute('role', 'group');
+    finishSeg.setAttribute('aria-label', s.glassFinishLabel);
+    const finishOpts = [
+      { id: 'clear', label: s.glassClear },
+      { id: 'standard', label: s.glassStandard },
+      { id: 'tinted', label: s.glassTinted },
     ];
-    for (const item of primarySwitches) {
-      secB.card.appendChild(buildStandardSwitchRow(item));
+    for (const fo of finishOpts) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'apple-glass-seg-btn';
+      b.setAttribute('data-apple-glass-style-btn', fo.id);
+      b.textContent = fo.label;
+      b.addEventListener('click', () => {
+        const prev = Object.assign({}, STATE.boot?.config || {});
+        prev.glassStyle = fo.id;
+        persistConfig(prev);
+      });
+      finishSeg.appendChild(b);
     }
+    finishMain.appendChild(finishInfo);
+    finishMain.appendChild(finishSeg);
+    finishRow.appendChild(finishMain);
+    secB.card.appendChild(finishRow);
+
+    secB.card.appendChild(buildStandardSwitchRow({ key: 'xcodeSyntax', label: s.swXcodeSyntax, desc: s.swXcodeSyntaxDesc }));
 
     // Tier 2 Collapsible Sub-option inside Effects
     const advRow = document.createElement('div');
@@ -1980,6 +2421,7 @@
         existing.getAttribute('data-apple-lang') === curLang &&
         existing.querySelector('[data-apple-preset-btn="auto"]') &&
         existing.querySelector('input.ag-s-switch[data-apple-switch="liquidGlass"]') &&
+        existing.querySelector('[data-apple-glass-style-btn="standard"]') &&
         !existing.querySelector('input.ag-s-switch[data-apple-switch="confirmHud"]')
       ) {
         syncSettingsCardUI();
@@ -2642,6 +3084,8 @@
     STATE.applyTheme = applyThemeState;
     STATE.tryMountSettings = tryMountSettingsCard;
     STATE.syncIcons = syncAppleSfIcons;
+    STATE.syncComposer = syncFloatingComposerHeight;
+    STATE.syncSidebarHeader = syncSidebarHeaderWidth;
     STATE.syncContext = syncContextCapsule;
     STATE.syncConfirm = syncConfirmationHud;
 
@@ -2676,6 +3120,8 @@
           }
           if (STATE.tryMountSettings) STATE.tryMountSettings();
           if (STATE.syncIcons) STATE.syncIcons();
+          if (STATE.syncComposer) STATE.syncComposer();
+          if (STATE.syncSidebarHeader) STATE.syncSidebarHeader();
           if (STATE.syncContext) STATE.syncContext();
           if (STATE.syncConfirm) STATE.syncConfirm();
         });
@@ -2687,8 +3133,11 @@
       document.addEventListener(
         'click',
         () => {
-          if (typeof requestAnimationFrame === 'function' && STATE.syncIcons) {
-            requestAnimationFrame(() => STATE.syncIcons());
+          if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(() => {
+              if (STATE.syncIcons) STATE.syncIcons();
+              if (STATE.syncSidebarHeader) STATE.syncSidebarHeader();
+            });
           }
         },
         true
@@ -2700,6 +3149,8 @@
         if (!STATE.boot || !isAntigravityHost()) return;
         if (document.documentElement.getAttribute('data-apple-hig') !== '1') return;
         if (STATE.syncIcons) STATE.syncIcons();
+        if (STATE.syncComposer) STATE.syncComposer();
+        if (STATE.syncSidebarHeader) STATE.syncSidebarHeader();
         if (STATE.syncContext) STATE.syncContext();
         if (STATE.syncConfirm) STATE.syncConfirm();
         if (STATE.tryMountSettings) STATE.tryMountSettings();
@@ -2766,6 +3217,7 @@
     darkPreset: 'apple-midnight',
     followSystem: false,
     liquidGlass: true,
+    glassStyle: 'standard',
     springMotion: true,
     xcodeSyntax: true,
     confirmHud: false,
