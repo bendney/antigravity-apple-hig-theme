@@ -428,6 +428,11 @@
       }
 
       function isZhUi() {
+        const htmlLang =
+          typeof document !== 'undefined' && document.documentElement
+            ? String(document.documentElement.lang || '').trim().toLowerCase()
+            : '';
+        if (htmlLang) return htmlLang.startsWith('zh');
         return Boolean(MODULES.i18n);
       }
 

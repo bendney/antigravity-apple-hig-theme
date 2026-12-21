@@ -21,8 +21,8 @@
       "bytes": 2123
     },
     "daemon/paths.mjs": {
-      "sha256": "4dda16850e718d91a32cfe8a2ba0386250f75022c9ca2deb206dae8795b9b454",
-      "bytes": 27555
+      "sha256": "842ef5ab838bb3d052d45be39322da92585bf00d056aa4fc0b4f0e24b94c4ce9",
+      "bytes": 27568
     },
     "daemon/prompt-suggest.mjs": {
       "sha256": "fe346ce102abb5d9a1ac76d68e8e7e054380ab2f042c7b3c2255a2c05be52407",
@@ -97,8 +97,8 @@
       "bytes": 67475
     },
     "runtime/55-quota-ui.js": {
-      "sha256": "138ab11a8b061a80851784cb191d7dab90226f3f481cecee22f43466997549c9",
-      "bytes": 45149
+      "sha256": "00f2163d0a4dd3e760e077e78c6dfd26680c0e4163f9c13e31062f00bb0a9c45",
+      "bytes": 45397
     },
     "runtime/60-i18n-engine.js": {
       "sha256": "f4f5241e5a8b7e97194ef18901c10d696921c62a47a2223d34fb4beb35bac726",
@@ -109,12 +109,12 @@
       "bytes": 13183
     },
     "runtime/75-settings-ui.js": {
-      "sha256": "4429b648049eae1c382063cdf66744a1566fb4ed6842b3b740f58a18d35426af",
-      "bytes": 103401
+      "sha256": "3c54ce525bb348888018439ada3ee5abe410312adf5767b90c783939a2f14140",
+      "bytes": 102760
     },
     "runtime/80-apple-hig.js": {
-      "sha256": "2e08fc7c4759015fe2dfc01bbe9d3f6584fd0b1d253651c80c702e89b3ec7195",
-      "bytes": 144419
+      "sha256": "1c9c8f4e4cd23c949f19c020ec7bf05e3b9271ab798dc221c85a569a3097a198",
+      "bytes": 146420
     },
     "runtime/90-tail.js": {
       "sha256": "958cf7de0f460f4dc3ab0fdd6e4efd1061682e226ef2bdf2f00ca98fc15401c0",
@@ -153,8 +153,8 @@
       "bytes": 30590
     },
     "styles/50-apple-hig.css": {
-      "sha256": "ef0c1abd6a8a817ee2dca9bdfaa92fa245edb7100bb37e34d47f0039fbafeb3b",
-      "bytes": 194967
+      "sha256": "2b54a35a4f85345d67c5c62636cb455405676233138c292ec7758fe56d7b2278",
+      "bytes": 197483
     }
   }
 }

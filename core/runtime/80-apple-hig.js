@@ -29,6 +29,7 @@
 
   const PRESET_OPTIONS = [
     { id: 'native', labelZh: '原版', labelEn: 'Native' },
+    { id: 'enhance', labelZh: '跟随原生', labelEn: 'Follow Native' },
     { id: 'auto', labelZh: '跟随系统', labelEn: 'Auto' },
     { id: 'apple-light', labelZh: 'Mint 薄荷', labelEn: 'Mint' },
     { id: 'apple-sand', labelZh: 'Peach 蜜桃', labelEn: 'Peach' },
@@ -46,6 +47,11 @@
   }
 
   function isAppleZh() {
+    const htmlLang =
+      typeof document !== 'undefined' && document.documentElement
+        ? String(document.documentElement.lang || '').trim().toLowerCase()
+        : '';
+    if (htmlLang) return htmlLang.startsWith('zh');
     if (typeof window.__ag_is_zh_ui === 'function') {
       try { return Boolean(window.__ag_is_zh_ui()); } catch (_) {}
     }
@@ -68,6 +74,7 @@
         secAppearance: 'Apple 主题外观',
         subNative: '官方原版',
         subAutoPrefix: '跟随系统 · ',
+        subEnhance: '跟随原生主题 · 保留液态玻璃 / 图标 / 布局',
         subFixedPrefix: '固定 · ',
         mutexTitle: '原生外观接管说明',
         mutexBody: '当前由 Apple HIG 主题接管界面外观，原生「Appearance」页中的 Theme / Light Theme / Dark Theme 选项已自动隐藏；切回「原版」即可恢复编辑。',
@@ -126,6 +133,7 @@
       secAppearance: 'Apple Theme Appearance',
       subNative: 'Official Native',
       subAutoPrefix: 'Auto · ',
+      subEnhance: 'Follow Native Theme · Glass / Icons / Layout ON',
       subFixedPrefix: 'Fixed · ',
       mutexTitle: 'Native Appearance Takeover',
       mutexBody: 'Apple HIG currently manages app appearance, so native Theme / Light Theme / Dark Theme controls in the Appearance tab are hidden. Switch back to Native to edit them.',
@@ -181,7 +189,7 @@
   }
 
   const SF_SVG_NS = 'http://www.w3.org/2000/svg';
-  const SF_ICON_REV = '10';
+  const SF_ICON_REV = '12';
 
   const PRECISION_GEAR_D =
     'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z';
@@ -199,17 +207,6 @@
           fill: 'var(--apple-ico-bg, color-mix(in srgb, currentColor 14%, transparent))',
           stroke: 'var(--apple-ico-border, color-mix(in srgb, currentColor 26%, transparent))',
           'stroke-width': '0.9',
-          'data-apple-glass-plate': '1',
-        },
-      },
-      {
-        tag: 'path',
-        attrs: {
-          d: 'M7.1 2.6h9.8',
-          fill: 'none',
-          stroke: 'var(--apple-ico-spec, rgba(255, 255, 255, 0.78))',
-          'stroke-width': '0.85',
-          'stroke-linecap': 'round',
           'data-apple-glass-plate': '1',
         },
       },
@@ -239,16 +236,6 @@
         fill: 'var(--apple-folder-body, color-mix(in srgb, var(--primary, #0D9488) 16%, var(--card, #FFFFFF)))',
         stroke: 'var(--apple-folder-stroke, color-mix(in srgb, var(--primary, #0D9488) 56%, transparent))',
         'stroke-width': '1.05',
-      },
-    },
-    {
-      tag: 'path',
-      attrs: {
-        d: 'M5.2 9.55h13.6',
-        fill: 'none',
-        stroke: 'var(--apple-folder-specular, rgba(255, 255, 255, 0.84))',
-        'stroke-width': '0.9',
-        'stroke-linecap': 'round',
       },
     },
   ];
@@ -475,16 +462,6 @@
         {
           tag: 'path',
           attrs: {
-            d: 'M8.2 4.15a8.4 8.4 0 0 1 7.6 0',
-            fill: 'none',
-            stroke: 'var(--apple-ico-spec, rgba(255, 255, 255, 0.82))',
-            'stroke-width': '0.9',
-            'stroke-linecap': 'round',
-          },
-        },
-        {
-          tag: 'path',
-          attrs: {
             d: 'M12 8.1v7.8M8.1 12h7.8',
             fill: 'none',
             stroke: 'currentColor',
@@ -557,14 +534,14 @@
       ],
     },
     {
-      selector: 'button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"])',
+      selector: 'button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"], [aria-label="添加上下文"], [data-testid="add-context-button"])',
       size: 16,
       nodes: [
         { tag: 'path', attrs: { d: 'M12 5.6v12.8M5.6 12h12.8', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round' } },
       ],
     },
     {
-      selector: 'button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"])',
+      selector: 'button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"], [aria-label="录制语音备忘录"])',
       size: 16,
       nodes: [
         { tag: 'rect', attrs: { x: '9.1', y: '3.8', width: '5.8', height: '10', rx: '2.9', fill: 'currentColor', 'fill-opacity': '0.12', stroke: 'currentColor', 'stroke-width': '1.65' } },
@@ -613,7 +590,7 @@
       ]),
     },
     {
-      selector: '[data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]), [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"])',
+      selector: '[data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"], [aria-label="复制"]), [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"], [aria-label="复制"])',
       size: 15,
       nodes: [
         { tag: 'rect', attrs: { x: '8.5', y: '8.5', width: '10.5', height: '11.5', rx: '2.4', fill: 'currentColor', 'fill-opacity': '0.1', stroke: 'currentColor', 'stroke-width': '1.65' } },
@@ -629,14 +606,14 @@
       ],
     },
     {
-      selector: 'button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"])',
+      selector: 'button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"], [aria-label="答得好"])',
       size: 15,
       nodes: [
         { tag: 'path', attrs: { d: 'M7 10.6v8.2M4.5 10.6h2.5v8.2H4.5a1 1 0 0 1-1-1v-6.2a1 1 0 0 1 1-1Zm2.5 0l3.2-6a1.7 1.7 0 0 1 3 .9v3.6h4.2a1.7 1.7 0 0 1 1.67 2l-1 5.6a2 2 0 0 1-1.97 1.65H7', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
       ],
     },
     {
-      selector: 'button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"])',
+      selector: 'button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"], [aria-label="答得不好"])',
       size: 15,
       nodes: [
         { tag: 'path', attrs: { d: 'M7 13.4V5.2M4.5 13.4h2.5V5.2H4.5a1 1 0 0 0-1 1v6.2a1 1 0 0 0 1 1Zm2.5 0l3.2 6a1.7 1.7 0 0 0 3-.9v-3.6h4.2a1.7 1.7 0 0 0 1.67-2l-1-5.6A2 2 0 0 0 16.1 6.5H7', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
@@ -712,6 +689,16 @@
       nodes: makeGlassBadgeNodes([
         { tag: 'path', attrs: { d: 'M10.75 6.3l1.1 2.95 2.95 1.1-2.95 1.1-1.1 2.95-1.1-2.95-2.95-1.1 2.95-1.1 1.1-2.95Z', fill: 'currentColor', 'fill-opacity': '0.24', stroke: 'currentColor', 'stroke-width': '1.3', 'stroke-linejoin': 'round' } },
         { tag: 'path', attrs: { d: 'M15.9 13.4l.58 1.6 1.6.58-1.6.58-.58 1.6-.58-1.6-1.6-.58 1.6-.58.58-1.6Z', fill: 'currentColor' } },
+      ]),
+    },
+    {
+      selector: '[data-testid="settings-nav-item-Usage"]',
+      size: 18,
+      prependIfMissing: true,
+      nodes: makeGlassBadgeNodes([
+        { tag: 'rect', attrs: { x: '6.8', y: '12.2', width: '2.5', height: '4.6', rx: '0.8', fill: 'currentColor', 'fill-opacity': '0.32', stroke: 'currentColor', 'stroke-width': '1.15' } },
+        { tag: 'rect', attrs: { x: '10.75', y: '7.4', width: '2.5', height: '9.4', rx: '0.8', fill: 'currentColor', 'fill-opacity': '0.22', stroke: 'currentColor', 'stroke-width': '1.15' } },
+        { tag: 'rect', attrs: { x: '14.7', y: '10.1', width: '2.5', height: '6.7', rx: '0.8', fill: 'currentColor', 'fill-opacity': '0.32', stroke: 'currentColor', 'stroke-width': '1.15' } },
       ]),
     },
     {
@@ -1509,6 +1496,7 @@
 
   function resolveActivePreset(cfg) {
     if (!cfg || cfg.enabled === false || cfg.preset === 'native') return 'native';
+    if (cfg.preset === 'enhance') return 'enhance';
     if (cfg.followSystem || cfg.preset === 'auto') {
       const osDark = STATE.mediaQuery ? STATE.mediaQuery.matches : false;
       if (osDark) {
@@ -1778,7 +1766,7 @@
       return;
     }
     if (!shell) return;
-    const sb = document.querySelector('div[aria-label="Sidebar"], div[data-ag-orig-aria-label="Sidebar"]');
+    const sb = document.querySelector('div[aria-label="Sidebar"], div[data-ag-orig-aria-label="Sidebar"], div[aria-label="边栏"]');
     const sbHost = sb ? (sb.closest('[data-testid="sidebar-split"] > div') || sb) : null;
     const updateW = () => {
       const curShell = document.querySelector('.agy-inset-shell');
@@ -1833,6 +1821,7 @@
     if (active === 'native') {
       html.removeAttribute('data-apple-hig');
       html.removeAttribute('data-apple-preset');
+      html.removeAttribute('data-apple-tone');
       html.removeAttribute('data-apple-glass');
       html.removeAttribute('data-apple-glass-style');
       html.removeAttribute('data-apple-motion');
@@ -1879,11 +1868,12 @@
       ensureStyleEl('apple-hig-user-style', boot.customCss || '');
       html.setAttribute('data-apple-hig', '1');
       html.setAttribute('data-apple-preset', active);
+      const isEnhance = active === 'enhance';
       const glassOn = cfg.liquidGlass !== false;
       html.setAttribute('data-apple-glass', glassOn ? 'on' : 'off');
       html.setAttribute('data-apple-glass-style', normalizeGlassStyle(cfg.glassStyle));
       html.setAttribute('data-apple-motion', cfg.springMotion === false ? 'off' : 'on');
-      html.setAttribute('data-apple-syntax', cfg.xcodeSyntax === false ? 'off' : 'on');
+      html.setAttribute('data-apple-syntax', !isEnhance && cfg.xcodeSyntax !== false ? 'on' : 'off');
       html.setAttribute('data-apple-ctx-pill', cfg.contextPill === false ? 'off' : 'on');
       if (glassOn) {
         ensureLiquidGlassSvgFilters();
@@ -1892,10 +1882,21 @@
         clearLitGlassEl();
       }
 
-      const isDark = DARK_PRESETS.has(active);
-      syncThemeClasses(html, isDark);
-      if (document.body) {
-        syncThemeClasses(document.body, isDark);
+      if (isEnhance) {
+        // Respect the official/native theme plugin's own light/dark mode & palette
+        const nativeDark =
+          html.style?.colorScheme === 'dark' ||
+          html.classList.contains('dark') ||
+          html.classList.contains('theme-dark') ||
+          (document.body && (document.body.classList.contains('dark') || document.body.classList.contains('theme-dark')));
+        html.setAttribute('data-apple-tone', nativeDark ? 'dark' : 'light');
+      } else {
+        html.removeAttribute('data-apple-tone');
+        const isDark = DARK_PRESETS.has(active);
+        syncThemeClasses(html, isDark);
+        if (document.body) {
+          syncThemeClasses(document.body, isDark);
+        }
       }
     }
 
@@ -2029,7 +2030,7 @@
 
     const mutexWrap = panel.querySelector('[data-ag-subsec="appearanceMutex"]');
     if (mutexWrap) {
-      mutexWrap.style.display = active === 'native' ? 'none' : '';
+      mutexWrap.style.display = active === 'native' || active === 'enhance' ? 'none' : '';
     }
 
     const toggleMap = {
@@ -2042,6 +2043,10 @@
     panel.querySelectorAll('input.ag-s-switch[data-apple-switch]').forEach((sw) => {
       const key = sw.getAttribute('data-apple-switch');
       sw.checked = Boolean(toggleMap[key]);
+      if (key === 'xcodeSyntax') {
+        const synRow = sw.closest('.ag-s-row');
+        if (synRow) synRow.style.display = active === 'enhance' ? 'none' : '';
+      }
       if (key === 'contextPill') {
         const row = sw.closest('.ag-s-row');
         const codexMetricsSw = document.getElementById('ag-s-sw-metrics');
@@ -2071,9 +2076,11 @@
       sub.textContent =
         active === 'native'
           ? s.subNative
-          : (cfg.followSystem || cfg.preset === 'auto')
-            ? `${s.subAutoPrefix}${modeName}`
-            : `${s.subFixedPrefix}${modeName}`;
+          : active === 'enhance'
+            ? s.subEnhance
+            : (cfg.followSystem || cfg.preset === 'auto')
+              ? `${s.subAutoPrefix}${modeName}`
+              : `${s.subFixedPrefix}${modeName}`;
     }
 
     syncAppearanceMutualExclusion(active);
@@ -2086,7 +2093,7 @@
 
     const s = getAppleStrings();
     const note = document.querySelector('[data-apple-mutex-note="1"]');
-    const isNative = active === 'native';
+    const isNative = active === 'native' || active === 'enhance';
     if (note) {
       note.style.display = isNative ? 'none' : 'block';
       note.textContent = isNative ? '' : s.mutexBody;
@@ -2288,6 +2295,10 @@
         if (opt.id === 'native') {
           prev.enabled = false;
           prev.preset = 'native';
+          prev.followSystem = false;
+        } else if (opt.id === 'enhance') {
+          prev.enabled = true;
+          prev.preset = 'enhance';
           prev.followSystem = false;
         } else if (opt.id === 'auto') {
           prev.enabled = true;
@@ -3126,7 +3137,7 @@
           if (STATE.syncConfirm) STATE.syncConfirm();
         });
       });
-      STATE.observer.observe(document.documentElement, { childList: true, subtree: true });
+      STATE.observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['lang'] });
     }
     if (!STATE.clickIconBound) {
       STATE.clickIconBound = true;
@@ -3287,7 +3298,13 @@
   }
 
   if (typeof window.__agAppleHigApply === 'function') {
-    const i18nEnabled = Boolean(typeof MODULES === 'object' && MODULES && MODULES.i18n);
+    const htmlLang =
+      typeof document !== 'undefined' && document.documentElement
+        ? String(document.documentElement.lang || '').trim().toLowerCase()
+        : '';
+    const i18nEnabled = htmlLang
+      ? htmlLang.startsWith('zh')
+      : Boolean(typeof MODULES === 'object' && MODULES && MODULES.i18n);
     window.__agAppleHigApply({ config: cfg, css: '', customCss: '', i18n: i18nEnabled });
   }
 })();

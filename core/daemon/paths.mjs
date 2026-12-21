@@ -193,6 +193,7 @@ export function normalizeFontsConfig(raw) {
 
 const VALID_APPLE_HIG_PRESETS = new Set([
   'native',
+  'enhance',
   'auto',
   'apple-light',
   'apple-sand',

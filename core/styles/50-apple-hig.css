@@ -531,9 +531,9 @@ html[data-apple-hig="1"][data-apple-motion="on"] body[data-agy-theme] :is(
   [data-testid="cascade-system-message-toolbar"] button,
   [data-testid="worked-for-collapsible"],
   [data-testid="diff-view-mode-trigger"],
-  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"]),
-  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"]),
-  button:is([aria-label="Copy code"], [data-ag-orig-aria-label="Copy code"]),
+  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"], [aria-label="添加上下文"], [data-testid="add-context-button"]),
+  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"], [aria-label="录制语音备忘录"]),
+  button:is([aria-label="Copy code"], [data-ag-orig-aria-label="Copy code"], [aria-label="复制代码"]),
   [data-testid="background-task-command-copy"],
   [data-testid="background-task-command-expand-toggle"]
 ):not(:disabled):active {
@@ -652,8 +652,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="best-of-n-inline"],
   [data-testid="best-of-n-forks"],
   [data-testid="orchestrator-mode"],
-  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"]),
-  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"])
+  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"], [aria-label="添加上下文"], [data-testid="add-context-button"]),
+  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"], [aria-label="录制语音备忘录"])
 ) {
   border-radius: 9px !important;
 }
@@ -692,8 +692,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="autonomous-mode-inline"],
   [data-testid="best-of-n-inline"],
   [data-testid="orchestrator-mode"],
-  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"]),
-  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"])
+  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"], [aria-label="添加上下文"], [data-testid="add-context-button"]),
+  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"], [aria-label="录制语音备忘录"])
 ):not(:disabled):hover,
 html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="model-selector-trigger"],
@@ -712,8 +712,8 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
   [data-testid="autonomous-mode-inline"],
   [data-testid="best-of-n-inline"],
   [data-testid="orchestrator-mode"],
-  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"]),
-  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"])
+  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"], [aria-label="添加上下文"], [data-testid="add-context-button"]),
+  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"], [aria-label="录制语音备忘录"])
 ):not(:disabled):hover {
   background-color: rgba(10, 132, 255, 0.18) !important;
   box-shadow: inset 0 0 0 0.5px rgba(64, 156, 255, 0.30) !important;
@@ -1034,39 +1034,39 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
 }
 
 html[data-apple-hig="1"] body[data-agy-theme] :is(
-  [data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]),
-  [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]),
+  [data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"], [aria-label="复制"]),
+  [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"], [aria-label="复制"]),
   [data-testid="revert-button"]
 ):not(:disabled):hover {
   background-color: rgba(0, 113, 227, 0.10) !important;
   color: #0071E3 !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"]):not(:disabled):hover {
+html[data-apple-hig="1"] body[data-agy-theme] button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"], [aria-label="答得好"]):not(:disabled):hover {
   background-color: rgba(52, 199, 89, 0.12) !important;
   color: #1F7E36 !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"]):not(:disabled):hover {
+html[data-apple-hig="1"] body[data-agy-theme] button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"], [aria-label="答得不好"]):not(:disabled):hover {
   background-color: rgba(255, 59, 48, 0.11) !important;
   color: #D70015 !important;
 }
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(
-  [data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]),
-  [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]),
+  [data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"], [aria-label="复制"]),
+  [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"], [aria-label="复制"]),
   [data-testid="revert-button"]
 ):not(:disabled):hover {
   background-color: rgba(10, 132, 255, 0.18) !important;
   color: #409CFF !important;
 }
 
-html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"]):not(:disabled):hover {
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"], [aria-label="答得好"]):not(:disabled):hover {
   background-color: rgba(48, 209, 88, 0.18) !important;
   color: #30D158 !important;
 }
 
-html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"]):not(:disabled):hover {
+html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"], [aria-label="答得不好"]):not(:disabled):hover {
   background-color: rgba(255, 69, 58, 0.18) !important;
   color: #FF6961 !important;
 }
@@ -1989,8 +1989,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="subagent-tab-conversation"],
   [data-testid="subagent-tab-conversation"] *,
   [data-testid="autoscroll-viewport"],
-  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]),
-  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]) *,
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]),
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]) *,
   [data-main-content-body],
   [data-main-content-body] *
 ):not(.monaco-editor):not(.monaco-editor *):not(.xterm):not(.xterm *) {
@@ -2014,8 +2014,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="subagent-tab-conversation"],
   [data-testid="subagent-tab-conversation"] *,
   [data-testid="autoscroll-viewport"],
-  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]),
-  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]) *,
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]),
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]) *,
   [data-main-content-body],
   [data-main-content-body] *
 ):not(.monaco-editor):not(.monaco-editor *):not(.xterm):not(.xterm *)::-webkit-scrollbar {
@@ -2465,16 +2465,16 @@ html[data-apple-hig="1"] :is(
   [data-testid="conversation-pin-button"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="conversation-kebab"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="input-cancel-button"] svg:not([data-apple-sf-icon="1"]),
-  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"]) svg:not([data-apple-sf-icon="1"]),
-  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"]) svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="Add context"], [data-ag-orig-aria-label="Add context"], [aria-label="添加上下文"], [data-testid="add-context-button"]) svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="Record voice memo"], [data-ag-orig-aria-label="Record voice memo"], [aria-label="录制语音备忘录"]) svg:not([data-apple-sf-icon="1"]),
   [data-testid="overview-panel-row-review"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="overview-panel-row-files"] svg:not([data-apple-sf-icon="1"]),
   [data-testid="overview-panel-row-terminal"] svg:not([data-apple-sf-icon="1"]),
-  [data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]) svg:not([data-apple-sf-icon="1"]),
-  [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"]) svg:not([data-apple-sf-icon="1"]),
+  [data-testid="cascade-system-message-toolbar"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"], [aria-label="复制"]) svg:not([data-apple-sf-icon="1"]),
+  [data-testid="user-message-actions"] button:is([aria-label="Copy"], [data-ag-orig-aria-label="Copy"], [aria-label="复制"]) svg:not([data-apple-sf-icon="1"]),
   [data-testid="user-message-actions"] [data-testid="revert-button"] svg:not([data-apple-sf-icon="1"]),
-  button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"]) svg:not([data-apple-sf-icon="1"]),
-  button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"]) svg:not([data-apple-sf-icon="1"])
+  button:is([aria-label="Good response"], [data-ag-orig-aria-label="Good response"], [aria-label="答得好"]) svg:not([data-apple-sf-icon="1"]),
+  button:is([aria-label="Bad response"], [data-ag-orig-aria-label="Bad response"], [aria-label="答得不好"]) svg:not([data-apple-sf-icon="1"])
 ) {
   display: none !important;
 }
@@ -2553,7 +2553,7 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
   background-image: radial-gradient(ellipse 80% 210px at 50% -90px, rgba(10, 132, 255, 0.055), transparent 72%) !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]) {
+html[data-apple-hig="1"] body[data-agy-theme] div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]) {
   background: var(--sidebar) !important;
 }
 
@@ -2636,7 +2636,7 @@ html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="toggle-aux
 }
 
 /* Clean borderless macOS Window Titlebar Breadcrumb (no chunky pill border) */
-html[data-apple-hig="1"] body[data-agy-theme] nav:is([aria-label="Breadcrumb"], [data-ag-orig-aria-label="Breadcrumb"]) {
+html[data-apple-hig="1"] body[data-agy-theme] nav:is([aria-label="Breadcrumb"], [data-ag-orig-aria-label="Breadcrumb"], [aria-label="面包屑导航"]) {
   height: 28px !important;
   min-height: 28px !important;
   padding: 0 4px !important;
@@ -2779,11 +2779,11 @@ html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-to
 }
 
 /* Compact Gemini-proportioned default sidebar width (216px vs native 256px; preserves smooth 0px collapse & drag-wider) */
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-split"] > div:first-child:has([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"])[style*="min(256px"]:not([style*="width: 0px"]):not([style*="visibility: hidden"]) {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-split"] > div:first-child:has([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"])[style*="min(256px"]:not([style*="width: 0px"]):not([style*="visibility: hidden"]) {
   width: 216px !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-split"] > div:first-child:has([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]) > div[style*="max(256px, 256px)"] {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-split"] > div:first-child:has([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]) > div[style*="max(256px, 256px)"] {
   width: 216px !important;
   min-width: 0 !important;
 }
@@ -2810,7 +2810,7 @@ html[data-apple-hig="1"] body[data-agy-theme] .agy-inset-shell[data-apple-sideba
 }
 
 /* Breadcrumb segments & Open IDE button inside Glass Capsules */
-html[data-apple-hig="1"] body[data-agy-theme] nav:is([aria-label="Breadcrumb"], [data-ag-orig-aria-label="Breadcrumb"]) {
+html[data-apple-hig="1"] body[data-agy-theme] nav:is([aria-label="Breadcrumb"], [data-ag-orig-aria-label="Breadcrumb"], [aria-label="面包屑导航"]) {
   padding: 2px 6px !important;
 }
 
@@ -4178,7 +4178,7 @@ html[data-apple-hig="1"][data-apple-glass="on"] {
 }
 
 /* Dark Mode macOS 27 Smoked Crystal Glass (neutral dark glass — no color cast over preset) */
-html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) {
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"], [data-apple-preset="enhance"][data-apple-tone="dark"]) {
   --lg-bright: 1.16;
   --lg-contrast: 1.05;
   --lg-sat: 2.15;
@@ -4213,7 +4213,7 @@ html[data-apple-hig="1"][data-apple-glass="on"][data-apple-glass-style="clear"] 
   --lg-modal-bg: var(--background);
 }
 
-html[data-apple-hig="1"][data-apple-glass="on"][data-apple-glass-style="clear"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) {
+html[data-apple-hig="1"][data-apple-glass="on"][data-apple-glass-style="clear"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"], [data-apple-preset="enhance"][data-apple-tone="dark"]) {
   --lg-bright: 1.22;
   --lg-pill-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(22, 24, 32, 0.24) 50%, rgba(255, 255, 255, 0.07) 100%);
   --lg-card-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.105) 0%, rgba(18, 20, 28, 0.26) 46%, rgba(255, 255, 255, 0.055) 100%);
@@ -4237,7 +4237,7 @@ html[data-apple-hig="1"][data-apple-glass="on"][data-apple-glass-style="tinted"]
   --lg-modal-bg: var(--background);
 }
 
-html[data-apple-hig="1"][data-apple-glass="on"][data-apple-glass-style="tinted"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) {
+html[data-apple-hig="1"][data-apple-glass="on"][data-apple-glass-style="tinted"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"], [data-apple-preset="enhance"][data-apple-tone="dark"]) {
   --lg-bright: 1.08;
   --lg-pill-bg: linear-gradient(165deg, rgba(46, 48, 58, 0.80) 0%, rgba(28, 30, 38, 0.74) 54%, rgba(38, 40, 50, 0.78) 100%);
   --lg-card-bg: linear-gradient(168deg, rgba(36, 38, 48, 0.82) 0%, rgba(22, 24, 32, 0.78) 54%, rgba(30, 32, 42, 0.80) 100%);
@@ -4253,14 +4253,14 @@ html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] [data-testi
     var(--shell-canvas) !important;
 }
 
-html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] [data-testid="sidebar-split"] {
+html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"], [data-apple-preset="enhance"][data-apple-tone="dark"]) body[data-agy-theme] [data-testid="sidebar-split"] {
   background:
     radial-gradient(ellipse 480px 340px at 6% 4%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 68%),
     radial-gradient(ellipse 420px 340px at 12% 95%, color-mix(in srgb, var(--code-foreground, var(--primary)) 16%, transparent), transparent 70%),
     var(--shell-canvas) !important;
 }
 
-html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"]) {
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]) {
   background: transparent !important;
   background-color: transparent !important;
 }
@@ -4591,4 +4591,25 @@ html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] :is(
   backdrop-filter: none !important;
   background: var(--card) !important;
   background-color: var(--card) !important;
+}
+
+/* --- 17.9 Follow Native Theme Preset (Enhance Mode: colors/syntax/wallpapers owned by official Theme plugin) --- */
+html[data-apple-hig="1"][data-apple-preset="enhance"] {
+  --shell-canvas: var(--shell, var(--sidebar, var(--background)));
+  --glass: color-mix(in srgb, var(--card, var(--background)) 72%, transparent);
+  --menu-surface: color-mix(in srgb, var(--card, var(--background)) 78%, transparent);
+  --glass-border: var(--card-border, var(--border));
+  --glass-highlight: rgba(255, 255, 255, 0.90);
+  --glass-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.03);
+  --scrim: rgba(20, 24, 30, 0.24);
+  --sash-line: color-mix(in srgb, var(--primary) 26%, transparent);
+  --sash-glow: color-mix(in srgb, var(--primary) 8%, transparent);
+  --focus-ring-color: color-mix(in srgb, var(--primary) 22%, transparent);
+  --nux-focus-ring: color-mix(in srgb, var(--primary) 36%, transparent);
+}
+
+html[data-apple-hig="1"][data-apple-preset="enhance"][data-apple-tone="dark"] {
+  --glass-highlight: rgba(255, 255, 255, 0.11);
+  --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.58), 0 2px 10px -2px rgba(0, 0, 0, 0.36);
+  --scrim: rgba(0, 0, 0, 0.64);
 }

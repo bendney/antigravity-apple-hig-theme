@@ -210,6 +210,11 @@
       }
 
       function isZhUi() {
+        const htmlLang =
+          typeof document !== 'undefined' && document.documentElement
+            ? String(document.documentElement.lang || '').trim().toLowerCase()
+            : '';
+        if (htmlLang) return htmlLang.startsWith('zh');
         return Boolean(uiState.config.modules.i18n);
       }
       window.__ag_is_zh_ui = isZhUi;
@@ -224,15 +229,13 @@
             refreshedBadge: '已刷新',
             subtitlePrefix: 'macOS 视觉主题预设与模型 / Token 实时监控（',
             subtitleSuffix: '）。',
-            secCore: '界面语言与用量显示',
-            secCoreHint: '4 项开关',
+            secCore: '用量显示',
+            secCoreHint: '3 项开关',
             quotaStylesSubTitle: '侧栏额度视觉样式（当前 / 其他模型池）',
             cacheSessionShort: '会话',
             cacheStepShort: '单步',
             modTheme: 'Codex 昼夜主题',
             modThemeDesc: '浅色纯白与中性炭灰深色配色，随 IDE 外观自动切换',
-            modI18n: '中文界面汉化',
-            modI18nDesc: '内置 1,900+ 界面词条，原地更新不影响交互，关闭即恢复英文',
             modMetrics: '实时会话状态与用量统计',
             modMetricsDesc: '底部四态状态指示、一/二级明细面板与每轮对话尾部统计',
             modQuota: '模型额度',
@@ -335,15 +338,13 @@
           refreshedBadge: 'Refreshed',
           subtitlePrefix: 'macOS visual presets & live model/token telemetry (',
           subtitleSuffix: ').',
-          secCore: 'Interface & Telemetry',
-          secCoreHint: '4 toggles',
+          secCore: 'Telemetry & Quota',
+          secCoreHint: '3 toggles',
           quotaStylesSubTitle: 'Sidebar Quota Visual Styles (Active / Other Pools)',
           cacheSessionShort: 'Session',
           cacheStepShort: 'Step',
           modTheme: 'Codex Light & Dark Theme',
           modThemeDesc: 'Pure white light and charcoal dark palettes that follow IDE appearance automatically',
-          modI18n: 'Chinese UI Localization',
-          modI18nDesc: '1,900+ built-in UI entries applied in place; disable to restore English immediately',
           modMetrics: 'Live Session Status & Telemetry',
           modMetricsDesc: 'Bottom 4-state status indicator, expandable L1/L2 panels, and per-turn footer stats',
           modQuota: 'Model Quota (Panel)',
@@ -1756,18 +1757,6 @@
           chevSvg +
           '</span></button>' +
           '<div class="ag-s-card">' +
-          '<div class="ag-s-row"><div class="ag-s-row-main">' +
-          '<div class="ag-s-row-info"><label class="ag-s-row-label" for="ag-s-sw-i18n">' +
-          escHtml(s.modI18n) +
-          '</label><div class="ag-s-row-desc">' +
-          escHtml(s.modI18nDesc) +
-          '</div></div>' +
-          '<input id="ag-s-sw-i18n" type="checkbox" switch role="switch" class="ag-s-switch" data-bind-mod="i18n" aria-label="' +
-          escHtml(s.modI18n) +
-          '" ' +
-          (mods.i18n ? 'checked' : '') +
-          ' />' +
-          '</div></div>' +
           '<div class="ag-s-row"><div class="ag-s-row-main">' +
           '<div class="ag-s-row-info"><label class="ag-s-row-label" for="ag-s-sw-metrics">' +
           escHtml(s.modMetrics) +
