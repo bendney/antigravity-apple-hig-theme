@@ -1341,7 +1341,7 @@
     closeBtn.addEventListener('click', (ev) => {
       ev.preventDefault();
       ev.stopPropagation();
-      const origClose = document.querySelector('.settings-modal-container > button:is([aria-label="Close"], [data-ag-orig-aria-label="Close"], [aria-label="关闭"])');
+      const origClose = document.querySelector('.settings-modal-container > button:is([aria-label="Close"], [data-ag-orig-aria-label="Close"], [aria-label="关闭"], [aria-label="關閉"], .absolute.top-4.right-4)');
       if (origClose) {
         origClose.click();
       } else {
@@ -1430,7 +1430,7 @@
     closeBtn.addEventListener('click', (ev) => {
       ev.preventDefault();
       ev.stopPropagation();
-      const origClose = document.querySelector('.settings-modal-container > button:is([aria-label="Close"], [data-ag-orig-aria-label="Close"], [aria-label="关闭"])');
+      const origClose = document.querySelector('.settings-modal-container > button:is([aria-label="Close"], [data-ag-orig-aria-label="Close"], [aria-label="关闭"], [aria-label="關閉"], .absolute.top-4.right-4)');
       if (origClose) {
         origClose.click();
       } else {
@@ -1766,7 +1766,9 @@
       return;
     }
     if (!shell) return;
-    const sb = document.querySelector('div[aria-label="Sidebar"], div[data-ag-orig-aria-label="Sidebar"], div[aria-label="边栏"]');
+    const sb =
+      document.querySelector('[data-testid="sidebar-split"] > div:first-child div.bg-sidebar:has([data-testid="sidebar-navigation-items"], [data-testid="settings-button"])') ||
+      document.querySelector('div[aria-label="Sidebar"], div[data-ag-orig-aria-label="Sidebar"], div[aria-label="边栏"], div[aria-label="側邊欄"], div[aria-label="側欄"]');
     const sbHost = sb ? (sb.closest('[data-testid="sidebar-split"] > div') || sb) : null;
     const updateW = () => {
       const curShell = document.querySelector('.agy-inset-shell');

@@ -1453,7 +1453,7 @@ html[data-apple-hig="1"] body[data-agy-theme] .settings-modal-container[data-app
 }
 
 /* macOS Preferences top-left traffic lights for Settings modal */
-html[data-apple-hig="1"] .settings-modal-container > button:is([aria-label="Close"], [data-ag-orig-aria-label="Close"], [aria-label="关闭"]) {
+html[data-apple-hig="1"] .settings-modal-container > button:is([aria-label="Close"], [data-ag-orig-aria-label="Close"], [aria-label="关闭"], [aria-label="關閉"], .absolute.top-4.right-4) {
   display: none !important;
 }
 
@@ -1989,8 +1989,10 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="subagent-tab-conversation"],
   [data-testid="subagent-tab-conversation"] *,
   [data-testid="autoscroll-viewport"],
-  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]),
-  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]) *,
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"], [aria-label="側邊欄"], [aria-label="側欄"]),
+  [data-testid="sidebar-split"] > div:first-child div.bg-sidebar:has([data-testid="sidebar-navigation-items"], [data-testid="settings-button"]),
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"], [aria-label="側邊欄"], [aria-label="側欄"]) *,
+  [data-testid="sidebar-split"] > div:first-child div.bg-sidebar:has([data-testid="sidebar-navigation-items"], [data-testid="settings-button"]) *,
   [data-main-content-body],
   [data-main-content-body] *
 ):not(.monaco-editor):not(.monaco-editor *):not(.xterm):not(.xterm *) {
@@ -2014,8 +2016,10 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="subagent-tab-conversation"],
   [data-testid="subagent-tab-conversation"] *,
   [data-testid="autoscroll-viewport"],
-  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]),
-  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]) *,
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"], [aria-label="側邊欄"], [aria-label="側欄"]),
+  [data-testid="sidebar-split"] > div:first-child div.bg-sidebar:has([data-testid="sidebar-navigation-items"], [data-testid="settings-button"]),
+  div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"], [aria-label="側邊欄"], [aria-label="側欄"]) *,
+  [data-testid="sidebar-split"] > div:first-child div.bg-sidebar:has([data-testid="sidebar-navigation-items"], [data-testid="settings-button"]) *,
   [data-main-content-body],
   [data-main-content-body] *
 ):not(.monaco-editor):not(.monaco-editor *):not(.xterm):not(.xterm *)::-webkit-scrollbar {
@@ -2553,7 +2557,7 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
   background-image: radial-gradient(ellipse 80% 210px at 50% -90px, rgba(10, 132, 255, 0.055), transparent 72%) !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]) {
+html[data-apple-hig="1"] body[data-agy-theme] :is(div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"], [aria-label="側邊欄"], [aria-label="側欄"]), [data-testid="sidebar-split"] > div:first-child div.bg-sidebar:has([data-testid="sidebar-navigation-items"], [data-testid="settings-button"])) {
   background: var(--sidebar) !important;
 }
 
@@ -2779,11 +2783,11 @@ html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-to
 }
 
 /* Compact Gemini-proportioned default sidebar width (216px vs native 256px; preserves smooth 0px collapse & drag-wider) */
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-split"] > div:first-child:has([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"])[style*="min(256px"]:not([style*="width: 0px"]):not([style*="visibility: hidden"]) {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-split"] > div:first-child:has([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"], [aria-label="側邊欄"], [aria-label="側欄"], [data-testid="sidebar-navigation-items"], [data-testid="settings-button"])[style*="min(256px"]:not([style*="width: 0px"]):not([style*="visibility: hidden"]) {
   width: 216px !important;
 }
 
-html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-split"] > div:first-child:has([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]) > div[style*="max(256px, 256px)"] {
+html[data-apple-hig="1"] body[data-agy-theme] [data-testid="sidebar-split"] > div:first-child:has([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"], [aria-label="側邊欄"], [aria-label="側欄"], [data-testid="sidebar-navigation-items"], [data-testid="settings-button"]) > div[style*="max(256px, 256px)"] {
   width: 216px !important;
   min-width: 0 !important;
 }
@@ -4260,7 +4264,7 @@ html[data-apple-hig="1"][data-apple-glass="on"]:is([data-apple-preset="apple-dar
     var(--shell-canvas) !important;
 }
 
-html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"]) {
+html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(div:is([aria-label="Sidebar"], [data-ag-orig-aria-label="Sidebar"], [aria-label="边栏"], [aria-label="側邊欄"], [aria-label="側欄"]), [data-testid="sidebar-split"] > div:first-child div.bg-sidebar:has([data-testid="sidebar-navigation-items"], [data-testid="settings-button"])) {
   background: transparent !important;
   background-color: transparent !important;
 }
