@@ -2064,9 +2064,10 @@ html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] :is(
   .agy-takeover-card,
   .agy-scroll-bottom,
   div:has(> [data-testid="open-editor-single"]),
-  [data-side-panel-strip="true"]:has(.agy-aux-tab),
-  div:has(> [data-testid="toggle-aux-sidebar"])
-):not(:where([data-has-browser-hole="true"])) {
+  div:has(> [data-testid="toggle-overview-panel"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab)
+):not(:where([data-has-browser-hole="true"])),
+html[data-apple-hig="1"][data-apple-glass="off"][data-ag-os="darwin"] body[data-agy-theme] div:has(> [data-testid="toggle-aux-sidebar"]):not(:where([data-has-browser-hole="true"])) {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   background: var(--card) !important;
@@ -2578,12 +2579,13 @@ html[data-apple-hig="1"] body[data-agy-theme] [data-testid="right-cluster-fade"]
   display: none !important;
 }
 
-/* Middle-Right & Top-Right Unified 28px Safari Liquid Glass Capsules */
+/* Middle-Right & Top-Right Unified 28px Safari Liquid Glass Capsules (toggle-aux-sidebar capsule scoped to macOS so Windows ─ □ × controls stay untouched) */
 html[data-apple-hig="1"] body[data-agy-theme] :is(
   div:has(> [data-testid="open-editor-single"]),
-  [data-side-panel-strip="true"]:has(.agy-aux-tab),
-  div:has(> [data-testid="toggle-aux-sidebar"])
-) {
+  div:has(> [data-testid="toggle-overview-panel"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab)
+),
+html[data-apple-hig="1"][data-ag-os="darwin"] body[data-agy-theme] div:has(> [data-testid="toggle-aux-sidebar"]) {
   height: 28px !important;
   min-height: 28px !important;
   border-radius: 9999px !important;
@@ -2601,9 +2603,10 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
 
 html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] :is(
   div:has(> [data-testid="open-editor-single"]),
-  [data-side-panel-strip="true"]:has(.agy-aux-tab),
-  div:has(> [data-testid="toggle-aux-sidebar"])
-) {
+  div:has(> [data-testid="toggle-overview-panel"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab)
+),
+html[data-apple-hig="1"][data-ag-os="darwin"]:is([data-apple-preset="apple-dark"], [data-apple-preset="apple-midnight"]) body[data-agy-theme] div:has(> [data-testid="toggle-aux-sidebar"]) {
   background: linear-gradient(180deg, rgba(54, 55, 62, 0.78) 0%, rgba(34, 35, 40, 0.72) 100%) !important;
   border: 0.5px solid rgba(255, 255, 255, 0.13) !important;
   box-shadow:
@@ -2614,9 +2617,10 @@ html[data-apple-hig="1"]:is([data-apple-preset="apple-dark"], [data-apple-preset
 
 html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
   div:has(> [data-testid="open-editor-single"]),
-  [data-side-panel-strip="true"]:has(.agy-aux-tab),
-  div:has(> [data-testid="toggle-aux-sidebar"])
-) {
+  div:has(> [data-testid="toggle-overview-panel"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab)
+),
+html[data-apple-hig="1"][data-apple-glass="on"][data-ag-os="darwin"] body[data-agy-theme] div:has(> [data-testid="toggle-aux-sidebar"]) {
   -webkit-backdrop-filter: blur(22px) saturate(1.9) !important;
   backdrop-filter: blur(22px) saturate(1.9) !important;
 }
@@ -2633,8 +2637,8 @@ html[data-apple-hig="1"] body[data-agy-theme] div[data-side-panel-strip="true"]:
   padding-inline: 3px !important;
 }
 
-/* Remove extra right padding/bg on toggle-aux-sidebar capsule wrapper & give right edge breathing room */
-html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="toggle-aux-sidebar"]) {
+/* Remove extra right padding/bg on toggle-aux-sidebar capsule wrapper & give right edge breathing room (macOS only; preserve Windows ─ □ × clearance) */
+html[data-apple-hig="1"][data-ag-os="darwin"] body[data-agy-theme] div:has(> [data-testid="toggle-aux-sidebar"]) {
   padding-right: 4px !important;
   margin-right: 10px !important;
 }
@@ -2727,11 +2731,12 @@ html[data-apple-hig="1"][data-apple-motion="on"] body[data-agy-theme] :is(
   transform: scale(0.91) !important;
 }
 
-/* Top-left capsule keeps ONLY [ sidebar | search ], hiding Back/Forward (< >) */
+/* Top-left cluster keeps ONLY [ search  sidebar-toggle ], structurally hiding Back/Forward (< >) across all locales */
+html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-toggle"]):has(> [data-testid="sidebar-search-button"]) > div:not(:has([data-testid])),
 html[data-apple-hig="1"] body[data-agy-theme] div:has(> [data-testid="sidebar-search-button"]) :is(
-  button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"]),
-  button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"]),
-  div:has(> button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"])):has(> button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"]))
+  button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"], [aria-label="後退"], [aria-label="返回"], [aria-label="上一頁"], [aria-label="上一页"]),
+  button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"], [aria-label="前進"], [aria-label="下一頁"], [aria-label="下一页"]),
+  div:has(> button:is([aria-label="Go Back"], [data-ag-orig-aria-label="Go Back"], [aria-label="后退"], [aria-label="後退"], [aria-label="返回"], [aria-label="上一頁"], [aria-label="上一页"])):has(> button:is([aria-label="Go Forward"], [data-ag-orig-aria-label="Go Forward"], [aria-label="前进"], [aria-label="前進"], [aria-label="下一頁"], [aria-label="下一页"]))
 ) {
   display: none !important;
 }
@@ -4370,9 +4375,10 @@ html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] .surface-co
 /* --- 17.4 Crystal macOS 27 Titlebar Capsules, Floating Orbs & Footer Glass Discs --- */
 html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
   div:has(> [data-testid="open-editor-single"]),
-  [data-side-panel-strip="true"]:has(.agy-aux-tab),
-  div:has(> [data-testid="toggle-aux-sidebar"])
-) {
+  div:has(> [data-testid="toggle-overview-panel"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab)
+),
+html[data-apple-hig="1"][data-apple-glass="on"][data-ag-os="darwin"] body[data-agy-theme] div:has(> [data-testid="toggle-aux-sidebar"]) {
   background: var(--lg-pill-bg) !important;
   border: 0.5px solid var(--lg-rim-inner) !important;
   -webkit-backdrop-filter: blur(var(--lg-blur-pill)) var(--lg-filter-pill) saturate(var(--lg-sat)) brightness(var(--lg-bright)) contrast(var(--lg-contrast)) !important;
@@ -4387,9 +4393,10 @@ html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
 
 html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
   div:has(> [data-testid="open-editor-single"]),
-  [data-side-panel-strip="true"]:has(.agy-aux-tab),
-  div:has(> [data-testid="toggle-aux-sidebar"])
-)[data-lg-lit="1"] {
+  div:has(> [data-testid="toggle-overview-panel"]),
+  [data-side-panel-strip="true"]:has(.agy-aux-tab)
+)[data-lg-lit="1"],
+html[data-apple-hig="1"][data-apple-glass="on"][data-ag-os="darwin"] body[data-agy-theme] div:has(> [data-testid="toggle-aux-sidebar"])[data-lg-lit="1"] {
   background:
     radial-gradient(72px circle at var(--lg-x, 50%) var(--lg-y, 50%), var(--lg-glint-color), transparent 72%),
     var(--lg-pill-bg) !important;
