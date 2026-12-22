@@ -28,14 +28,14 @@
   const THEME_CLASSES = ['dark', 'dark-theme', 'theme-dark', 'theme-light'];
 
   const PRESET_OPTIONS = [
-    { id: 'native', labelZh: '原版', labelEn: 'Native' },
-    { id: 'enhance', labelZh: '跟随原生', labelEn: 'Follow Native' },
-    { id: 'auto', labelZh: '跟随系统', labelEn: 'Auto' },
-    { id: 'apple-light', labelZh: 'Mint 薄荷', labelEn: 'Mint' },
-    { id: 'apple-sand', labelZh: 'Peach 蜜桃', labelEn: 'Peach' },
-    { id: 'apple-graphite', labelZh: 'Lavender 冰紫', labelEn: 'Lavender' },
-    { id: 'apple-dark', labelZh: 'Aurora 极光', labelEn: 'Aurora' },
-    { id: 'apple-midnight', labelZh: 'Midnight 星空', labelEn: 'Midnight' },
+    { id: 'native', labelZh: '原版', labelZhTw: '原版', labelEn: 'Native' },
+    { id: 'enhance', labelZh: '跟随原生', labelZhTw: '跟隨原生', labelEn: 'Follow Native' },
+    { id: 'auto', labelZh: '跟随系统', labelZhTw: '跟隨系統', labelEn: 'Auto' },
+    { id: 'apple-light', labelZh: 'Mint 薄荷', labelZhTw: 'Mint 薄荷', labelEn: 'Mint' },
+    { id: 'apple-sand', labelZh: 'Peach 蜜桃', labelZhTw: 'Peach 蜜桃', labelEn: 'Peach' },
+    { id: 'apple-graphite', labelZh: 'Lavender 冰紫', labelZhTw: 'Lavender 冰紫', labelEn: 'Lavender' },
+    { id: 'apple-dark', labelZh: 'Aurora 极光', labelZhTw: 'Aurora 極光', labelEn: 'Aurora' },
+    { id: 'apple-midnight', labelZh: 'Midnight 星空', labelZhTw: 'Midnight 星空', labelEn: 'Midnight' },
   ];
 
   const LIGHT_PRESETS = new Set(['apple-light', 'apple-sand', 'apple-graphite']);
@@ -46,31 +46,106 @@
     return GLASS_STYLE_IDS.has(v) ? v : 'standard';
   }
 
-  function isAppleZh() {
+  function getAppleLocale() {
     const htmlLang =
       typeof document !== 'undefined' && document.documentElement
         ? String(document.documentElement.lang || '').trim().toLowerCase()
         : '';
-    if (htmlLang) return htmlLang.startsWith('zh');
+    if (htmlLang) {
+      if (/^zh(?:-(?:tw|hk|mo|hant))/.test(htmlLang)) return 'zh-TW';
+      if (htmlLang.startsWith('zh')) return 'zh-CN';
+      return 'en';
+    }
+    if (typeof window.__ag_ui_locale === 'function') {
+      try { return window.__ag_ui_locale(); } catch (_) {}
+    }
     if (typeof window.__ag_is_zh_ui === 'function') {
-      try { return Boolean(window.__ag_is_zh_ui()); } catch (_) {}
+      try { return window.__ag_is_zh_ui() ? 'zh-CN' : 'en'; } catch (_) {}
     }
     if (STATE.boot && typeof STATE.boot.i18n === 'boolean') {
-      return STATE.boot.i18n;
+      return STATE.boot.i18n ? 'zh-CN' : 'en';
     }
-    return false;
+    return 'en';
+  }
+
+  function isAppleZh() {
+    return getAppleLocale() !== 'en';
   }
 
   function getPresetLabel(optOrId) {
     const opt = typeof optOrId === 'string' ? PRESET_OPTIONS.find((o) => o.id === optOrId) : optOrId;
     if (!opt) return String(optOrId || '');
-    return isAppleZh() ? opt.labelZh : opt.labelEn;
+    const loc = getAppleLocale();
+    if (loc === 'zh-TW') return opt.labelZhTw || opt.labelZh;
+    if (loc === 'zh-CN') return opt.labelZh;
+    return opt.labelEn;
   }
 
   function getAppleStrings() {
-    if (isAppleZh()) {
+    const loc = getAppleLocale();
+    if (loc === 'zh-TW') {
       return {
-        lang: 'zh',
+        lang: 'zh-TW',
+        secAppearance: 'Apple 主題外觀',
+        subNative: '官方原版',
+        subAutoPrefix: '跟隨系統 · ',
+        subEnhance: '跟隨原生主題 · 保留液態玻璃 / 圖示 / 版面',
+        subFixedPrefix: '固定 · ',
+        mutexTitle: '原生外觀接管說明',
+        mutexBody: '目前由 Apple HIG 主題接管介面外觀，原生「外觀」頁中的主題選項已自動隱藏；切回「原版」或「跟隨原生」即可恢復編輯。',
+        appearanceBannerText: (name) => `主題與配色目前由 Apple HIG（${name}）接管。如需編輯原生主題，請在 Apple HIG 設定中切回「原版」或「跟隨原生」。`,
+        appearanceBannerBtn: '前往 Apple HIG 設定',
+        secEffects: 'Apple 視覺增強',
+        secEffectsHint: '2 項開關',
+        swLiquidGlass: '液態玻璃',
+        swLiquidGlassDesc: '參照 macOS 27 液態玻璃：啟用光學折射邊緣、高光倒角與通透懸浮玻璃材質',
+        glassFinishLabel: '玻璃質感',
+        glassFinishDesc: '參照 macOS 27 外觀調節：在清透折射與高對比磨砂之間切換',
+        glassClear: '通透',
+        glassStandard: '標準',
+        glassTinted: '磨砂',
+        swXcodeSyntax: 'Xcode 語法配色',
+        swXcodeSyntaxDesc: '全 5 套淺/深色預設的程式碼區塊、行內程式碼與 Diff 套用 Xcode 語法高亮',
+        fxSubTitle: '更多狀態指示選項',
+        swContextPill: 'Apple 上下文輕量膠囊',
+        swContextPillDesc: '關閉下方 Codex Token 統計後可啟用輕量化上下文膠囊',
+        ctxReplacedNote: '目前已啟用下方「即時工作階段狀態與用量統計」，輕量膠囊已自動退讓。',
+        ctxReady: '上下文就緒',
+        ctxCardTitleEmpty: '目前工作階段指標',
+        ctxCardWaiting: '等待首輪回應',
+        ctxCardEmptyDesc: '傳送一則訊息並收到回應後，這裡將顯示速度、耗時、淨增輸入、輸出比例與上下文水位線。',
+        ctxTurnTitle: '目前輪次',
+        ctxTurnMeta: (turn, steps, dur) => `第${turn}輪  總${steps}步  共耗時${dur}`,
+        ctxSpeedLbl: '生成速度',
+        ctxSpeedStream: (s, e) => `串流 ${s} tok/s  |  端到端 ${e} tok/s`,
+        ctxSpeedE2e: (e) => `端到端 ${e} tok/s`,
+        ctxLatLbl: '回應耗時',
+        ctxLatStream: (t, s, tot) => `TTFT ${t}s  |  串流 ${s}s  |  總計 ${tot}s`,
+        ctxLatHold: (t, s, tot) => `等待 ${t}s  |  刷出 ${s}s  |  總計 ${tot}s`,
+        ctxNetLbl: '本輪淨增',
+        ctxCacheRate: (r) => `快取率 ${r}%`,
+        ctxSplitLbl: '輸出比例',
+        ctxSplitUnreported: (tok) => `${tok} (含思考鏈)`,
+        ctxThinkRatio: (p) => `思考鏈 ${p}%`,
+        ctxRespRatio: (p) => `內文/工具 ${p}%`,
+        ctxSessionTitle: '工作階段總計',
+        ctxSessionMeta: (turns, calls) => `${turns} 輪提問 / ${calls} 次呼叫`,
+        ctxAvgCache: '全輪次平均快取 ',
+        confirmQuestion: '待你選擇 · 請在彈窗作答',
+        confirmCommand: '等待確認 · 命令 / 權限核准',
+        confirmApproval: '等待確認 · 權限 / 命令核准',
+        confirmSubagent: '等待確認 · 子代理核准',
+        confirmPlan: '等待確認 · 執行計畫',
+        confirmPillSuffix: ' · 點擊置中彈窗',
+        confirmMinimizeBottom: '收合到底部',
+        confirmLocate: '定位原文',
+        confirmCollapse: '收合',
+        confirmFallbackBody: '請確認是否繼續目前操作',
+      };
+    }
+    if (loc === 'zh-CN') {
+      return {
+        lang: 'zh-CN',
         secAppearance: 'Apple 主题外观',
         subNative: '官方原版',
         subAutoPrefix: '跟随系统 · ',
@@ -2426,7 +2501,7 @@
       return;
     }
 
-    const curLang = isAppleZh() ? 'zh' : 'en';
+    const curLang = getAppleLocale();
     const existing = document.getElementById('apple-hig-settings-panel');
     if (existing) {
       if (

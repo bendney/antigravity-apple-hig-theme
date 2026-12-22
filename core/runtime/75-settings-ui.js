@@ -209,18 +209,138 @@
         return m ? 'v' + m[1] : 'v1.2';
       }
 
-      function isZhUi() {
+      function getUiLocale() {
         const htmlLang =
           typeof document !== 'undefined' && document.documentElement
             ? String(document.documentElement.lang || '').trim().toLowerCase()
             : '';
-        if (htmlLang) return htmlLang.startsWith('zh');
-        return Boolean(uiState.config.modules.i18n);
+        if (htmlLang) {
+          if (/^zh(?:-(?:tw|hk|mo|hant))/.test(htmlLang)) return 'zh-TW';
+          if (htmlLang.startsWith('zh')) return 'zh-CN';
+          return 'en';
+        }
+        return uiState.config.modules.i18n ? 'zh-CN' : 'en';
       }
+
+      function isZhUi() {
+        return getUiLocale() !== 'en';
+      }
+      window.__ag_ui_locale = getUiLocale;
       window.__ag_is_zh_ui = isZhUi;
 
       function getStrings() {
-        if (isZhUi()) {
+        const loc = getUiLocale();
+        if (loc === 'zh-TW') {
+          return {
+            navTitle: 'Apple HIG',
+            pageTitle: 'Apple HIG',
+            manualRefreshLabel: '手動重新整理設定',
+            savedBadge: '已同步',
+            refreshedBadge: '已重新整理',
+            subtitlePrefix: 'macOS 視覺主題預設與模型 / Token 即時監控（',
+            subtitleSuffix: '）。',
+            secCore: '用量顯示',
+            secCoreHint: '3 項開關',
+            quotaStylesSubTitle: '側邊欄額度視覺樣式（目前 / 其他模型池）',
+            cacheSessionShort: '工作階段',
+            cacheStepShort: '單步',
+            modTheme: 'Codex 晝夜主題',
+            modThemeDesc: '淺色純白與中性炭灰深色配色，隨 IDE 外觀自動切換',
+            modMetrics: '即時工作階段狀態與用量統計',
+            modMetricsDesc: '底部四態狀態指示、一/二級明細面板與每輪對話尾部統計',
+            modQuota: '模型額度',
+            modQuotaDesc: '在工作階段統計面板底部顯示目前模型池的 5h / 7d 剩餘額度',
+            quotaSidebarLbl: '側邊欄模型額度',
+            quotaSidebarDesc: '在「設定」上方常駐顯示目前與其他模型池額度；側邊欄收合時自動隱藏',
+            quotaStyleLbl: '目前模型池',
+            quotaStyleHint: '正在使用的模型池，顯示具體數值與重置時間',
+            quotaOtherLbl: '其他模型池',
+            quotaOtherHint: '可與目前池樣式自由組合，也可不顯示',
+            qOtherLines: '標籤細線',
+            qOtherText: '純文字',
+            qOtherSegments: '迷你分段',
+            qOtherRings: '迷你環',
+            qOtherRows: '兩行',
+            qOtherHidden: '不顯示',
+            qStyleSegments: '分段格',
+            qStyleBar: '細線',
+            qStyleRings: '雙環',
+            qStyleGauge: '儀表',
+            qStyleDots: '點陣',
+            qStyleCompact: '精簡',
+            secOptional: '選用增強',
+            secOptionalHint: '預設關閉，按需開啟',
+            modSuggest: '輸入框下一句預測',
+            modSuggestDescPre: '回覆結束後預測下一句指令，按 ',
+            modSuggestDescMid: ' 或 ',
+            modSuggestDescPost: ' 補全（開啟後背景常駐 ',
+            modSuggestDescEnd: ' 程序）',
+            agyIdle: '未啟動',
+            agyWarming: '預熱中…',
+            agyReady: 'agy 就緒',
+            agyMissing: '未偵測到 agy',
+            suggestModelLbl: '預測模型',
+            suggestModelDescPre: '由 ',
+            suggestModelDescPost: ' 自動依模型與檔位分組，推薦 Gemini 3.8 Flash Low',
+            refreshModelsTitle: '重新拉取 agy models',
+            menuModelsHdr: '模型',
+            recommendedBadge: '推薦',
+            modSsh: 'SSH Remote 遠端唯讀統計',
+            modSshDesc: '透過遠端唯讀 Python 提取去識別化數值中繼資料，不在本機拷貝 .db 檔案',
+            sshHostsLbl: '允許探測的主機（sshHosts）',
+            addHostBtn: '+ 新增主機',
+            addHostPlaceholder: '如 node032',
+            addHostOk: '新增',
+            secTelemetry: '狀態列偏好',
+            layoutLbl: '底部狀態列密度',
+            layoutDesc: '精簡模式顯示速度、上下文與快取；詳細模式補充 TTFT 與本步輸出，皆依寬度動態嵌入工具列或換至底部行',
+            layoutCompact: '精簡',
+            layoutDetailed: '詳細',
+            cacheLbl: '快取命中率口徑',
+            cacheDesc: '選擇狀態列顯示整個工作階段的累計命中率，或最近單步命中率',
+            cacheSession: '工作階段累計',
+            cacheStep: '單步',
+            secFonts: '字體設定',
+            fontsResetBtn: '恢復預設',
+            fontsModeLbl: '自訂字體範圍',
+            fontsModeDesc: '依全域或分別指定 UI 介面、對話訊息與程式碼字體',
+            fontsModeGlobal: '全域',
+            fontsModeSplit: '分區（UI / 訊息 / 程式碼）',
+            fontGlobalLbl: '全域內文字體',
+            fontGlobalDesc: '套用於介面控制項與對話內文，保留程式碼等寬字體',
+            fontUiLbl: 'UI 介面字體',
+            fontUiDesc: '側邊欄、按鈕、選單與設定面板',
+            fontChatLbl: '對話訊息字體',
+            fontChatDesc: 'AI 回覆內文、使用者氣泡與輸入框',
+            fontCodeLbl: '程式碼與等寬字體',
+            fontCodeDesc: '程式碼區塊、行內程式碼、程式碼審查、編輯器與等寬數值',
+            fontCodexDefault: '跟隨 Codex 主題',
+            secUpdate: '版本與更新',
+            updTitle: '外掛版本',
+            updDescIdle: '從 GitHub 儲存庫檢查新版本並直接更新，保留 user/ 個人設定',
+            updDescChecking: '正在連線 GitHub 檢查最新版本與檔案清單…',
+            updDescUpToDate: '目前已與遠端最新版本保持一致',
+            updDescAhead: '目前本機版本高於遠端發佈版本',
+            updDescAvailable: '發現新版本，點擊直接更新並熱重載生效，無需重啟 Antigravity',
+            updDescMainDiff: '遠端 main 分支有檔案差異（含熱修復或本機未推送改動），可一鍵同步最新 main',
+            updDescUpdating: '正在下載並校驗更新檔案，同時備份舊版本，請稍候…',
+            updDescApplied: '已更新完成，背景服務正在重啟並熱重載至目前視窗…',
+            updPillChecking: '檢查中…',
+            updPillLatest: '已是最新',
+            updPillAhead: '本機領先',
+            updPillAvailablePrefix: '新版本 ',
+            updPillMainDiff: 'main 有差異',
+            updPillUpdating: '更新中…',
+            updPillApplied: '更新完成',
+            updPillErr: '檢查失敗',
+            updBtnCheck: '檢查更新',
+            updBtnChecking: '檢查中…',
+            updBtnApply: '立即更新',
+            updBtnSyncMain: '同步 main',
+            updBtnUpdating: '更新中…'
+          };
+        }
+        if (loc === 'zh-CN') {
           return {
             navTitle: 'Apple HIG',
             pageTitle: 'Apple HIG',
@@ -2384,6 +2504,18 @@
       if (observer && document.body) {
         observer.observe(document.body, { childList: true, subtree: true });
       }
+      const langObserver =
+        typeof MutationObserver !== 'undefined' && document.documentElement
+          ? new MutationObserver(() => {
+              if (disposed) return;
+              if (document.getElementById('ag-settings-pane')) {
+                renderPane();
+              }
+            })
+          : null;
+      if (langObserver && document.documentElement) {
+        langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      }
       document.addEventListener('click', onDocClick, true);
 
       tryMountInSettingsModal();
@@ -2396,6 +2528,7 @@
           if (saveBadgeTimer) clearTimeout(saveBadgeTimer);
           if (hoverSwitchTimer) clearTimeout(hoverSwitchTimer);
           if (observer) observer.disconnect();
+          if (langObserver) langObserver.disconnect();
           document.removeEventListener('click', onDocClick, true);
           if (activeSidebar && boundSidebarClick) {
             try { activeSidebar.removeEventListener('click', boundSidebarClick, true); } catch {}
@@ -2411,6 +2544,7 @@
           // Preserve nav & pane nodes across hot-reloads only if modal is closed? Remove cleanly so new bundle re-mounts fresh with preserved __ag_settings_tab_open!
           cleanupCodexSettingsDom();
           try { delete window.__ag_on_settings_state; } catch { window.__ag_on_settings_state = null; }
+          try { delete window.__ag_ui_locale; } catch { window.__ag_ui_locale = null; }
           try { delete window.__ag_is_zh_ui; } catch { window.__ag_is_zh_ui = null; }
         });
       }

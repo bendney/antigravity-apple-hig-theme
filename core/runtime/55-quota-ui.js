@@ -263,9 +263,10 @@
       const h = Math.floor(mins / 60);
       const m = mins % 60;
       if (isZh) {
-        if (h > 0 && m > 0) return h + ' 小时 ' + m + ' 分后';
-        if (h > 0) return h + ' 小时后';
-        return m + ' 分钟后';
+        const isTw = isZh === 'zh-TW';
+        if (h > 0 && m > 0) return h + (isTw ? ' 小時 ' : ' 小时 ') + m + (isTw ? ' 分後' : ' 分后');
+        if (h > 0) return h + (isTw ? ' 小時後' : ' 小时后');
+        return m + (isTw ? ' 分鐘後' : ' 分钟后');
       }
       if (h > 0 && m > 0) return 'in ' + h + 'h ' + m + 'm';
       if (h > 0) return 'in ' + h + 'h';
@@ -275,7 +276,7 @@
     const hh = String(d.getHours()).padStart(2, '0');
     const mm = String(d.getMinutes()).padStart(2, '0');
     if (diffMs < 7 * 24 * 3600 * 1000) {
-      const zhDays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const zhDays = isZh === 'zh-TW' ? ['週日', '週一', '週二', '週三', '週四', '週五', '週六'] : ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
       const enDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       const wd = (isZh ? zhDays : enDays)[d.getDay()];
       return wd + ' ' + hh + ':' + mm;
@@ -304,7 +305,7 @@
     if (!bucket) return '';
     const frac = Number(bucket.remainingFraction);
     if (Number.isFinite(frac) && frac >= 0.9999) {
-      return isZh ? '满额' : 'Full';
+      return isZh === 'zh-TW' ? '滿額' : isZh ? '满额' : 'Full';
     }
     if (!Number.isFinite(bucket.resetMs) || bucket.resetMs <= 0) return '—';
     const diffMs = bucket.resetMs - nowMs;
@@ -315,7 +316,7 @@
       const h = Math.floor(mins / 60);
       const m = mins % 60;
       const hhmm = h + ':' + String(m).padStart(2, '0');
-      return isZh ? hhmm + ' 后重置' : 'resets ' + hhmm;
+      return isZh === 'zh-TW' ? hhmm + ' 後重置' : isZh ? hhmm + ' 后重置' : 'resets ' + hhmm;
     }
     const detail = formatQuotaResetDetail(bucket.resetMs, bucket.remainingFraction, isZh, nowMs);
     if (detail === '—') return '—';
@@ -432,7 +433,11 @@
           typeof document !== 'undefined' && document.documentElement
             ? String(document.documentElement.lang || '').trim().toLowerCase()
             : '';
-        if (htmlLang) return htmlLang.startsWith('zh');
+        if (htmlLang) {
+          if (/^zh(?:-(?:tw|hk|mo|hant))/.test(htmlLang)) return 'zh-TW';
+          if (htmlLang.startsWith('zh')) return 'zh-CN';
+          return false;
+        }
         return Boolean(MODULES.i18n);
       }
 
@@ -674,7 +679,7 @@
           escHtml(group.shortLabel) +
           '</span>' +
           '<span class="ag-quota-badge">' +
-          (isZh ? '当前' : 'Active') +
+          (isZh === 'zh-TW' ? '目前' : isZh ? '当前' : 'Active') +
           '</span>' +
           (modelShort ? '<span class="ag-quota-hd-model">' + escHtml(modelShort) + '</span>' : '') +
           '</div>'
@@ -1161,6 +1166,17 @@
           observer.observe(document.body, { childList: true, subtree: true });
         } catch {}
       }
+      const langObserver =
+        typeof MutationObserver !== 'undefined' && document.documentElement
+          ? new MutationObserver(() => {
+              if (!disposed) renderQuota();
+            })
+          : null;
+      if (langObserver && document.documentElement) {
+        try {
+          langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        } catch {}
+      }
 
       const onWake = () => {
         if (disposed || document.hidden) return;
@@ -1222,6 +1238,11 @@
           if (observer) {
             try {
               observer.disconnect();
+            } catch {}
+          }
+          if (langObserver) {
+            try {
+              langObserver.disconnect();
             } catch {}
           }
           document.removeEventListener('visibilitychange', onWake);
