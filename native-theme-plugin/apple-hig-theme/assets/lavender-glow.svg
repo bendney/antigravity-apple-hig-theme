@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <style>
+    @keyframes driftA { from { transform: translate(0, 0) scale(1); } to { transform: translate(64px, 38px) scale(1.08); } }
+    @keyframes driftB { from { transform: translate(0, 0) scale(1); } to { transform: translate(-58px, 44px) scale(1.06); } }
+    @keyframes driftC { from { transform: translate(0, 0) scale(1.04); } to { transform: translate(38px, -36px) scale(0.97); } }
+    .a { transform-origin: 14% 10%; animation: driftA 20s ease-in-out infinite alternate; }
+    .b { transform-origin: 86% 18%; animation: driftB 24s ease-in-out infinite alternate; }
+    .c { transform-origin: 50% 92%; animation: driftC 22s ease-in-out infinite alternate; }
+    @media (prefers-reduced-motion: reduce) { .a, .b, .c { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="g1" cx="12%" cy="8%" r="54%">
+      <stop offset="0%" stop-color="#6D5DFB" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#C4B5FD" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="88%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#BAE6FD" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="50%" cy="94%" r="58%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="#EEF2FF" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#F7F6FC"/>
+  <rect class="a" width="1600" height="1000" fill="url(#g1)"/>
+  <rect class="b" width="1600" height="1000" fill="url(#g2)"/>
+  <rect class="c" width="1600" height="1000" fill="url(#g3)"/>
+</svg>

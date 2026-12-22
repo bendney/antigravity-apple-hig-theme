@@ -1,0 +1,62 @@
+{
+  "id": "apple-mint",
+  "label": "Apple Mint",
+  "mode": "light",
+  "seeds": {
+    "background": "#FFFFFF",
+    "foreground": "#1D1D1F",
+    "primary": "#0D9488",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#6D4AFF",
+    "sidebar": "#F4F7F9",
+    "card": "#FFFFFF",
+    "homeGlow": "#0D948814",
+    "border": "#1D1D1F13",
+    "cardBorder": "#1D1D1F16",
+    "link": "#0F766E",
+    "success": "#16A34A",
+    "warning": "#D97706",
+    "error": "#E11D48",
+    "sidebarStrong": "#EAF0F4",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#1D1D1F28",
+    "cardBorderStrong": "#1D1D1F2E"
+  },
+  "syntax": {
+    "comment": "#5D6C79",
+    "punctuation": "#636366",
+    "property": "#2E6F76",
+    "deleted": "#D70015",
+    "inserted": "#1F7E36",
+    "tag": "#9B2393",
+    "constant": "#1C00CF",
+    "number": "#1C00CF",
+    "string": "#C41A16",
+    "attrName": "#643820",
+    "builtin": "#6C36A9",
+    "operator": "#1D1D1F",
+    "variable": "#1D1D1F",
+    "attrValue": "#C41A16",
+    "keyword": "#9B2393",
+    "function": "#2B646B",
+    "className": "#0B4F79",
+    "regex": "#B25000"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/mint-glow.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    },
+    "chat": {
+      "src": "assets/mint-glow.svg",
+      "rendering": "auto",
+      "opacity": 0.45
+    },
+    "chatColumn": {
+      "src": "assets/column-light.svg",
+      "rendering": "auto",
+      "opacity": 0.72
+    }
+  }
+}
