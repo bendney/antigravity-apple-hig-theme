@@ -149,12 +149,12 @@
       "bytes": 2817
     },
     "styles/45-settings-ui.css": {
-      "sha256": "9f0e2258884af8f50333496f7cc1f16fbf17e8b258816b3eec34c77d1479bed6",
-      "bytes": 30590
+      "sha256": "05cf32d0feee09b282bc1f3b7ba6861c2e9ce3d456004c7a3d7335edbeceeae3",
+      "bytes": 30643
     },
     "styles/50-apple-hig.css": {
-      "sha256": "360b0d1598f308f35c1fbb369de3b62752964296bbec345ba82fe125fbf285ae",
-      "bytes": 200597
+      "sha256": "a82dde861362ab8e0e89467acd9cd9b66f3d5a25d4f2ed6346d87b35ffcb3859",
+      "bytes": 200610
     }
   }
 }

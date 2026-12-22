@@ -226,9 +226,9 @@ html[data-ag-preset]:not([data-ag-theme-mode="dark"]):not(:has(> body.dark)) :is
 
 #ag-settings-pane .ag-s-title {
   margin: 0 !important;
-  font-size: 18px !important;
-  line-height: 26px !important;
-  font-weight: 600 !important;
+  font-size: 1.25rem !important;
+  line-height: 1.75rem !important;
+  font-weight: 500 !important;
   letter-spacing: -0.015em !important;
   color: var(--ag-s-fg) !important;
 }
@@ -310,9 +310,9 @@ html[data-ag-preset]:not([data-ag-theme-mode="dark"]):not(:has(> body.dark)) :is
 }
 
 #ag-settings-pane .ag-s-subtitle {
-  margin: 10px 0 0 0 !important;
-  font-size: 12px !important;
-  line-height: 18px !important;
+  margin: 8px 0 0 0 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
   color: var(--ag-s-fg-3) !important;
 }
 
@@ -339,14 +339,14 @@ html[data-ag-preset]:not([data-ag-theme-mode="dark"]):not(:has(> body.dark)) :is
 }
 
 #ag-settings-pane .ag-s-section-title {
-  font-size: 13px !important;
-  line-height: 18px !important;
-  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+  font-weight: 500 !important;
   color: var(--ag-s-fg) !important;
 }
 
 #ag-settings-pane .ag-s-section-hint {
-  font-size: 12px !important;
+  font-size: 0.75rem !important;
   color: var(--ag-s-fg-3) !important;
 }
 
@@ -386,17 +386,17 @@ html[data-ag-preset]:not([data-ag-theme-mode="dark"]):not(:has(> body.dark)) :is
 
 #ag-settings-pane .ag-s-row-label {
   display: block;
-  font-size: 13px !important;
-  line-height: 19px !important;
-  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+  font-weight: 450 !important;
   color: var(--ag-s-fg) !important;
   cursor: pointer;
 }
 
 #ag-settings-pane .ag-s-row-desc {
   margin-top: 2px;
-  font-size: 12px !important;
-  line-height: 17px !important;
+  font-size: 0.75rem !important;
+  line-height: 1rem !important;
   color: var(--ag-s-fg-3) !important;
 }
 
@@ -416,16 +416,16 @@ html[data-ag-preset]:not([data-ag-theme-mode="dark"]):not(:has(> body.dark)) :is
 }
 
 #ag-settings-pane .ag-s-sub-label {
-  font-size: 12px !important;
-  line-height: 17px !important;
-  font-weight: 500 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.125rem !important;
+  font-weight: 450 !important;
   color: var(--ag-s-fg) !important;
 }
 
 #ag-settings-pane .ag-s-sub-desc {
   margin-top: 2px;
-  font-size: 11px !important;
-  line-height: 16px !important;
+  font-size: 0.75rem !important;
+  line-height: 1rem !important;
   color: var(--ag-s-fg-3) !important;
 }
 
@@ -608,8 +608,8 @@ html[data-ag-preset]:not([data-ag-theme-mode="dark"]):not(:has(> body.dark)) :is
   background: transparent;
   color: var(--ag-s-fg-3) !important;
   font-family: var(--ag-s-font) !important;
-  font-size: 12px !important;
-  line-height: 16px !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.125rem !important;
   font-weight: 500;
   cursor: pointer;
   transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
