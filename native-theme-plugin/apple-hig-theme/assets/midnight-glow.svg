@@ -10,22 +10,22 @@
   </style>
   <defs>
     <radialGradient id="g1" cx="12%" cy="8%" r="54%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
-      <stop offset="55%" stop-color="#0284C7" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#0D0E12" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="52%" stop-color="#0284C7" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0B0C10" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="g2" cx="88%" cy="18%" r="48%">
-      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.20"/>
-      <stop offset="60%" stop-color="#312E81" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#0D0E12" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.28"/>
+      <stop offset="56%" stop-color="#312E81" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0B0C10" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="g3" cx="50%" cy="96%" r="56%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.15"/>
-      <stop offset="65%" stop-color="#0C4A6E" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#0D0E12" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.22"/>
+      <stop offset="62%" stop-color="#0C4A6E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B0C10" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1600" height="1000" fill="#0D0E12"/>
+  <rect width="1600" height="1000" fill="#0B0C10"/>
   <rect class="a" width="1600" height="1000" fill="url(#g1)"/>
   <rect class="b" width="1600" height="1000" fill="url(#g2)"/>
   <rect class="c" width="1600" height="1000" fill="url(#g3)"/>

@@ -1,4 +1,4 @@
 {
   "name": "apple-hig-theme",
-  "description": "Zero-CDP native Apple HIG / macOS 27 theme suite: paired Light/Dark auto theme, 5 presets (Mint, Peach, Lavender, Aurora, Midnight), Xcode syntax highlighting, animated aurora SVG wallpapers, and reading-column glass framing."
+  "description": "1:1 faithful zero-CDP native port of the Apple HIG / macOS 27 theme suite (Mint, Peach, Lavender, Aurora, Midnight + paired Auto Light/Dark) with Airy Macaron card bubbles, crisp top-halo chat lighting, animated Home aura, and 18-token Xcode syntax."
 }

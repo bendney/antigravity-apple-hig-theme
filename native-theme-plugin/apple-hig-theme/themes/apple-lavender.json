@@ -9,18 +9,18 @@
     "primaryForeground": "#FFFFFF",
     "codeForeground": "#0284C7",
     "sidebar": "#F5F4FA",
-    "card": "#FFFFFF",
-    "homeGlow": "#6D5DFB14",
+    "card": "#F2EEFF",
+    "homeGlow": "#6D5DFB0D",
     "border": "#3A345C14",
-    "cardBorder": "#3A345C17",
+    "cardBorder": "#6D5DFB2E",
     "link": "#5B4CE0",
     "success": "#16A34A",
     "warning": "#D97706",
     "error": "#E11D48",
-    "sidebarStrong": "#ECEAF6",
-    "cardStrong": "#FFFFFF",
+    "sidebarStrong": "#EAE8F5",
+    "cardStrong": "#E9E3FF",
     "borderStrong": "#3A345C28",
-    "cardBorderStrong": "#3A345C2E"
+    "cardBorderStrong": "#6D5DFB4A"
   },
   "syntax": {
     "comment": "#5D6C79",
@@ -46,17 +46,12 @@
     "home": {
       "src": "assets/lavender-glow.svg",
       "rendering": "auto",
-      "opacity": 0.9
+      "opacity": 0.92
     },
     "chat": {
-      "src": "assets/lavender-glow.svg",
+      "src": "assets/lavender-chat.svg",
       "rendering": "auto",
-      "opacity": 0.45
-    },
-    "chatColumn": {
-      "src": "assets/column-light.svg",
-      "rendering": "auto",
-      "opacity": 0.72
+      "opacity": 1
     }
   }
 }

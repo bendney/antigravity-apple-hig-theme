@@ -9,18 +9,18 @@
     "primaryForeground": "#0D1915",
     "codeForeground": "#C4B5FD",
     "sidebar": "#121217",
-    "card": "#1E1E26",
-    "homeGlow": "#34D3991A",
+    "card": "#1E2B27",
+    "homeGlow": "#34D39914",
     "border": "#FFFFFF16",
-    "cardBorder": "#FFFFFF1B",
+    "cardBorder": "#34D39938",
     "link": "#5EEAD4",
     "success": "#34D399",
     "warning": "#FBBF24",
     "error": "#FB7185",
-    "sidebarStrong": "#0E0E13",
-    "cardStrong": "#22222C",
-    "borderStrong": "#FFFFFF28",
-    "cardBorderStrong": "#FFFFFF30"
+    "sidebarStrong": "#0D0D12",
+    "cardStrong": "#243530",
+    "borderStrong": "#FFFFFF2A",
+    "cardBorderStrong": "#34D39952"
   },
   "syntax": {
     "comment": "#8A97A4",
@@ -49,14 +49,9 @@
       "opacity": 0.92
     },
     "chat": {
-      "src": "assets/aurora-glow.svg",
+      "src": "assets/aurora-chat.svg",
       "rendering": "auto",
-      "opacity": 0.55
-    },
-    "chatColumn": {
-      "src": "assets/column-dark.svg",
-      "rendering": "auto",
-      "opacity": 0.65
+      "opacity": 1
     }
   }
 }
