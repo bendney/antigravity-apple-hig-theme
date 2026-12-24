@@ -1810,8 +1810,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
   [data-testid="context-menu-submenu-popup"],
   [data-testid="permissions-menu"],
   [data-testid="side-panel-popover"],
-  [role="menu"],
-  [role="listbox"]:not([data-testid="fastpick"] [role="listbox"]),
+  [role="menu"]:not(:empty),
+  [role="listbox"]:not(:empty):not(#typeahead-menu):not([aria-label="Typeahead menu"]):not([data-testid="fastpick"] [role="listbox"]),
   [role="dialog"]:not(.settings-modal-container):not(.agy-dialog):not([data-modal-shell]):not(:has([data-testid="fastpick"])),
   [role="alertdialog"],
   .agy-toast,
@@ -1833,8 +1833,8 @@ html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
   [data-testid="context-menu-submenu-popup"],
   [data-testid="permissions-menu"],
   [data-testid="side-panel-popover"],
-  [role="menu"],
-  [role="listbox"]:not([data-testid="fastpick"] [role="listbox"]),
+  [role="menu"]:not(:empty),
+  [role="listbox"]:not(:empty):not(#typeahead-menu):not([aria-label="Typeahead menu"]):not([data-testid="fastpick"] [role="listbox"]),
   [role="dialog"]:not(.settings-modal-container):not(.agy-dialog):not([data-modal-shell]):not(:has([data-testid="fastpick"])),
   [role="alertdialog"],
   .agy-toast,
@@ -1857,8 +1857,8 @@ html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme].dark :is(
   [data-testid="context-menu-submenu-popup"],
   [data-testid="permissions-menu"],
   [data-testid="side-panel-popover"],
-  [role="menu"],
-  [role="listbox"]:not([data-testid="fastpick"] [role="listbox"]),
+  [role="menu"]:not(:empty),
+  [role="listbox"]:not(:empty):not(#typeahead-menu):not([aria-label="Typeahead menu"]):not([data-testid="fastpick"] [role="listbox"]),
   [role="dialog"]:not(.settings-modal-container):not(.agy-dialog):not([data-modal-shell]):not(:has([data-testid="fastpick"])),
   [role="alertdialog"],
   .agy-toast,
@@ -1938,8 +1938,8 @@ html[data-apple-hig="1"][data-apple-motion="on"] body[data-agy-theme] :is(
   [data-testid="context-menu-submenu-popup"],
   [data-testid="permissions-menu"],
   [data-testid="side-panel-popover"],
-  [role="menu"],
-  [role="listbox"]
+  [role="menu"]:not(:empty),
+  [role="listbox"]:not(:empty):not(#typeahead-menu):not([aria-label="Typeahead menu"])
 ) {
   animation: applePopIn 160ms var(--gg-spring-ease);
 }
@@ -2052,8 +2052,8 @@ html[data-apple-hig="1"][data-apple-glass="off"] body[data-agy-theme] :is(
   [data-testid="context-menu-submenu-popup"],
   [data-testid="permissions-menu"],
   [data-testid="side-panel-popover"],
-  [role="menu"],
-  [role="listbox"]:not([data-testid="settings-search-results"]),
+  [role="menu"]:not(:empty),
+  [role="listbox"]:not(:empty):not(#typeahead-menu):not([aria-label="Typeahead menu"]):not([data-testid="settings-search-results"]),
   [role="dialog"]:not([data-modal-shell]):not(:has([data-testid="fastpick"])),
   [role="alertdialog"],
   .agy-dialog,
@@ -3509,8 +3509,8 @@ html[data-apple-hig="1"] body[data-agy-theme] :is(
 
 /* Menus, popovers, dialogs, command palette */
 html[data-apple-hig="1"] body[data-agy-theme] :is(
-  [role="menu"],
-  [role="listbox"]:not([data-testid="fastpick"] [role="listbox"]),
+  [role="menu"]:not(:empty),
+  [role="listbox"]:not(:empty):not(#typeahead-menu):not([aria-label="Typeahead menu"]):not([data-testid="fastpick"] [role="listbox"]),
   [role="dialog"]:not([data-modal-shell]):not(:has([data-testid="fastpick"])),
   [data-radix-popper-content-wrapper] > *,
   [data-testid="model-selector-panel"],
@@ -4447,8 +4447,8 @@ html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
   [data-testid="context-menu-submenu-popup"],
   [data-testid="permissions-menu"],
   [data-testid="side-panel-popover"],
-  [role="menu"],
-  [role="listbox"]:not([data-testid="fastpick"] [role="listbox"]):not([data-testid="settings-search-results"]),
+  [role="menu"]:not(:empty),
+  [role="listbox"]:not(:empty):not(#typeahead-menu):not([aria-label="Typeahead menu"]):not([data-testid="fastpick"] [role="listbox"]):not([data-testid="settings-search-results"]),
   [role="dialog"]:not(.settings-modal-container):not(.agy-dialog):not([data-modal-shell]):not(:has([data-testid="fastpick"])),
   [role="alertdialog"],
   .agy-toast,
@@ -4468,6 +4468,23 @@ html[data-apple-hig="1"][data-apple-glass="on"] body[data-agy-theme] :is(
     inset 0 -1px 1px var(--lg-rim-bottom),
     0 0 0 0.5px var(--lg-outer-edge),
     var(--lg-shadow-float) !important;
+}
+
+/* Keep empty Lexical Typeahead positioning anchor (#typeahead-menu / empty listbox) completely invisible */
+html[data-apple-hig="1"] body[data-agy-theme] :is(
+  #typeahead-menu,
+  [aria-label="Typeahead menu"],
+  [role="listbox"]:empty,
+  [role="menu"]:empty
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  animation: none !important;
 }
 
 /* Re-assert submenu containment safeguard (never trap position:fixed submenus under backdrop-filter) */
