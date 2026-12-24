@@ -4641,3 +4641,8 @@ html[data-apple-hig="1"][data-apple-preset="enhance"][data-apple-tone="dark"] {
   --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.58), 0 2px 10px -2px rgba(0, 0, 0, 0.36);
   --scrim: rgba(0, 0, 0, 0.64);
 }
+
+/* --- 17.10 Optional Crisp Sidebar-Sheet Boundary (Clip Sidebar Glow at Vertical Seam; Keep Rounded Cards Intact) --- */
+html[data-apple-hig="1"][data-apple-flush-split="on"] body[data-agy-theme] .agy-sheet[data-sheet-inset] {
+  background-color: var(--shell-canvas) !important;
+}

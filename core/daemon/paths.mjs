@@ -221,7 +221,7 @@ export function normalizeAppleHigConfig(raw) {
   if (typeof raw.glassStyle === 'string' && VALID_APPLE_HIG_GLASS_STYLES.has(raw.glassStyle.trim())) {
     out.glassStyle = raw.glassStyle.trim();
   }
-  for (const key of ['followSystem', 'liquidGlass', 'springMotion', 'xcodeSyntax', 'confirmHud', 'contextPill']) {
+  for (const key of ['followSystem', 'liquidGlass', 'springMotion', 'xcodeSyntax', 'confirmHud', 'contextPill', 'flushSplit']) {
     if (typeof raw[key] === 'boolean') out[key] = raw[key];
   }
   return Object.keys(out).length > 0 ? out : null;

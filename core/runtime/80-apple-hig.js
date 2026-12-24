@@ -96,9 +96,11 @@
         appearanceBannerText: (name) => `主題與配色目前由 Apple HIG（${name}）接管。如需編輯原生主題，請在 Apple HIG 設定中切回「原版」或「跟隨原生」。`,
         appearanceBannerBtn: '前往 Apple HIG 設定',
         secEffects: 'Apple 視覺增強',
-        secEffectsHint: '2 項開關',
+        secEffectsHint: '3 項開關',
         swLiquidGlass: '液態玻璃',
         swLiquidGlassDesc: '參照 macOS 27 液態玻璃：啟用光學折射邊緣、高光倒角與通透懸浮玻璃材質',
+        swFlushSplit: '側邊欄清晰分界',
+        swFlushSplitDesc: '保留對話區圓角卡片與留白，僅在側邊欄與會話區交界處截斷光暈形成平直邊界',
         glassFinishLabel: '玻璃質感',
         glassFinishDesc: '參照 macOS 27 外觀調節：在清透折射與高對比磨砂之間切換',
         glassClear: '通透',
@@ -156,9 +158,11 @@
         appearanceBannerText: (name) => `主题与配色当前由 Apple HIG（${name}）接管。如需编辑原生主题，请在 Apple HIG 设置中切回「原版」。`,
         appearanceBannerBtn: '前往 Apple HIG 设置',
         secEffects: 'Apple 视觉增强',
-        secEffectsHint: '2 项开关',
+        secEffectsHint: '3 项开关',
         swLiquidGlass: '液态玻璃',
         swLiquidGlassDesc: '参照 macOS 27 液态玻璃：启用光学折射边缘、高光倒角与通透悬浮玻璃材质',
+        swFlushSplit: '侧边栏清晰分界',
+        swFlushSplitDesc: '保留对话区圆角卡片与留白，仅在侧边栏与会话区交界处截断光晕形成平直边界',
         glassFinishLabel: '玻璃质感',
         glassFinishDesc: '参照 macOS 27 外观调节：在清透折射与高对比磨砂之间切换',
         glassClear: '通透',
@@ -215,9 +219,11 @@
       appearanceBannerText: (name) => `Theme and color palettes are managed by Apple HIG (${name}). Switch to Native in Apple HIG settings to edit native themes.`,
       appearanceBannerBtn: 'Open Apple HIG Settings',
       secEffects: 'Apple Visual Effects',
-      secEffectsHint: '2 toggles',
+      secEffectsHint: '3 toggles',
       swLiquidGlass: 'Liquid Glass',
       swLiquidGlassDesc: 'macOS 27 Liquid Glass with optical rim refraction, specular bevels, and translucent floating glass',
+      swFlushSplit: 'Crisp Sidebar Boundary',
+      swFlushSplitDesc: 'Keep the rounded conversation card intact while cleanly clipping sidebar glow along the vertical boundary',
       glassFinishLabel: 'Glass Finish',
       glassFinishDesc: 'Tune between ultra-clear macOS 27 refraction and higher-contrast frosted glass',
       glassClear: 'Clear',
@@ -1901,6 +1907,7 @@
       html.removeAttribute('data-apple-tone');
       html.removeAttribute('data-apple-glass');
       html.removeAttribute('data-apple-glass-style');
+      html.removeAttribute('data-apple-flush-split');
       html.removeAttribute('data-apple-motion');
       html.removeAttribute('data-apple-syntax');
       html.removeAttribute('data-apple-ctx-pill');
@@ -1949,6 +1956,7 @@
       const glassOn = cfg.liquidGlass !== false;
       html.setAttribute('data-apple-glass', glassOn ? 'on' : 'off');
       html.setAttribute('data-apple-glass-style', normalizeGlassStyle(cfg.glassStyle));
+      html.setAttribute('data-apple-flush-split', cfg.flushSplit === true ? 'on' : 'off');
       html.setAttribute('data-apple-motion', cfg.springMotion === false ? 'off' : 'on');
       html.setAttribute('data-apple-syntax', !isEnhance && cfg.xcodeSyntax !== false ? 'on' : 'off');
       html.setAttribute('data-apple-ctx-pill', cfg.contextPill === false ? 'off' : 'on');
@@ -2112,6 +2120,7 @@
 
     const toggleMap = {
       liquidGlass: cfg.liquidGlass !== false,
+      flushSplit: cfg.flushSplit === true,
       springMotion: cfg.springMotion !== false,
       xcodeSyntax: cfg.xcodeSyntax !== false,
       confirmHud: cfg.confirmHud !== false,
@@ -2465,6 +2474,7 @@
     finishRow.appendChild(finishMain);
     secB.card.appendChild(finishRow);
 
+    secB.card.appendChild(buildStandardSwitchRow({ key: 'flushSplit', label: s.swFlushSplit, desc: s.swFlushSplitDesc }));
     secB.card.appendChild(buildStandardSwitchRow({ key: 'xcodeSyntax', label: s.swXcodeSyntax, desc: s.swXcodeSyntaxDesc }));
 
     // Tier 2 Collapsible Sub-option inside Effects
@@ -2509,6 +2519,7 @@
         existing.getAttribute('data-apple-lang') === curLang &&
         existing.querySelector('[data-apple-preset-btn="auto"]') &&
         existing.querySelector('input.ag-s-switch[data-apple-switch="liquidGlass"]') &&
+        existing.querySelector('input.ag-s-switch[data-apple-switch="flushSplit"]') &&
         existing.querySelector('[data-apple-glass-style-btn="standard"]') &&
         !existing.querySelector('input.ag-s-switch[data-apple-switch="confirmHud"]')
       ) {
